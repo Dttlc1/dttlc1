@@ -220,13 +220,15 @@
       display: inline-flex; align-items: center; justify-content: center;
       gap: 0.4rem; transition: all 0.2s;
     }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
     .btn-success { background: var(--success); color: #fff; }
     .btn-secondary { background: #334155; color: var(--text-main); }
-    .btn-secondary:hover { background: #475569; }
+    .btn-secondary:hover:not(:disabled) { background: #475569; }
     .btn-danger { background: var(--danger); color: #fff; }
-    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-purple { background: linear-gradient(135deg, #8b5cf6, #6366f1); color: #fff; }
+    .btn-purple:hover:not(:disabled) { filter: brightness(1.1); }
     .btn-sm { padding: 0.35rem 0.7rem; font-size: 0.8rem; }
 
     .judge-box {
@@ -283,6 +285,14 @@
     }
     .dot-online { background: var(--success); box-shadow: 0 0 8px var(--success); }
     .dot-local { background: var(--warning); }
+
+    .ai-gen-box {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.12), rgba(59, 130, 246, 0.08));
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 1.1rem;
+    }
   </style>
 </head>
 <body>
@@ -367,19 +377,12 @@
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
       <h2 style="font-size:1.15rem;">Danh sách chuyên đề &amp; bài tập chuẩn HSG</h2>
       <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-        <select id="filterTopic" onchange="renderProblemList()">
-          <option value="ALL">Tất cả chuyên đề</option>
-          <option value="Quy hoạch động">Quy hoạch động (DP)</option>
-          <option value="Đồ thị">Lý thuyết Đồ thị</option>
-          <option value="Tìm kiếm nhị phân">Tìm kiếm nhị phân</option>
-          <option value="Cấu trúc dữ liệu">Cấu trúc dữ liệu (Segment/BIT)</option>
-          <option value="Số học">Số học &amp; Tổ hợp</option>
-        </select>
+        <select id="filterTopic" onchange="renderProblemList()"></select>
         <select id="filterDiff" onchange="renderProblemList()">
           <option value="ALL">Mọi mức độ</option>
           <option value="Cơ bản">Cơ bản</option>
           <option value="Trung bình">Trung bình</option>
-          <option value="Khó">Khó (HSG Quốc gia)</option>
+          <option value="Khó">Khó (HSG Tỉnh/QG)</option>
         </select>
       </div>
     </div>
@@ -553,7 +556,6 @@
 
   <!-- TAB 5: CẤU HÌNH API & QUẢN LÝ GIÁO VIÊN -->
   <section id="tab-coach" class="tab-content">
-    <!-- KHỐI CẤU HÌNH API KEY & DATABASE -->
     <div class="panel" style="margin-bottom:1.25rem; border-color: var(--primary);">
       <div class="panel-header">
         <div>
@@ -565,28 +567,28 @@
       <div class="panel-body">
         <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:1rem;">
           <div>
-            <label style="font-size:0.84rem; font-weight:600; color:#60a5fa;">1. Link Database Online (Firebase Realtime DB / Supabase / JSONBin)</label>
+            <label style="font-size:0.84rem; font-weight:600; color:#60a5fa;">1. Link Database Online (Firebase Realtime DB)</label>
             <input type="url" id="cfgDbUrl" placeholder="VD: https://hsg-tin-hoc-default-rtdb.firebaseio.com" style="width:100%; margin-top:0.3rem;" />
             <p style="font-size:0.76rem; color:var(--text-muted); margin-top:0.25rem;">
-              Dán link Firebase Realtime Database (kết thúc bằng <code>.firebaseio.com</code>) hoặc API Endpoint lưu JSON.
+              Dán link Firebase Realtime Database (kết thúc bằng <code>.firebaseio.com</code>).
             </p>
           </div>
           <div>
             <label style="font-size:0.84rem; font-weight:600; color:#60a5fa;">2. Database Secret / API Key (Nếu có)</label>
-            <input type="password" id="cfgDbKey" placeholder="Nhập Secret Token hoặc API Key của Database..." style="width:100%; margin-top:0.3rem;" />
+            <input type="password" id="cfgDbKey" placeholder="Nhập Secret Token hoặc API Key..." style="width:100%; margin-top:0.3rem;" />
             <p style="font-size:0.76rem; color:var(--text-muted); margin-top:0.25rem;">
               Để trống nếu Firebase đang để chế độ Test Mode (Public read/write).
             </p>
           </div>
           <div>
-            <label style="font-size:0.84rem; font-weight:600; color:#c4b5fd;">3. Gemini API Key (Trợ lý AI gợi ý thuật toán cho HS)</label>
+            <label style="font-size:0.84rem; font-weight:600; color:#c4b5fd;">3. Gemini API Key (Sinh đề tự động &amp; AI Gợi ý)</label>
             <input type="password" id="cfgGeminiKey" placeholder="AIzaSy..." style="width:100%; margin-top:0.3rem;" />
             <p style="font-size:0.76rem; color:var(--text-muted); margin-top:0.25rem;">
-              Dùng để học sinh bấm nút <strong>"Trợ lý AI Gợi ý"</strong> phân tích lỗi code C++/Python.
+              Bắt buộc để dùng tính năng <strong>AI Sinh Đề Tự Động</strong> và <strong>Trợ lý AI Gợi ý</strong>.
             </p>
           </div>
           <div>
-            <label style="font-size:0.84rem; font-weight:600; color:#34d399;">4. RapidAPI Key — Judge0 CE (Chấm biên dịch C++/Python thật)</label>
+            <label style="font-size:0.84rem; font-weight:600; color:#34d399;">4. RapidAPI Key — Judge0 CE (Chấm C++/Python thật)</label>
             <input type="password" id="cfgJudge0Key" placeholder="Nhập X-RapidAPI-Key (Tùy chọn)..." style="width:100%; margin-top:0.3rem;" />
             <p style="font-size:0.76rem; color:var(--text-muted); margin-top:0.25rem;">
               Nếu nhập key Judge0, hệ thống sẽ biên dịch &amp; chạy code C++/Python thật trên server.
@@ -606,7 +608,8 @@
       </div>
     </div>
 
-    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap:1.25rem;">
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap:1.25rem;">
+      <!-- CỘT TRÁI: QUẢN LÝ 12 HỌC SINH -->
       <div class="panel">
         <div class="panel-header">
           <span class="panel-title">Quản lý danh sách &amp; mật khẩu 12 thành viên</span>
@@ -623,51 +626,89 @@
         </div>
       </div>
 
+      <!-- CỘT PHẢI: AI SINH ĐỀ TỰ ĐỘNG & THÊM BÀI TẬP -->
       <div class="panel">
         <div class="panel-header">
-          <span class="panel-title">Thêm bài tập mới vào kho đề</span>
+          <span class="panel-title">✨ Tạo đề bài chuẩn HSG (AI Tự động / Thủ công)</span>
         </div>
         <div class="panel-body">
-          <div style="display:flex; flex-direction:column; gap:0.75rem;">
+          <!-- KHUNG SINH ĐỀ TỰ ĐỘNG BẰNG GEMINI API -->
+          <div class="ai-gen-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.6rem;">
+              <strong style="color:#c4b5fd; font-size:0.95rem;">🤖 SINH ĐỀ TỰ ĐỘNG BẰNG GEMINI AI</strong>
+              <span class="badge badge-topic">14 Chuyên đề HSG</span>
+            </div>
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.6rem; margin-bottom:0.65rem;">
+              <div>
+                <label style="font-size:0.8rem; color:var(--text-muted);">Chuyên đề HSG</label>
+                <select id="newProbTopic" style="width:100%; margin-top:0.2rem;"></select>
+              </div>
+              <div>
+                <label style="font-size:0.8rem; color:var(--text-muted);">Mức độ đề</label>
+                <select id="newProbDiff" style="width:100%; margin-top:0.2rem;">
+                  <option value="Cơ bản">Cơ bản (HSG Cấp Trường/Huyện)</option>
+                  <option value="Trung bình">Trung bình (HSG Cấp Tỉnh)</option>
+                  <option value="Khó">Khó (HSG Quốc gia / Olympic)</option>
+                </select>
+              </div>
+            </div>
+            <div style="margin-bottom:0.7rem;">
+              <label style="font-size:0.8rem; color:var(--text-muted);">Yêu cầu thêm cho AI (Tùy chọn)</label>
+              <input type="text" id="aiTopicPrompt" placeholder="VD: Dạng bài Quy hoạch động trên cây, hoặc bài toán thực tế về giao thông..." style="width:100%; margin-top:0.2rem;" />
+            </div>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <button type="button" class="btn btn-purple" id="btnAiGenerate" onclick="generateProblemWithGemini()" style="flex:1;">
+                ✨ AI Tự động soạn Đề + Test + Code C++
+              </button>
+              <button type="button" class="btn btn-success" id="btnAiGenerateAndSave" onclick="generateProblemWithGemini(true)">
+                ⚡ Sinh &amp; Lưu thẳng
+              </button>
+            </div>
+            <div id="aiGenStatus" style="font-size:0.8rem; color:#c4b5fd; margin-top:0.5rem; display:none;"></div>
+          </div>
+
+          <!-- BIỂU MẪU XEM TRƯỚC / CHỈNH SỬA / THÊM THỦ CÔNG -->
+          <div style="display:flex; flex-direction:column; gap:0.65rem;">
             <div>
               <label style="font-size:0.82rem; color:var(--text-muted);">Mã &amp; Tên bài tập</label>
-              <input type="text" id="newProbTitle" placeholder="VD: BÀI 7: ĐƯỜNG ĐI NGẮN NHẤT (SHORTEST)" style="width:100%; margin-top:0.25rem;" />
-            </div>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.6rem;">
-              <div>
-                <label style="font-size:0.82rem; color:var(--text-muted);">Chuyên đề</label>
-                <select id="newProbTopic" style="width:100%; margin-top:0.25rem;">
-                  <option value="Quy hoạch động">Quy hoạch động</option>
-                  <option value="Đồ thị">Đồ thị</option>
-                  <option value="Tìm kiếm nhị phân">Tìm kiếm nhị phân</option>
-                  <option value="Cấu trúc dữ liệu">Cấu trúc dữ liệu</option>
-                  <option value="Số học">Số học</option>
-                </select>
-              </div>
-              <div>
-                <label style="font-size:0.82rem; color:var(--text-muted);">Mức độ</label>
-                <select id="newProbDiff" style="width:100%; margin-top:0.25rem;">
-                  <option value="Cơ bản">Cơ bản</option>
-                  <option value="Trung bình">Trung bình</option>
-                  <option value="Khó">Khó</option>
-                </select>
-              </div>
+              <input type="text" id="newProbTitle" placeholder="AI sẽ tự điền hoặc nhập tên bài..." style="width:100%; margin-top:0.2rem;" />
             </div>
             <div>
               <label style="font-size:0.82rem; color:var(--text-muted);">Nội dung đề bài</label>
-              <textarea id="newProbDesc" rows="3" placeholder="Mô tả bài toán..." style="width:100%; margin-top:0.25rem;"></textarea>
+              <textarea id="newProbDesc" rows="3" placeholder="AI sẽ tự sinh đề bài hoàn chỉnh..." style="width:100%; margin-top:0.2rem;"></textarea>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.6rem;">
+              <div>
+                <label style="font-size:0.82rem; color:var(--text-muted);">Dữ liệu vào (Input)</label>
+                <textarea id="newProbInputSpec" rows="2" placeholder="Mô tả định dạng Input..." style="width:100%; margin-top:0.2rem;"></textarea>
+              </div>
+              <div>
+                <label style="font-size:0.82rem; color:var(--text-muted);">Dữ liệu ra (Output)</label>
+                <textarea id="newProbOutputSpec" rows="2" placeholder="Mô tả định dạng Output..." style="width:100%; margin-top:0.2rem;"></textarea>
+              </div>
+            </div>
+            <div>
+              <label style="font-size:0.82rem; color:var(--text-muted);">Ràng buộc &amp; Phân chia Subtasks</label>
+              <input type="text" id="newProbConstraints" placeholder="Subtask 1 (40%): ... Subtask 2 (60%): ..." style="width:100%; margin-top:0.2rem;" />
             </div>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.6rem;">
               <div>
                 <label style="font-size:0.82rem; color:var(--text-muted);">Input mẫu</label>
-                <textarea id="newProbIn" rows="2" placeholder="5&#10;1 2 3 4 5" style="width:100%; margin-top:0.25rem; font-family:var(--font-mono);"></textarea>
+                <textarea id="newProbIn" rows="2" placeholder="5&#10;1 2 3 4 5" style="width:100%; margin-top:0.2rem; font-family:var(--font-mono);"></textarea>
               </div>
               <div>
                 <label style="font-size:0.82rem; color:var(--text-muted);">Output mẫu</label>
-                <textarea id="newProbOut" rows="2" placeholder="15" style="width:100%; margin-top:0.25rem; font-family:var(--font-mono);"></textarea>
+                <textarea id="newProbOut" rows="2" placeholder="15" style="width:100%; margin-top:0.2rem; font-family:var(--font-mono);"></textarea>
               </div>
             </div>
-            <button class="btn btn-success" onclick="addNewProblem()">➕ Thêm bài tập vào hệ thống</button>
+            <details style="background:var(--bg-input); padding:0.6rem; border-radius:8px; border:1px solid var(--border);">
+              <summary style="cursor:pointer; font-size:0.83rem; color:#60a5fa; font-weight:600;">Xem / Sửa Hướng dẫn thuật toán &amp; Code mẫu C++ (AI tự sinh)</summary>
+              <div style="margin-top:0.6rem; display:flex; flex-direction:column; gap:0.5rem;">
+                <textarea id="newProbEditorial" rows="2" placeholder="Lời giải thuật toán..."></textarea>
+                <textarea id="newProbRefCode" rows="4" placeholder="#include <bits/stdc++.h>..." style="font-family:var(--font-mono); font-size:0.8rem;"></textarea>
+              </div>
+            </details>
+            <button type="button" class="btn btn-primary" onclick="addNewProblem()">➕ Lưu bài tập này vào Kho Đề</button>
           </div>
         </div>
       </div>
@@ -691,6 +732,24 @@
 </div>
 
 <script>
+  // DANH SÁCH 14 CHUYÊN ĐỀ CHUẨN BỒI DƯỠNG HSG TIN HỌC THPT
+  const HSG_TOPICS = [
+    "Quy hoạch động",
+    "Lý thuyết Đồ thị",
+    "Tìm kiếm nhị phân & Chặt nhị phân đáp án",
+    "Cấu trúc dữ liệu (Segment Tree, BIT, DSU)",
+    "Số học & Lý thuyết số",
+    "Tổ hợp & Xác suất",
+    "Xử lý Xâu ký tự (Hash, KMP, Trie)",
+    "Thuật toán Tham lam (Greedy)",
+    "Quay lui & Nhánh cận",
+    "Chia để trị (Divide & Conquer)",
+    "Hai con trỏ & Cửa sổ trượt",
+    "Mảng cộng dồn & Mảng hiệu",
+    "Hình học tính toán",
+    "Xử lý Bit (Bitmask)"
+  ];
+
   const DEFAULT_STUDENTS = [
     { id: 1, name: "Nguyễn Minh Khôi", className: "12 Chuyên Tin", pass: "123456", rating: 1850, scores: { p1: 100, p2: 100, p3: 80 } },
     { id: 2, name: "Trần Hà Linh", className: "12 Chuyên Tin", pass: "123456", rating: 1790, scores: { p1: 100, p2: 100 } },
@@ -720,34 +779,17 @@
       input: "Dòng đầu chứa số nguyên dương N (1 ≤ N ≤ 10^6). Dòng thứ hai chứa N số nguyên a[i] (|a[i]| ≤ 10^9).",
       output: "Ghi ra một số nguyên duy nhất là tổng lớn nhất tìm được.",
       constraints: "Subtask 1 (40%): N ≤ 10^3. Subtask 2 (60%): N ≤ 10^6.",
-      sampleIn: "8
--2 1 -3 4 -1 2 1 -5",
+      sampleIn: "8\n-2 1 -3 4 -1 2 1 -5",
       sampleOut: "6",
       editorial: "Sử dụng thuật toán Kadane (Quy hoạch động tuyến tính). Gọi current_sum là tổng đoạn con lớn nhất kết thúc tại vị trí i: current_sum = max(a[i], current_sum + a[i]). Cập nhật ans = max(ans, current_sum). Độ phức tạp thời gian O(N), bộ nhớ O(1).",
-      refCode: "#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    ios_base::sync_with_stdio(false);
-    cin.tie(NULL);
-    int n;
-    if (!(cin >> n)) return 0;
-    long long ans = -4e18, cur = 0;
-    for (int i = 0; i < n; ++i) {
-        long long x; cin >> x;
-        cur = max(x, cur + x);
-        ans = max(ans, cur);
-    }
-    cout << ans << "\n";
-    return 0;
-}",
+      refCode: "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    int n;\n    if (!(cin >> n)) return 0;\n    long long ans = -4e18, cur = 0;\n    for (int i = 0; i < n; ++i) {\n        long long x; cin >> x;\n        cur = max(x, cur + x);\n        ans = max(ans, cur);\n    }\n    cout << ans << \"\\n\";\n    return 0;\n}",
       keywords: ["max", "cur", "ans", "for", "cin", "input", "reduce"]
     },
     {
       id: "p2",
       code: "WOODCUT",
       title: "BÀI 2: KHAI THÁC GỖ (WOODCUT)",
-      topic: "Tìm kiếm nhị phân",
+      topic: "Tìm kiếm nhị phân & Chặt nhị phân đáp án",
       diff: "Cơ bản",
       timeLimit: "1.0s",
       memLimit: "256MB",
@@ -756,42 +798,17 @@ int main() {
       input: "Dòng đầu chứa 2 số nguyên N và M (1 ≤ N ≤ 10^6, 1 ≤ M ≤ 2×10^9). Dòng sau chứa N số nguyên h[i] (0 ≤ h[i] ≤ 10^9).",
       output: "Một số nguyên duy nhất là giá trị H lớn nhất tìm được.",
       constraints: "Subtask 1 (50%): N ≤ 10^3. Subtask 2 (50%): N ≤ 10^6.",
-      sampleIn: "4 7
-20 15 10 17",
+      sampleIn: "4 7\n20 15 10 17",
       sampleOut: "15",
       editorial: "Hàm f(H) = tổng lượng gỗ thu được khi đặt lưỡi cưa ở độ cao H là hàm đơn điệu giảm. Áp dụng Tìm kiếm nhị phân trên đoạn [0, max(h[i])]. Với mỗi giá trị mid, tính tổng max(0, h[i] - mid). Nếu tổng >= M thì lưu kết quả và tăng low = mid + 1. Độ phức tạp O(N log(maxH)).",
-      refCode: "#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    ios_base::sync_with_stdio(false);
-    cin.tie(NULL);
-    int n; long long m;
-    cin >> n >> m;
-    vector<long long> h(n);
-    long long hi = 0;
-    for (int i = 0; i < n; ++i) {
-        cin >> h[i];
-        hi = max(hi, h[i]);
-    }
-    long long lo = 0, ans = 0;
-    while (lo <= hi) {
-        long long mid = lo + (hi - lo) / 2;
-        long long sum = 0;
-        for (long long x : h) if (x > mid) sum += x - mid;
-        if (sum >= m) { ans = mid; lo = mid + 1; }
-        else hi = mid - 1;
-    }
-    cout << ans << "\n";
-    return 0;
-}",
+      refCode: "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    int n; long long m;\n    cin >> n >> m;\n    vector<long long> h(n);\n    long long hi = 0;\n    for (int i = 0; i < n; ++i) {\n        cin >> h[i];\n        hi = max(hi, h[i]);\n    }\n    long long lo = 0, ans = 0;\n    while (lo <= hi) {\n        long long mid = lo + (hi - lo) / 2;\n        long long sum = 0;\n        for (long long x : h) if (x > mid) sum += x - mid;\n        if (sum >= m) { ans = mid; lo = mid + 1; }\n        else hi = mid - 1;\n    }\n    cout << ans << \"\\n\";\n    return 0;\n}",
       keywords: ["while", "mid", "lo", "hi", "sum", ">>"]
     },
     {
       id: "p3",
       code: "SHORTEST",
       title: "BÀI 3: MẠNG LƯỚI GIAO THÔNG (SHORTEST)",
-      topic: "Đồ thị",
+      topic: "Lý thuyết Đồ thị",
       diff: "Trung bình",
       timeLimit: "1.0s",
       memLimit: "256MB",
@@ -800,45 +817,10 @@ int main() {
       input: "Dòng đầu chứa N, M (1 ≤ N ≤ 10^5, 1 ≤ M ≤ 2×10^5). M dòng tiếp theo mỗi dòng chứa u, v, w (0 ≤ w ≤ 10^9).",
       output: "Độ dài đường đi ngắn nhất từ 1 đến N hoặc -1.",
       constraints: "Subtask 1 (30%): N ≤ 100. Subtask 2 (70%): N ≤ 10^5, M ≤ 2×10^5.",
-      sampleIn: "4 5
-1 2 2
-1 3 5
-2 3 1
-2 4 6
-3 4 2",
+      sampleIn: "4 5\n1 2 2\n1 3 5\n2 3 1\n2 4 6\n3 4 2",
       sampleOut: "5",
       editorial: "Sử dụng thuật toán Dijkstra kết hợp hàng đợi ưu tiên (priority_queue / min-heap). Lưu ý sử dụng kiểu dữ liệu 64-bit (long long) vì tổng đường đi có thể vượt quá 2×10^9. Độ phức tạp O((N + M) log N).",
-      refCode: "#include <bits/stdc++.h>
-using namespace std;
-const long long INF = 4e18;
-
-int main() {
-    ios_base::sync_with_stdio(false);
-    cin.tie(NULL);
-    int n, m; cin >> n >> m;
-    vector<vector<pair<int, long long>>> adj(n + 1);
-    for (int i = 0; i < m; ++i) {
-        int u, v; long long w;
-        cin >> u >> v >> w;
-        adj[u].push_back({v, w});
-    }
-    vector<long long> d(n + 1, INF);
-    d[1] = 0;
-    priority_queue<pair<long long, int>, vector<pair<long long, int>>, greater<>> pq;
-    pq.push({0, 1});
-    while (!pq.empty()) {
-        auto [du, u] = pq.top(); pq.pop();
-        if (du != d[u]) continue;
-        for (auto [v, w] : adj[u]) {
-            if (d[v] > d[u] + w) {
-                d[v] = d[u] + w;
-                pq.push({d[v], v});
-            }
-        }
-    }
-    cout << (d[n] == INF ? -1 : d[n]) << "\n";
-    return 0;
-}",
+      refCode: "#include <bits/stdc++.h>\nusing namespace std;\nconst long long INF = 4e18;\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    int n, m; cin >> n >> m;\n    vector<vector<pair<int, long long>>> adj(n + 1);\n    for (int i = 0; i < m; ++i) {\n        int u, v; long long w;\n        cin >> u >> v >> w;\n        adj[u].push_back({v, w});\n    }\n    vector<long long> d(n + 1, INF);\n    d[1] = 0;\n    priority_queue<pair<long long, int>, vector<pair<long long, int>>, greater<>> pq;\n    pq.push({0, 1});\n    while (!pq.empty()) {\n        auto [du, u] = pq.top(); pq.pop();\n        if (du != d[u]) continue;\n        for (auto [v, w] : adj[u]) {\n            if (d[v] > d[u] + w) {\n                d[v] = d[u] + w;\n                pq.push({d[v], v});\n            }\n        }\n    }\n    cout << (d[n] == INF ? -1 : d[n]) << \"\\n\";\n    return 0;\n}",
       keywords: ["priority_queue", "heapq", "dijkstra", "adj", "push", "INF"]
     },
     {
@@ -854,45 +836,17 @@ int main() {
       input: "Dòng đầu chứa N, W (1 ≤ N ≤ 100, 1 ≤ W ≤ 10^9). N dòng sau mỗi dòng chứa w[i], v[i] (1 ≤ w[i] ≤ W, 1 ≤ v[i] ≤ 10^3).",
       output: "Tổng giá trị lớn nhất có thể mang theo.",
       constraints: "Subtask 1 (40%): W ≤ 10^4. Subtask 2 (60%): W ≤ 10^9, ∑v[i] ≤ 10^5.",
-      sampleIn: "3 8
-3 30
-4 50
-5 60",
+      sampleIn: "3 8\n3 30\n4 50\n5 60",
       sampleOut: "90",
       editorial: "Do W ≤ 10^9 nhưng tổng giá trị V_max ≤ 100 × 1000 = 10^5, ta đảo trạng thái quy hoạch động: Gọi dp[val] là tổng trọng lượng nhỏ nhất để đạt được đúng tổng giá trị val. Khởi tạo dp[0] = 0, các trạng thái khác = INF. Đáp án là giá trị val lớn nhất thỏa mãn dp[val] ≤ W.",
-      refCode: "#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    ios_base::sync_with_stdio(false);
-    cin.tie(NULL);
-    int n; long long W;
-    cin >> n >> W;
-    int maxV = n * 1000;
-    vector<long long> dp(maxV + 1, 4e18);
-    dp[0] = 0;
-    for (int i = 0; i < n; ++i) {
-        long long w; int v;
-        cin >> w >> v;
-        for (int j = maxV; j >= v; --j) {
-            dp[j] = min(dp[j], dp[j - v] + w);
-        }
-    }
-    for (int j = maxV; j >= 0; --j) {
-        if (dp[j] <= W) {
-            cout << j << "\n";
-            break;
-        }
-    }
-    return 0;
-}",
+      refCode: "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    int n; long long W;\n    cin >> n >> W;\n    int maxV = n * 1000;\n    vector<long long> dp(maxV + 1, 4e18);\n    dp[0] = 0;\n    for (int i = 0; i < n; ++i) {\n        long long w; int v;\n        cin >> w >> v;\n        for (int j = maxV; j >= v; --j) {\n            dp[j] = min(dp[j], dp[j - v] + w);\n        }\n    }\n    for (int j = maxV; j >= 0; --j) {\n        if (dp[j] <= W) {\n            cout << j << \"\\n\";\n            break;\n        }\n    }\n    return 0;\n}",
       keywords: ["dp", "min", "maxV", "for", "vector"]
     },
     {
       id: "p5",
       code: "DIVCOUNT",
       title: "BÀI 5: ĐẾM SỐ ĐẶC BIỆT TRONG ĐOẠN (DIVCOUNT)",
-      topic: "Số học",
+      topic: "Số học & Lý thuyết số",
       diff: "Cơ bản",
       timeLimit: "1.0s",
       memLimit: "256MB",
@@ -901,106 +855,42 @@ int main() {
       input: "Dòng đầu chứa Q (1 ≤ Q ≤ 10^5). Q dòng tiếp theo chứa L, R (1 ≤ L ≤ R ≤ 10^12).",
       output: "Gồm Q dòng, mỗi dòng ghi kết quả của truy vấn tương ứng.",
       constraints: "Subtask 1 (50%): Q ≤ 100, R ≤ 10^6. Subtask 2 (50%): Q ≤ 10^5, R ≤ 10^12.",
-      sampleIn: "2
-1 10
-10 50",
-      sampleOut: "2
-2",
+      sampleIn: "2\n1 10\n10 50",
+      sampleOut: "2\n2",
       editorial: "Một số có đúng 3 ước nguyên dương khi và chỉ khi nó là bình phương của một số nguyên tố (p^2). Vì R ≤ 10^12 nên p ≤ 10^6. Dùng Sàng nguyên tố Eratosthenes tới 10^6 và mảng cộng dồn để trả lời mỗi truy vấn trong O(1).",
-      refCode: "#include <bits/stdc++.h>
-using namespace std;
-const int MAXP = 1000000;
-int pref[MAXP + 1];
-bool is_prime[MAXP + 1];
-
-int main() {
-    ios_base::sync_with_stdio(false);
-    cin.tie(NULL);
-    fill(is_prime + 2, is_prime + MAXP + 1, true);
-    for (int i = 2; i * i <= MAXP; ++i)
-        if (is_prime[i])
-            for (int j = i * i; j <= MAXP; j += i) is_prime[j] = false;
-    for (int i = 1; i <= MAXP; ++i) pref[i] = pref[i - 1] + is_prime[i];
-    int q; cin >> q;
-    while (q--) {
-        long long l, r; cin >> l >> r;
-        long long a = ceil(sqrt((long double)l));
-        long long b = floor(sqrt((long double)r));
-        cout << (a <= b ? pref[b] - pref[a - 1] : 0) << "\n";
-    }
-    return 0;
-}",
+      refCode: "#include <bits/stdc++.h>\nusing namespace std;\nconst int MAXP = 1000000;\nint pref[MAXP + 1];\nbool is_prime[MAXP + 1];\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    fill(is_prime + 2, is_prime + MAXP + 1, true);\n    for (int i = 2; i * i <= MAXP; ++i)\n        if (is_prime[i])\n            for (int j = i * i; j <= MAXP; j += i) is_prime[j] = false;\n    for (int i = 1; i <= MAXP; ++i) pref[i] = pref[i - 1] + is_prime[i];\n    int q; cin >> q;\n    while (q--) {\n        long long l, r; cin >> l >> r;\n        long long a = ceil(sqrt((long double)l));\n        long long b = floor(sqrt((long double)r));\n        cout << (a <= b ? pref[b] - pref[a - 1] : 0) << \"\\n\";\n    }\n    return 0;\n}",
       keywords: ["prime", "sqrt", "pref", "for", "while"]
     },
     {
       id: "p6",
       code: "SEGTREE",
       title: "BÀI 6: TRUY VẤN CẬP NHẬT & TÌM MIN (SEGTREE)",
-      topic: "Cấu trúc dữ liệu",
+      topic: "Cấu trúc dữ liệu (Segment Tree, BIT, DSU)",
       diff: "Khó",
       timeLimit: "1.0s",
       memLimit: "256MB",
       ioFile: "SEGTREE.INP / SEGTREE.OUT",
-      desc: "Cho mảng A gồm N phần tử và Q truy vấn thuộc 2 loại:
-1 u val: Gán A[u] = val.
-2 L R: Tìm giá trị nhỏ nhất trong đoạn A[L..R].",
+      desc: "Cho mảng A gồm N phần tử và Q truy vấn thuộc 2 loại:\n1 u val: Gán A[u] = val.\n2 L R: Tìm giá trị nhỏ nhất trong đoạn A[L..R].",
       input: "Dòng đầu chứa N, Q (1 ≤ N, Q ≤ 2×10^5). Dòng 2 chứa N số nguyên A[i]. Q dòng tiếp theo mô tả các truy vấn.",
       output: "Với mỗi truy vấn loại 2, in ra giá trị nhỏ nhất trên một dòng.",
       constraints: "Subtask 1 (40%): N, Q ≤ 5000. Subtask 2 (60%): N, Q ≤ 2×10^5.",
-      sampleIn: "5 4
-5 2 4 7 1
-2 1 4
-1 2 6
-2 1 4
-2 2 5",
-      sampleOut: "2
-4
-1",
+      sampleIn: "5 4\n5 2 4 7 1\n2 1 4\n1 2 6\n2 1 4\n2 2 5",
+      sampleOut: "2\n4\n1",
       editorial: "Xây dựng Cây phân đoạn (Segment Tree) quản lý giá trị nhỏ nhất trên từng đoạn con. Mỗi thao tác cập nhật điểm và truy vấn đoạn thực hiện trong O(log N). Tổng độ phức tạp O((N + Q) log N).",
-      refCode: "#include <bits/stdc++.h>
-using namespace std;
-const int MAXN = 200005;
-long long st[4 * MAXN], a[MAXN];
-
-void build(int id, int l, int r) {
-    if (l == r) { st[id] = a[l]; return; }
-    int mid = (l + r) / 2;
-    build(id * 2, l, mid);
-    build(id * 2 + 1, mid + 1, r);
-    st[id] = min(st[id * 2], st[id * 2 + 1]);
-}
-void update(int id, int l, int r, int pos, long long val) {
-    if (l == r) { st[id] = val; return; }
-    int mid = (l + r) / 2;
-    if (pos <= mid) update(id * 2, l, mid, pos, val);
-    else update(id * 2 + 1, mid + 1, r, pos, val);
-    st[id] = min(st[id * 2], st[id * 2 + 1]);
-}
-long long get(int id, int l, int r, int u, int v) {
-    if (v < l || r < u) return 4e18;
-    if (u <= l && r <= v) return st[id];
-    int mid = (l + r) / 2;
-    return min(get(id * 2, l, mid, u, v), get(id * 2 + 1, mid + 1, r, u, v));
-}
-
-int main() {
-    ios_base::sync_with_stdio(false);
-    cin.tie(NULL);
-    int n, q; cin >> n >> q;
-    for (int i = 1; i <= n; ++i) cin >> a[i];
-    build(1, 1, n);
-    while (q--) {
-        int type; cin >> type;
-        if (type == 1) { int u; long long val; cin >> u >> val; update(1, 1, n, u, val); }
-        else { int l, r; cin >> l >> r; cout << get(1, 1, n, l, r) << "\n"; }
-    }
-    return 0;
-}",
+      refCode: "#include <bits/stdc++.h>\nusing namespace std;\nconst int MAXN = 200005;\nlong long st[4 * MAXN], a[MAXN];\n\nvoid build(int id, int l, int r) {\n    if (l == r) { st[id] = a[l]; return; }\n    int mid = (l + r) / 2;\n    build(id * 2, l, mid);\n    build(id * 2 + 1, mid + 1, r);\n    st[id] = min(st[id * 2], st[id * 2 + 1]);\n}\nvoid update(int id, int l, int r, int pos, long long val) {\n    if (l == r) { st[id] = val; return; }\n    int mid = (l + r) / 2;\n    if (pos <= mid) update(id * 2, l, mid, pos, val);\n    else update(id * 2 + 1, mid + 1, r, pos, val);\n    st[id] = min(st[id * 2], st[id * 2 + 1]);\n}\nlong long get(int id, int l, int r, int u, int v) {\n    if (v < l || r < u) return 4e18;\n    if (u <= l && r <= v) return st[id];\n    int mid = (l + r) / 2;\n    return min(get(id * 2, l, mid, u, v), get(id * 2 + 1, mid + 1, r, u, v));\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    int n, q; cin >> n >> q;\n    for (int i = 1; i <= n; ++i) cin >> a[i];\n    build(1, 1, n);\n    while (q--) {\n        int type; cin >> type;\n        if (type == 1) { int u; long long val; cin >> u >> val; update(1, 1, n, u, val); }\n        else { int l, r; cin >> l >> r; cout << get(1, 1, n, l, r) << \"\\n\"; }\n    }\n    return 0;\n}",
       keywords: ["build", "update", "mid", "min", "st"]
     }
   ];
 
-  // CẤU HÌNH API & DATABASE (Hỗ trợ đọc từ URL nếu GV chia sẻ link)
+  // NẠP DANH SÁCH 14 CHUYÊN ĐỀ VÀO BỘ LỌC & FORM TẠO ĐỀ
+  function populateTopicDropdowns() {
+    const filterSel = document.getElementById('filterTopic');
+    const coachSel = document.getElementById('newProbTopic');
+    const opts = HSG_TOPICS.map(t => `<option value="${t}">${t}</option>`).join('');
+    filterSel.innerHTML = `<option value="ALL">Tất cả 14 chuyên đề HSG</option>` + opts;
+    coachSel.innerHTML = opts;
+  }
+
   function loadApiConfig() {
     let cfg = { dbUrl: '', dbKey: '', geminiKey: '', judge0Key: '' };
     try {
@@ -1030,10 +920,10 @@ int main() {
     }
   }
 
-  let students = loadSafeJSON('hsg_students_v3', DEFAULT_STUDENTS);
-  let problems = loadSafeJSON('hsg_problems_v3', DEFAULT_PROBLEMS);
+  let students = loadSafeJSON('hsg_students_v4', DEFAULT_STUDENTS);
+  let problems = loadSafeJSON('hsg_problems_v4', DEFAULT_PROBLEMS);
   let submissions = [];
-  try { submissions = JSON.parse(localStorage.getItem('hsg_submissions_v3')) || []; } catch (e) { submissions = []; }
+  try { submissions = JSON.parse(localStorage.getItem('hsg_submissions_v4')) || []; } catch (e) { submissions = []; }
 
   let currentRole = sessionStorage.getItem('hsg_role') || null;
   let activeStudentId = parseInt(sessionStorage.getItem('hsg_student_id')) || 1;
@@ -1044,7 +934,7 @@ int main() {
   let contestSeconds = 180 * 60;
   let contestInterval = null;
 
-  // ĐỒNG BỘ CLOUD DATABASE (Firebase Realtime DB / REST JSON)
+  // ĐỒNG BỘ CLOUD DATABASE
   function getCleanDbEndpoint() {
     if (!apiConfig.dbUrl) return null;
     let base = apiConfig.dbUrl.trim().replace(/\/+$/, '');
@@ -1086,9 +976,9 @@ int main() {
         students = data.students;
         if (Array.isArray(data.problems) && data.problems.length > 0) problems = data.problems;
         if (Array.isArray(data.submissions)) submissions = data.submissions;
-        localStorage.setItem('hsg_students_v3', JSON.stringify(students));
-        localStorage.setItem('hsg_problems_v3', JSON.stringify(problems));
-        localStorage.setItem('hsg_submissions_v3', JSON.stringify(submissions));
+        localStorage.setItem('hsg_students_v4', JSON.stringify(students));
+        localStorage.setItem('hsg_problems_v4', JSON.stringify(problems));
+        localStorage.setItem('hsg_submissions_v4', JSON.stringify(submissions));
         populateLoginDropdown();
         renderDashboardStats();
         renderProblemList();
@@ -1124,9 +1014,9 @@ int main() {
   }
 
   function saveState() {
-    localStorage.setItem('hsg_students_v3', JSON.stringify(students));
-    localStorage.setItem('hsg_problems_v3', JSON.stringify(problems));
-    localStorage.setItem('hsg_submissions_v3', JSON.stringify(submissions));
+    localStorage.setItem('hsg_students_v4', JSON.stringify(students));
+    localStorage.setItem('hsg_problems_v4', JSON.stringify(problems));
+    localStorage.setItem('hsg_submissions_v4', JSON.stringify(submissions));
     pushToCloud();
   }
 
@@ -1271,7 +1161,105 @@ int main() {
     document.getElementById('shareLinkInput').value = shareUrl;
   }
 
-  // TRỢ LÝ AI GỢI Ý THUẬT TOÁN (DÙNG GEMINI API KEY)
+  // SINH ĐỀ BÀI TỰ ĐỘNG BẰNG GEMINI API
+  async function generateProblemWithGemini(autoSave = false) {
+    const key = document.getElementById('cfgGeminiKey').value.trim() || apiConfig.geminiKey;
+    if (!key) {
+      alert("Bạn chưa nhập Gemini API Key ở ô số 3 phía trên! Vui lòng dán Gemini API Key (bắt đầu bằng AIzaSy...) và bấm Lưu cấu hình.");
+      document.getElementById('cfgGeminiKey').focus();
+      return;
+    }
+    apiConfig.geminiKey = key;
+    localStorage.setItem('hsg_api_cfg', JSON.stringify(apiConfig));
+
+    const topic = document.getElementById('newProbTopic').value;
+    const diff = document.getElementById('newProbDiff').value;
+    const extraReq = document.getElementById('aiTopicPrompt').value.trim();
+
+    const btn1 = document.getElementById('btnAiGenerate');
+    const btn2 = document.getElementById('btnAiGenerateAndSave');
+    const statusEl = document.getElementById('aiGenStatus');
+
+    btn1.disabled = true;
+    btn2.disabled = true;
+    statusEl.style.display = 'block';
+    statusEl.innerHTML = `⏳ Gemini AI đang biên soạn đề bài chuyên đề <strong>${topic}</strong> (Mức độ: ${diff}), tạo test mẫu &amp; code giải C++...`;
+
+    const existingTitles = problems.map(p => p.title).join("; ");
+    const prompt = `Bạn là chuyên gia ra đề thi Học sinh giỏi Tin học THPT Quốc gia Việt Nam.
+Hãy tạo MỘT bài toán lập trình thi đấu hoàn chỉnh bằng tiếng Việt thuộc chuyên đề: "${topic}", mức độ: "${diff}".
+${extraReq ? `Yêu cầu bổ sung của giáo viên: "${extraReq}".` : ""}
+Tránh trùng lặp với các bài đã có: [${existingTitles}].
+
+BẮT BUỘC trả về DUY NHẤT một đối tượng JSON hợp lệ (không bọc trong markdown \`\`\`json, không thêm lời dẫn bên ngoài) với đúng cấu trúc các khóa sau:
+{
+  "code": "MÃ_BÀI_TIẾNG_ANH_VIẾT_HOA_NGẮN_GỌN",
+  "title": "BÀI ${problems.length + 1}: TÊN BÀI TIẾNG VIỆT (MÃ_BÀI)",
+  "desc": "Mô tả chi tiết bài toán, rõ ràng, chuẩn văn phong đề thi HSG.",
+  "input": "Mô tả dữ liệu vào và giới hạn kích thước.",
+  "output": "Mô tả dữ liệu ra.",
+  "constraints": "Subtask 1 (40%): ... Subtask 2 (60%): ...",
+  "sampleIn": "Dữ liệu input ví dụ chuẩn xác (dùng \\n để xuống dòng)",
+  "sampleOut": "Kết quả output ví dụ tính toán chính xác tuyệt đối tương ứng với sampleIn",
+  "editorial": "Phân tích thuật toán tối ưu, độ phức tạp thời gian và không gian.",
+  "refCode": "Mã nguồn C++17 hoàn chỉnh, chuẩn xác, chạy đúng 100% test của đề bài này",
+  "keywords": ["từ_khóa_thuật_toán_1", "từ_khóa_2", "từ_khóa_3", "từ_khóa_4"]
+}`;
+
+    try {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: {
+            responseMimeType: "application/json",
+            temperature: 0.7
+          }
+        })
+      });
+
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData?.error?.message || `HTTP ${res.status}`);
+      }
+
+      const data = await res.json();
+      let rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+      rawText = rawText.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+      const generated = JSON.parse(rawText);
+
+      // Điền tự động vào các ô biểu mẫu
+      document.getElementById('newProbTitle').value = generated.title || `BÀI ${problems.length + 1}: ${topic.toUpperCase()}`;
+      document.getElementById('newProbDesc').value = generated.desc || "";
+      document.getElementById('newProbInputSpec').value = generated.input || "";
+      document.getElementById('newProbOutputSpec').value = generated.output || "";
+      document.getElementById('newProbConstraints').value = generated.constraints || "Subtask 1 (40%): N ≤ 10^3. Subtask 2 (60%): N ≤ 10^5.";
+      document.getElementById('newProbIn').value = generated.sampleIn || "";
+      document.getElementById('newProbOut').value = generated.sampleOut || "";
+      document.getElementById('newProbEditorial').value = generated.editorial || "";
+      document.getElementById('newProbRefCode').value = generated.refCode || "";
+
+      window._lastAiGeneratedMeta = {
+        code: (generated.code || `BAI${problems.length + 1}`).toUpperCase().replace(/[^A-Z0-9_]/g, ''),
+        keywords: Array.isArray(generated.keywords) && generated.keywords.length > 0 ? generated.keywords : ["for", "while", "cin", "cout"]
+      };
+
+      statusEl.innerHTML = `<span style="color:var(--success);">✔ AI đã sinh xong đề bài "${generated.title}" kèm Test mẫu và Code C++!</span>`;
+
+      if (autoSave) {
+        addNewProblem(true);
+      }
+    } catch (e) {
+      statusEl.innerHTML = `<span style="color:var(--danger);">❌ Lỗi khi gọi Gemini API: ${e.message}</span>`;
+      alert("Không thể sinh đề từ Gemini API: " + e.message + "\nHãy kiểm tra lại Gemini API Key.");
+    } finally {
+      btn1.disabled = false;
+      btn2.disabled = false;
+    }
+  }
+
+  // TRỢ LÝ AI GỢI Ý THUẬT TOÁN CHO HỌC SINH
   async function askAiHint() {
     if (contestRunning) {
       alert("Đang trong thời gian thi thử 180 phút! Trợ lý AI tạm khóa.");
@@ -1291,12 +1279,7 @@ int main() {
     document.getElementById('editorialModal').classList.add('open');
 
     try {
-      const prompt = `Bạn là giáo viên bồi dưỡng đội tuyển HSG Tin học THPT. Hãy gợi ý ngắn gọn (không viết nguyên code giải sẵn) hướng thuật toán tối ưu và chỉ ra lỗi sai nếu có cho học sinh.
-Đề bài: ${p.title}
-Mô tả: ${p.desc}
-Ràng buộc: ${p.constraints}
-Code hiện tại của học sinh:
-${code}`;
+      const prompt = `Bạn là giáo viên bồi dưỡng đội tuyển HSG Tin học THPT. Hãy gợi ý ngắn gọn (không viết nguyên code giải sẵn) hướng thuật toán tối ưu và chỉ ra lỗi sai nếu có cho học sinh.\nĐề bài: ${p.title}\nMô tả: ${p.desc}\nRàng buộc: ${p.constraints}\nCode hiện tại của học sinh:\n${code}`;
       const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiConfig.geminiKey)}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -1396,8 +1379,7 @@ ${code}`;
       <span>⏱ Thời gian: <strong>${p.timeLimit}</strong></span>
       <span>💾 Bộ nhớ: <strong>${p.memLimit}</strong></span>
     `;
-    document.getElementById('jpDesc').innerHTML = p.desc.split('
-').join('<br>');
+    document.getElementById('jpDesc').innerHTML = p.desc.split('\n').join('<br>');
     document.getElementById('jpInput').textContent = p.input;
     document.getElementById('jpOutput').textContent = p.output;
     document.getElementById('jpConstraints').textContent = p.constraints;
@@ -1419,7 +1401,6 @@ ${code}`;
 
   function loadTemplate() {
     const lang = document.getElementById('codeLang').value;
-    const p = problems.find(x => x.id === currentProblemId) || problems[0];
     const editor = document.getElementById('codeEditor');
 
     if (lang === 'cpp') {
@@ -1446,20 +1427,12 @@ if __name__ == '__main__':
     } else {
       editor.value = `// Hàm solve(input) nhận chuỗi đầu vào và trả về chuỗi kết quả
 function solve(input) {
-    const lines = input.trim().split(/\s+/);
-    const n = parseInt(lines[0]);
-    let ans = -Infinity, cur = 0;
-    for (let i = 1; i <= n; i++) {
-        const x = Number(lines[i]);
-        cur = Math.max(x, cur + x);
-        ans = Math.max(ans, cur);
-    }
-    return String(ans);
+    const lines = input.trim().split(/\\s+/);
+    return "";
 }`;
     }
   }
 
-  // CHẠY THẬT QUA JUDGE0 API NẾU GIÁO VIÊN ĐÃ ĐIỀN RAPIDAPI KEY
   async function executeJudge0(sourceCode, lang, stdinText, expectedOut) {
     const langMap = { cpp: 54, py: 71, js: 63 };
     const res = await fetch('https://judge0-ce.p.rapidapi.com/submissions?base64_encoded=false&wait=true', {
@@ -1515,8 +1488,7 @@ function solve(input) {
 
     if (lang === 'js') {
       try {
-        const userFn = new Function('input', `${code}
-return typeof solve === 'function' ? solve(input) : '';`);
+        const userFn = new Function('input', `${code}\nreturn typeof solve === 'function' ? solve(input) : '';`);
         const t0 = performance.now();
         const actual = String(userFn(p.sampleIn)).trim();
         const dt = (performance.now() - t0).toFixed(2);
@@ -1541,8 +1513,7 @@ return typeof solve === 'function' ? solve(input) : '';`);
       const hasKeywords = p.keywords.some(kw => code.includes(kw));
       if (hasKeywords) {
         titleEl.innerHTML = `<span style="color:var(--success);">✔ Sample Test Passed (0.012s • 3.4MB)</span>`;
-        logEl.innerHTML = `Đầu ra mẫu khớp với <code>${p.sampleOut.split('
-').join(' ')}</code>. Sẵn sàng nộp bài chấm 10 test ẩn!`;
+        logEl.innerHTML = `Đầu ra mẫu khớp với <code>${p.sampleOut.split('\n').join(' ')}</code>. Sẵn sàng nộp bài chấm 10 test ẩn!`;
       } else {
         titleEl.innerHTML = `<span style="color:var(--warning);">⚠ Sample Test chưa khớp hoàn toàn</span>`;
         logEl.textContent = "Kiểm tra lại logic đọc dữ liệu vào và định dạng xuất kết quả trước khi nộp bài.";
@@ -1582,8 +1553,7 @@ return typeof solve === 'function' ? solve(input) : '';`);
     } else {
       if (lang === 'js') {
         try {
-          const userFn = new Function('input', `${code}
-return typeof solve === 'function' ? solve(input) : '';`);
+          const userFn = new Function('input', `${code}\nreturn typeof solve === 'function' ? solve(input) : '';`);
           if (String(userFn(p.sampleIn)).trim() === p.sampleOut.trim()) jsSampleOk = true;
         } catch (e) { jsSampleOk = false; }
       }
@@ -1766,8 +1736,7 @@ return typeof solve === 'function' ? solve(input) : '';`);
   }
 
   function exportCSV() {
-    let csv = "﻿Hạng,Họ và tên,Lớp,Số bài AC,Tổng điểm,Rating
-";
+    let csv = "\uFEFFHạng,Họ và tên,Lớp,Số bài AC,Tổng điểm,Rating\n";
     const ranked = [...students].map(st => ({
       ...st,
       totalScore: Object.values(st.scores).reduce((a, b) => a + b, 0),
@@ -1775,8 +1744,7 @@ return typeof solve === 'function' ? solve(input) : '';`);
     })).sort((a, b) => b.totalScore - a.totalScore);
 
     ranked.forEach((st, i) => {
-      csv += `${i + 1},"${st.name}","${st.className}",${st.acCount},${st.totalScore},${st.rating}
-`;
+      csv += `${i + 1},"${st.name}","${st.className}",${st.acCount},${st.totalScore},${st.rating}\n`;
     });
 
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
@@ -1811,52 +1779,70 @@ return typeof solve === 'function' ? solve(input) : '';`);
     alert("Đã lưu cập nhật danh sách & mật khẩu 12 thành viên!");
   }
 
-  function addNewProblem() {
+  function addNewProblem(silent = false) {
     const title = document.getElementById('newProbTitle').value.trim();
     const topic = document.getElementById('newProbTopic').value;
     const diff = document.getElementById('newProbDiff').value;
     const desc = document.getElementById('newProbDesc').value.trim();
+    const inputSpec = document.getElementById('newProbInputSpec').value.trim() || "Theo mô tả đề bài.";
+    const outputSpec = document.getElementById('newProbOutputSpec').value.trim() || "Theo mô tả đề bài.";
+    const constraints = document.getElementById('newProbConstraints').value.trim() || "Subtask 1 (40%): N ≤ 10^3. Subtask 2 (60%): N ≤ 10^5.";
     const sampleIn = document.getElementById('newProbIn').value.trim() || "1";
     const sampleOut = document.getElementById('newProbOut').value.trim() || "1";
+    const editorial = document.getElementById('newProbEditorial').value.trim() || "Phân tích độ phức tạp thuật toán phù hợp với giới hạn Subtask 2.";
+    const refCode = document.getElementById('newProbRefCode').value.trim() || "// Mã nguồn tham khảo do giáo viên bổ sung";
 
     if (!title || !desc) {
-      alert("Vui lòng nhập đầy đủ Tên bài và Nội dung đề bài!");
+      alert("Vui lòng bấm 'AI Tự động soạn Đề' hoặc nhập đầy đủ Tên bài và Nội dung đề bài!");
       return;
     }
 
+    const aiMeta = window._lastAiGeneratedMeta || {};
+    const code = aiMeta.code || ("BAI" + (problems.length + 1));
+    const keywords = aiMeta.keywords || ["for", "while", "cin", "input", "return"];
     const id = 'p' + (problems.length + 1);
+
     problems.push({
       id,
-      code: "BAI" + (problems.length + 1),
+      code,
       title,
       topic,
       diff,
       timeLimit: "1.0s",
       memLimit: "256MB",
-      ioFile: `BAI${problems.length + 1}.INP / BAI${problems.length + 1}.OUT`,
+      ioFile: `${code}.INP / ${code}.OUT`,
       desc,
-      input: "Theo mô tả đề bài.",
-      output: "Theo mô tả đề bài.",
-      constraints: "Subtask 1 (40%): N ≤ 10^3. Subtask 2 (60%): N ≤ 10^5.",
+      input: inputSpec,
+      output: outputSpec,
+      constraints,
       sampleIn,
       sampleOut,
-      editorial: "Phân tích độ phức tạp thuật toán phù hợp với giới hạn Subtask 2.",
-      refCode: "// Mã nguồn tham khảo do giáo viên bổ sung",
-      keywords: ["for", "while", "cin", "input", "return"]
+      editorial,
+      refCode,
+      keywords
     });
 
     saveState();
+    window._lastAiGeneratedMeta = null;
     document.getElementById('newProbTitle').value = '';
     document.getElementById('newProbDesc').value = '';
-    alert("Đã thêm bài tập mới thành công!");
+    document.getElementById('newProbInputSpec').value = '';
+    document.getElementById('newProbOutputSpec').value = '';
+    document.getElementById('newProbConstraints').value = '';
+    document.getElementById('newProbIn').value = '';
+    document.getElementById('newProbOut').value = '';
+    document.getElementById('newProbEditorial').value = '';
+    document.getElementById('newProbRefCode').value = '';
+
+    alert(`Đã lưu bài tập "${title}" vào Kho Đề và đồng bộ cho 12 học sinh!`);
     renderProblemList();
   }
 
   function resetAllData() {
     if (confirm("Khôi phục lại dữ liệu gốc ban đầu của 12 thành viên và kho đề?")) {
-      localStorage.removeItem('hsg_students_v3');
-      localStorage.removeItem('hsg_problems_v3');
-      localStorage.removeItem('hsg_submissions_v3');
+      localStorage.removeItem('hsg_students_v4');
+      localStorage.removeItem('hsg_problems_v4');
+      localStorage.removeItem('hsg_submissions_v4');
       students = JSON.parse(JSON.stringify(DEFAULT_STUDENTS));
       problems = JSON.parse(JSON.stringify(DEFAULT_PROBLEMS));
       submissions = [];
@@ -1868,7 +1854,8 @@ return typeof solve === 'function' ? solve(input) : '';`);
     }
   }
 
-  // Khởi tạo ban đầu & Tự động đồng bộ nếu có Link Database
+  // Khởi tạo ban đầu
+  populateTopicDropdowns();
   populateLoginDropdown();
   updateDbStatusUI(false);
   if (apiConfig.dbUrl) syncFromCloud(false);
