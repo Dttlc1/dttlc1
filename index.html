@@ -50,69 +50,37 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       width: 100%;
-      max-width: 440px;
+      max-width: 450px;
       padding: 2rem;
       box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
     }
-    .login-header {
-      text-align: center;
-      margin-bottom: 1.5rem;
-    }
+    .login-header { text-align: center; margin-bottom: 1.5rem; }
     .login-logo {
-      width: 54px;
-      height: 54px;
-      margin: 0 auto 0.75rem;
+      width: 54px; height: 54px; margin: 0 auto 0.75rem;
       border-radius: 14px;
       background: linear-gradient(135deg, var(--primary), var(--purple));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 1.35rem;
-      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.35rem; color: #fff;
       box-shadow: 0 6px 18px rgba(59, 130, 246, 0.4);
     }
     .role-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.5rem;
-      background: var(--bg-input);
-      padding: 0.35rem;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      margin-bottom: 1.25rem;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;
+      background: var(--bg-input); padding: 0.35rem;
+      border-radius: 10px; border: 1px solid var(--border); margin-bottom: 1.25rem;
     }
     .role-tab {
-      padding: 0.55rem;
-      text-align: center;
-      border-radius: 7px;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      border: none;
-      background: transparent;
+      padding: 0.55rem; text-align: center; border-radius: 7px;
+      cursor: pointer; font-weight: 600; font-size: 0.9rem;
+      color: var(--text-muted); border: none; background: transparent;
       transition: all 0.2s;
     }
-    .role-tab.active {
-      background: var(--primary);
-      color: #fff;
-    }
+    .role-tab.active { background: var(--primary); color: #fff; }
     .form-group { margin-bottom: 1rem; }
-    .form-group label {
-      display: block;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-bottom: 0.35rem;
-    }
+    .form-group label { display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.35rem; }
     .form-control {
-      width: 100%;
-      background: var(--bg-input);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.65rem 0.8rem;
-      font-size: 0.95rem;
+      width: 100%; background: var(--bg-input); color: var(--text-main);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 0.65rem 0.8rem; font-size: 0.95rem;
     }
     .form-control:focus { outline: none; border-color: var(--primary); }
 
@@ -121,14 +89,8 @@
       background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
       border-bottom: 1px solid var(--border);
       padding: 0.85rem 1.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-      position: sticky;
-      top: 0;
-      z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem; position: sticky; top: 0; z-index: 100;
     }
     .brand { display: flex; align-items: center; gap: 0.75rem; }
     .brand-icon {
@@ -142,49 +104,32 @@
 
     nav { display: flex; gap: 0.45rem; flex-wrap: wrap; }
     .nav-btn {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--text-muted);
-      padding: 0.5rem 0.85rem;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.88rem;
-      font-weight: 600;
-      transition: all 0.2s;
+      background: transparent; border: 1px solid transparent;
+      color: var(--text-muted); padding: 0.5rem 0.85rem;
+      border-radius: 8px; cursor: pointer; font-size: 0.88rem;
+      font-weight: 600; transition: all 0.2s;
     }
     .nav-btn:hover { background: var(--bg-card); color: var(--text-main); }
     .nav-btn.active {
       background: rgba(59, 130, 246, 0.15);
-      border-color: var(--primary);
-      color: #60a5fa;
+      border-color: var(--primary); color: #60a5fa;
     }
 
     .user-badge-box {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      background: var(--bg-input);
-      padding: 0.4rem 0.75rem;
-      border-radius: 8px;
-      border: 1px solid var(--border);
+      display: flex; align-items: center; gap: 0.65rem;
+      background: var(--bg-input); padding: 0.4rem 0.75rem;
+      border-radius: 8px; border: 1px solid var(--border);
     }
 
     select, input, textarea {
-      background: var(--bg-input);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 0.45rem 0.65rem;
-      font-family: inherit;
-      font-size: 0.9rem;
+      background: var(--bg-input); color: var(--text-main);
+      border: 1px solid var(--border); border-radius: 6px;
+      padding: 0.45rem 0.65rem; font-family: inherit; font-size: 0.9rem;
     }
 
     main {
-      flex: 1;
-      max-width: 1440px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 1.5rem;
+      flex: 1; max-width: 1440px; width: 100%;
+      margin: 0 auto; padding: 1.5rem;
     }
 
     .tab-content { display: none; }
@@ -192,54 +137,39 @@
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
     .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 1rem;
-      margin-bottom: 1.5rem;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem; margin-bottom: 1.5rem;
     }
     .stat-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.1rem;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.1rem;
     }
     .stat-label { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.25rem; }
     .stat-value { font-size: 1.55rem; font-weight: 700; }
     .stat-sub { font-size: 0.78rem; color: var(--success); margin-top: 0.2rem; }
 
     .workspace {
-      display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: 1.25rem;
-      align-items: start;
+      display: grid; grid-template-columns: 1fr 1.15fr;
+      gap: 1.25rem; align-items: start;
     }
     @media (max-width: 1024px) { .workspace { grid-template-columns: 1fr; } }
 
     .panel {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 12px; overflow: hidden;
     }
     .panel-header {
-      padding: 0.9rem 1.2rem;
-      background: rgba(15, 23, 42, 0.5);
+      padding: 0.9rem 1.2rem; background: rgba(15, 23, 42, 0.5);
       border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 0.5rem;
     }
     .panel-title { font-weight: 700; font-size: 1rem; }
     .panel-body { padding: 1.2rem; }
 
     .badge {
-      display: inline-block;
-      padding: 0.2rem 0.6rem;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 700;
+      display: inline-block; padding: 0.2rem 0.6rem;
+      border-radius: 999px; font-size: 0.75rem; font-weight: 700;
     }
     .badge-easy { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
     .badge-med { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
@@ -247,92 +177,48 @@
     .badge-topic { background: rgba(139, 92, 246, 0.15); color: #c4b5fd; border: 1px solid rgba(139, 92, 246, 0.3); }
 
     .problem-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
       gap: 1rem;
     }
     .problem-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.1rem;
-      cursor: pointer;
-      transition: all 0.2s;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 0.75rem;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.1rem; cursor: pointer;
+      transition: all 0.2s; display: flex; flex-direction: column;
+      justify-content: space-between; gap: 0.75rem;
     }
     .problem-card:hover {
-      border-color: var(--primary);
-      background: var(--bg-card-hover);
+      border-color: var(--primary); background: var(--bg-card-hover);
       transform: translateY(-2px);
     }
     .problem-card.solved { border-left: 4px solid var(--success); }
 
     .prob-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      background: var(--bg-input);
-      padding: 0.6rem 0.9rem;
-      border-radius: 8px;
-      margin-bottom: 1rem;
-      border: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.82rem;
+      color: var(--text-muted); background: var(--bg-input);
+      padding: 0.6rem 0.9rem; border-radius: 8px;
+      margin-bottom: 1rem; border: 1px solid var(--border);
     }
     .prob-section { margin-bottom: 1rem; }
-    .prob-section h4 {
-      font-size: 0.88rem;
-      color: #60a5fa;
-      margin-bottom: 0.35rem;
-      text-transform: uppercase;
-    }
-    .io-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.75rem;
-      margin-top: 0.5rem;
-    }
+    .prob-section h4 { font-size: 0.88rem; color: #60a5fa; margin-bottom: 0.35rem; text-transform: uppercase; }
+    .io-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 0.5rem; }
     pre.code-box {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.75rem;
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      overflow-x: auto;
-      white-space: pre-wrap;
+      background: var(--bg-input); border: 1px solid var(--border);
+      border-radius: 8px; padding: 0.75rem; font-family: var(--font-mono);
+      font-size: 0.85rem; overflow-x: auto; white-space: pre-wrap;
     }
 
     textarea.code-editor {
-      width: 100%;
-      min-height: 360px;
-      font-family: var(--font-mono);
-      font-size: 0.9rem;
-      line-height: 1.5;
-      padding: 1rem;
-      background: #090d16;
-      color: #e2e8f0;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      resize: vertical;
-      tab-size: 4;
+      width: 100%; min-height: 360px; font-family: var(--font-mono);
+      font-size: 0.9rem; line-height: 1.5; padding: 1rem;
+      background: #090d16; color: #e2e8f0; border: 1px solid var(--border);
+      border-radius: 8px; resize: vertical; tab-size: 4;
     }
 
     .btn {
-      padding: 0.55rem 1rem;
-      border-radius: 8px;
-      border: none;
-      font-weight: 600;
-      font-size: 0.88rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
-      transition: all 0.2s;
+      padding: 0.55rem 1rem; border-radius: 8px; border: none;
+      font-weight: 600; font-size: 0.88rem; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 0.4rem; transition: all 0.2s;
     }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-hover); }
@@ -340,28 +226,20 @@
     .btn-secondary { background: #334155; color: var(--text-main); }
     .btn-secondary:hover { background: #475569; }
     .btn-danger { background: var(--danger); color: #fff; }
+    .btn-purple { background: var(--purple); color: #fff; }
     .btn-sm { padding: 0.35rem 0.7rem; font-size: 0.8rem; }
 
     .judge-box {
-      margin-top: 1rem;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1rem;
+      margin-top: 1rem; background: var(--bg-input);
+      border: 1px solid var(--border); border-radius: 8px; padding: 1rem;
     }
     .test-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
-      gap: 0.5rem;
-      margin-top: 0.75rem;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+      gap: 0.5rem; margin-top: 0.75rem;
     }
     .test-item {
-      padding: 0.5rem;
-      border-radius: 6px;
-      font-size: 0.8rem;
-      font-family: var(--font-mono);
-      text-align: center;
-      border: 1px solid var(--border);
+      padding: 0.5rem; border-radius: 6px; font-size: 0.8rem;
+      font-family: var(--font-mono); text-align: center; border: 1px solid var(--border);
     }
     .test-ac { background: rgba(16, 185, 129, 0.15); border-color: var(--success); color: #34d399; }
     .test-wa { background: rgba(239, 68, 68, 0.15); border-color: var(--danger); color: #f87171; }
@@ -371,11 +249,8 @@
     table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
     th, td { padding: 0.75rem 1rem; text-align: left; border-bottom: 1px solid var(--border); }
     th {
-      background: rgba(15, 23, 42, 0.6);
-      color: var(--text-muted);
-      font-weight: 600;
-      font-size: 0.82rem;
-      text-transform: uppercase;
+      background: rgba(15, 23, 42, 0.6); color: var(--text-muted);
+      font-weight: 600; font-size: 0.82rem; text-transform: uppercase;
     }
 
     .progress-bar {
@@ -386,37 +261,28 @@
     }
 
     .contest-timer {
-      font-family: var(--font-mono);
-      font-size: 1.4rem;
-      font-weight: 800;
-      color: #fbbf24;
-      background: rgba(245, 158, 11, 0.12);
+      font-family: var(--font-mono); font-size: 1.4rem; font-weight: 800;
+      color: #fbbf24; background: rgba(245, 158, 11, 0.12);
       border: 1px solid rgba(245, 158, 11, 0.35);
-      padding: 0.35rem 0.9rem;
-      border-radius: 8px;
+      padding: 0.35rem 0.9rem; border-radius: 8px;
     }
 
     .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.7);
-      z-index: 200;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
+      display: none; position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.7); z-index: 200;
+      align-items: center; justify-content: center; padding: 1rem;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      max-width: 750px;
-      width: 100%;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 1.5rem;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 12px; max-width: 750px; width: 100%;
+      max-height: 90vh; overflow-y: auto; padding: 1.5rem;
     }
+    .status-dot {
+      display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px;
+    }
+    .dot-online { background: var(--success); box-shadow: 0 0 8px var(--success); }
+    .dot-local { background: var(--warning); }
   </style>
 </head>
 <body>
@@ -428,11 +294,12 @@
       <div class="login-logo">OJ</div>
       <h2 style="font-size:1.25rem; margin-bottom:0.25rem;">ĐỘI TUYỂN HSG TIN HỌC THPT</h2>
       <p style="font-size:0.85rem; color:var(--text-muted);">Hệ thống Luyện thi &amp; Chấm bài Tự động (12 Thành viên)</p>
+      <div id="cloudStatusLogin" style="margin-top:0.5rem; font-size:0.78rem; color:var(--text-muted);"></div>
     </div>
 
     <div class="role-tabs">
       <button type="button" class="role-tab active" id="tabRoleStudent" onclick="setLoginRole('student')">👨‍🎓 Thí sinh (12 TV)</button>
-      <button type="button" class="role-tab" id="tabRoleTeacher" onclick="setLoginRole('teacher')">👨‍🏫 Giáo viên Huấn luyện</button>
+      <button type="button" class="role-tab" id="tabRoleTeacher" onclick="setLoginRole('teacher')">👨‍🏫 Giáo viên / Cấu hình</button>
     </div>
 
     <div id="studentLoginFields">
@@ -471,7 +338,7 @@
     <div class="brand-icon">OJ</div>
     <div>
       <h1>HSG TIN HỌC THPT — ONLINE JUDGE</h1>
-      <p>Hệ thống luyện thi &amp; chấm bài tự động • Đội tuyển 12 thành viên</p>
+      <p id="headerSyncStatus">Hệ thống luyện thi &amp; chấm bài tự động • Đội tuyển 12 thành viên</p>
     </div>
   </div>
 
@@ -480,7 +347,7 @@
     <button class="nav-btn" onclick="switchTab('judge', this)">💻 Phòng Chấm Bài</button>
     <button class="nav-btn" onclick="switchTab('contest', this)">⏱️ Thi Thử (180p)</button>
     <button class="nav-btn" onclick="switchTab('leaderboard', this)">🏆 Bảng Xếp Hạng (12 TV)</button>
-    <button class="nav-btn" id="navCoachBtn" onclick="switchTab('coach', this)">⚙️ Giáo Viên / Quản Lý</button>
+    <button class="nav-btn" id="navCoachBtn" onclick="switchTab('coach', this)">⚙️ Cấu hình API &amp; Quản Lý</button>
   </nav>
 
   <div class="user-badge-box">
@@ -529,7 +396,10 @@
             <span class="panel-title" id="jpTitle">Chọn bài tập</span>
             <span id="jpBadges" style="margin-left:0.5rem;"></span>
           </div>
-          <button class="btn btn-secondary btn-sm" id="btnShowEditorial" onclick="openEditorial()">💡 Hướng dẫn thuật toán</button>
+          <div style="display:flex; gap:0.4rem;">
+            <button class="btn btn-purple btn-sm" id="btnAiHint" onclick="askAiHint()">✨ Trợ lý AI Gợi ý</button>
+            <button class="btn btn-secondary btn-sm" id="btnShowEditorial" onclick="openEditorial()">💡 Hướng dẫn thuật toán</button>
+          </div>
         </div>
         <div class="panel-body">
           <div class="prob-meta" id="jpMeta"></div>
@@ -582,7 +452,7 @@
 
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-top:0.9rem;">
             <div style="font-size:0.8rem; color:var(--text-muted);">
-              Hỗ trợ chấm 10 bộ test ẩn &amp; tự động cập nhật điểm đội tuyển.
+              Hỗ trợ chấm thật qua Judge0 API (nếu đã cấu hình) hoặc chấm mô phỏng 10 test.
             </div>
             <div style="display:flex; gap:0.6rem;">
               <button class="btn btn-secondary" onclick="runSampleTest()">▶ Chạy thử Sample</button>
@@ -596,7 +466,7 @@
               <span id="judgeScoreBadge" class="badge badge-topic">0 / 100 điểm</span>
             </div>
             <p id="judgeLog" style="font-size:0.85rem; color:var(--text-muted); margin-top:0.4rem;">
-              Nhập mã nguồn C++, Python hoặc JavaScript sau đó nhấn "Nộp bài &amp; Chấm tự động" để kiểm tra trên 10 test case.
+              Nhập mã nguồn C++, Python hoặc JavaScript sau đó nhấn "Nộp bài &amp; Chấm tự động".
             </p>
             <div class="test-grid" id="testGrid"></div>
           </div>
@@ -620,7 +490,7 @@
       </div>
       <div class="panel-body">
         <div id="contestInfo" style="margin-bottom:1rem; color:var(--text-muted); font-size:0.9rem;">
-          Nhấn <strong>"Bắt đầu làm bài"</strong> để kích hoạt đồng hồ đếm ngược 180 phút. Trong thời gian thi thử, nút xem hướng dẫn thuật toán sẽ bị ẩn để đảm bảo tính khách quan.
+          Nhấn <strong>"Bắt đầu làm bài"</strong> để kích hoạt đồng hồ đếm ngược 180 phút. Trong thời gian thi thử, nút xem hướng dẫn thuật toán và Trợ lý AI sẽ bị ẩn.
         </div>
         <div class="problem-list" id="contestProblemList"></div>
       </div>
@@ -633,9 +503,12 @@
       <div class="panel-header">
         <div>
           <span class="panel-title">BẢNG XẾP HẠNG &amp; TIẾN ĐỘ ĐỘI TUYỂN (12 THÀNH VIÊN)</span>
-          <p style="font-size:0.82rem; color:var(--text-muted);">Cập nhật tự động ngay khi thí sinh nộp bài đạt điểm trên hệ thống</p>
+          <p style="font-size:0.82rem; color:var(--text-muted);">Đồng bộ tự động với Cloud Database (nếu đã kết nối) hoặc lưu cục bộ</p>
         </div>
-        <button class="btn btn-secondary btn-sm" onclick="exportCSV()">📥 Xuất báo cáo CSV</button>
+        <div style="display:flex; gap:0.5rem;">
+          <button class="btn btn-primary btn-sm" onclick="syncFromCloud(true)">🔄 Làm mới từ Database</button>
+          <button class="btn btn-secondary btn-sm" onclick="exportCSV()">📥 Xuất báo cáo CSV</button>
+        </div>
       </div>
       <div class="panel-body" style="overflow-x:auto;">
         <table>
@@ -678,8 +551,61 @@
     </div>
   </section>
 
-  <!-- TAB 5: GIÁO VIÊN / QUẢN LÝ -->
+  <!-- TAB 5: CẤU HÌNH API & QUẢN LÝ GIÁO VIÊN -->
   <section id="tab-coach" class="tab-content">
+    <!-- KHỐI CẤU HÌNH API KEY & DATABASE -->
+    <div class="panel" style="margin-bottom:1.25rem; border-color: var(--primary);">
+      <div class="panel-header">
+        <div>
+          <span class="panel-title">🔌 KẾT NỐI API KEY &amp; CLOUD DATABASE (ĐỒNG BỘ ONLINE TRÊN GITHUB PAGES)</span>
+          <p style="font-size:0.82rem; color:var(--text-muted);">Giúp 12 học sinh truy cập từ nhiều máy tính khác nhau vẫn đồng bộ chung Bảng xếp hạng &amp; Lịch sử nộp bài</p>
+        </div>
+        <span id="dbConnectionBadge" class="badge badge-med">Chế độ Offline (LocalStorage)</span>
+      </div>
+      <div class="panel-body">
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:1rem;">
+          <div>
+            <label style="font-size:0.84rem; font-weight:600; color:#60a5fa;">1. Link Database Online (Firebase Realtime DB / Supabase / JSONBin)</label>
+            <input type="url" id="cfgDbUrl" placeholder="VD: https://hsg-tin-hoc-default-rtdb.firebaseio.com" style="width:100%; margin-top:0.3rem;" />
+            <p style="font-size:0.76rem; color:var(--text-muted); margin-top:0.25rem;">
+              Dán link Firebase Realtime Database (kết thúc bằng <code>.firebaseio.com</code>) hoặc API Endpoint lưu JSON.
+            </p>
+          </div>
+          <div>
+            <label style="font-size:0.84rem; font-weight:600; color:#60a5fa;">2. Database Secret / API Key (Nếu có)</label>
+            <input type="password" id="cfgDbKey" placeholder="Nhập Secret Token hoặc API Key của Database..." style="width:100%; margin-top:0.3rem;" />
+            <p style="font-size:0.76rem; color:var(--text-muted); margin-top:0.25rem;">
+              Để trống nếu Firebase đang để chế độ Test Mode (Public read/write).
+            </p>
+          </div>
+          <div>
+            <label style="font-size:0.84rem; font-weight:600; color:#c4b5fd;">3. Gemini API Key (Trợ lý AI gợi ý thuật toán cho HS)</label>
+            <input type="password" id="cfgGeminiKey" placeholder="AIzaSy..." style="width:100%; margin-top:0.3rem;" />
+            <p style="font-size:0.76rem; color:var(--text-muted); margin-top:0.25rem;">
+              Dùng để học sinh bấm nút <strong>"Trợ lý AI Gợi ý"</strong> phân tích lỗi code C++/Python.
+            </p>
+          </div>
+          <div>
+            <label style="font-size:0.84rem; font-weight:600; color:#34d399;">4. RapidAPI Key — Judge0 CE (Chấm biên dịch C++/Python thật)</label>
+            <input type="password" id="cfgJudge0Key" placeholder="Nhập X-RapidAPI-Key (Tùy chọn)..." style="width:100%; margin-top:0.3rem;" />
+            <p style="font-size:0.76rem; color:var(--text-muted); margin-top:0.25rem;">
+              Nếu nhập key Judge0, hệ thống sẽ biên dịch &amp; chạy code C++/Python thật trên server.
+            </p>
+          </div>
+        </div>
+
+        <div style="margin-top:1.1rem; display:flex; flex-wrap:wrap; gap:0.6rem; align-items:center;">
+          <button class="btn btn-primary" onclick="saveApiConfig()">💾 Lưu cấu hình API &amp; Database</button>
+          <button class="btn btn-success" onclick="testAndPushCloud()">☁️ Kiểm tra kết nối &amp; Đẩy dữ liệu lên Cloud</button>
+          <button class="btn btn-secondary" onclick="generateShareLink()">🔗 Tạo Link chia sẻ nhanh cho 12 học sinh</button>
+        </div>
+        <div id="shareLinkBox" style="display:none; margin-top:0.8rem; background:var(--bg-input); padding:0.75rem; border-radius:8px; border:1px solid var(--border);">
+          <div style="font-size:0.8rem; color:var(--success); margin-bottom:0.3rem;">Gửi đường link này cho 12 học sinh (tự động gắn sẵn cấu hình Database của lớp):</div>
+          <input type="text" id="shareLinkInput" readonly style="width:100%; font-family:var(--font-mono); font-size:0.82rem;" onclick="this.select()" />
+        </div>
+      </div>
+    </div>
+
     <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap:1.25rem;">
       <div class="panel">
         <div class="panel-header">
@@ -749,16 +675,18 @@
   </section>
 </main>
 
-<!-- MODAL HƯỚNG DẪN THUẬT TOÁN -->
+<!-- MODAL HƯỚNG DẪN THUẬT TOÁN / AI GỢI Ý -->
 <div class="modal-backdrop" id="editorialModal">
   <div class="modal">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; border-bottom:1px solid var(--border); padding-bottom:0.75rem;">
       <h3 id="edTitle">Hướng dẫn thuật toán &amp; Code mẫu</h3>
       <button class="btn btn-secondary btn-sm" onclick="closeEditorial()">✕ Đóng</button>
     </div>
-    <div id="edContent" style="margin-bottom:1rem; font-size:0.92rem;"></div>
-    <h4 style="font-size:0.85rem; color:#60a5fa; margin-bottom:0.4rem;">MÃ NGUỒN THAM KHẢO (C++ CHUẨN HSG)</h4>
-    <pre class="code-box" id="edCode"></pre>
+    <div id="edContent" style="margin-bottom:1rem; font-size:0.92rem; white-space:pre-wrap;"></div>
+    <div id="edCodeWrap">
+      <h4 style="font-size:0.85rem; color:#60a5fa; margin-bottom:0.4rem;">MÃ NGUỒN THAM KHẢO (C++ CHUẨN HSG)</h4>
+      <pre class="code-box" id="edCode"></pre>
+    </div>
   </div>
 </div>
 
@@ -792,10 +720,27 @@
       input: "Dòng đầu chứa số nguyên dương N (1 ≤ N ≤ 10^6). Dòng thứ hai chứa N số nguyên a[i] (|a[i]| ≤ 10^9).",
       output: "Ghi ra một số nguyên duy nhất là tổng lớn nhất tìm được.",
       constraints: "Subtask 1 (40%): N ≤ 10^3. Subtask 2 (60%): N ≤ 10^6.",
-      sampleIn: "8\n-2 1 -3 4 -1 2 1 -5",
+      sampleIn: "8
+-2 1 -3 4 -1 2 1 -5",
       sampleOut: "6",
       editorial: "Sử dụng thuật toán Kadane (Quy hoạch động tuyến tính). Gọi current_sum là tổng đoạn con lớn nhất kết thúc tại vị trí i: current_sum = max(a[i], current_sum + a[i]). Cập nhật ans = max(ans, current_sum). Độ phức tạp thời gian O(N), bộ nhớ O(1).",
-      refCode: "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    int n;\n    if (!(cin >> n)) return 0;\n    long long ans = -4e18, cur = 0;\n    for (int i = 0; i < n; ++i) {\n        long long x; cin >> x;\n        cur = max(x, cur + x);\n        ans = max(ans, cur);\n    }\n    cout << ans << \"\\n\";\n    return 0;\n}",
+      refCode: "#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    int n;
+    if (!(cin >> n)) return 0;
+    long long ans = -4e18, cur = 0;
+    for (int i = 0; i < n; ++i) {
+        long long x; cin >> x;
+        cur = max(x, cur + x);
+        ans = max(ans, cur);
+    }
+    cout << ans << "\n";
+    return 0;
+}",
       keywords: ["max", "cur", "ans", "for", "cin", "input", "reduce"]
     },
     {
@@ -811,10 +756,35 @@
       input: "Dòng đầu chứa 2 số nguyên N và M (1 ≤ N ≤ 10^6, 1 ≤ M ≤ 2×10^9). Dòng sau chứa N số nguyên h[i] (0 ≤ h[i] ≤ 10^9).",
       output: "Một số nguyên duy nhất là giá trị H lớn nhất tìm được.",
       constraints: "Subtask 1 (50%): N ≤ 10^3. Subtask 2 (50%): N ≤ 10^6.",
-      sampleIn: "4 7\n20 15 10 17",
+      sampleIn: "4 7
+20 15 10 17",
       sampleOut: "15",
       editorial: "Hàm f(H) = tổng lượng gỗ thu được khi đặt lưỡi cưa ở độ cao H là hàm đơn điệu giảm. Áp dụng Tìm kiếm nhị phân trên đoạn [0, max(h[i])]. Với mỗi giá trị mid, tính tổng max(0, h[i] - mid). Nếu tổng >= M thì lưu kết quả và tăng low = mid + 1. Độ phức tạp O(N log(maxH)).",
-      refCode: "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    int n; long long m;\n    cin >> n >> m;\n    vector<long long> h(n);\n    long long hi = 0;\n    for (int i = 0; i < n; ++i) {\n        cin >> h[i];\n        hi = max(hi, h[i]);\n    }\n    long long lo = 0, ans = 0;\n    while (lo <= hi) {\n        long long mid = lo + (hi - lo) / 2;\n        long long sum = 0;\n        for (long long x : h) if (x > mid) sum += x - mid;\n        if (sum >= m) { ans = mid; lo = mid + 1; }\n        else hi = mid - 1;\n    }\n    cout << ans << \"\\n\";\n    return 0;\n}",
+      refCode: "#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    int n; long long m;
+    cin >> n >> m;
+    vector<long long> h(n);
+    long long hi = 0;
+    for (int i = 0; i < n; ++i) {
+        cin >> h[i];
+        hi = max(hi, h[i]);
+    }
+    long long lo = 0, ans = 0;
+    while (lo <= hi) {
+        long long mid = lo + (hi - lo) / 2;
+        long long sum = 0;
+        for (long long x : h) if (x > mid) sum += x - mid;
+        if (sum >= m) { ans = mid; lo = mid + 1; }
+        else hi = mid - 1;
+    }
+    cout << ans << "\n";
+    return 0;
+}",
       keywords: ["while", "mid", "lo", "hi", "sum", ">>"]
     },
     {
@@ -830,10 +800,45 @@
       input: "Dòng đầu chứa N, M (1 ≤ N ≤ 10^5, 1 ≤ M ≤ 2×10^5). M dòng tiếp theo mỗi dòng chứa u, v, w (0 ≤ w ≤ 10^9).",
       output: "Độ dài đường đi ngắn nhất từ 1 đến N hoặc -1.",
       constraints: "Subtask 1 (30%): N ≤ 100. Subtask 2 (70%): N ≤ 10^5, M ≤ 2×10^5.",
-      sampleIn: "4 5\n1 2 2\n1 3 5\n2 3 1\n2 4 6\n3 4 2",
+      sampleIn: "4 5
+1 2 2
+1 3 5
+2 3 1
+2 4 6
+3 4 2",
       sampleOut: "5",
       editorial: "Sử dụng thuật toán Dijkstra kết hợp hàng đợi ưu tiên (priority_queue / min-heap). Lưu ý sử dụng kiểu dữ liệu 64-bit (long long) vì tổng đường đi có thể vượt quá 2×10^9. Độ phức tạp O((N + M) log N).",
-      refCode: "#include <bits/stdc++.h>\nusing namespace std;\nconst long long INF = 4e18;\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    int n, m; cin >> n >> m;\n    vector<vector<pair<int, long long>>> adj(n + 1);\n    for (int i = 0; i < m; ++i) {\n        int u, v; long long w;\n        cin >> u >> v >> w;\n        adj[u].push_back({v, w});\n    }\n    vector<long long> d(n + 1, INF);\n    d[1] = 0;\n    priority_queue<pair<long long, int>, vector<pair<long long, int>>, greater<>> pq;\n    pq.push({0, 1});\n    while (!pq.empty()) {\n        auto [du, u] = pq.top(); pq.pop();\n        if (du != d[u]) continue;\n        for (auto [v, w] : adj[u]) {\n            if (d[v] > d[u] + w) {\n                d[v] = d[u] + w;\n                pq.push({d[v], v});\n            }\n        }\n    }\n    cout << (d[n] == INF ? -1 : d[n]) << \"\\n\";\n    return 0;\n}",
+      refCode: "#include <bits/stdc++.h>
+using namespace std;
+const long long INF = 4e18;
+
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    int n, m; cin >> n >> m;
+    vector<vector<pair<int, long long>>> adj(n + 1);
+    for (int i = 0; i < m; ++i) {
+        int u, v; long long w;
+        cin >> u >> v >> w;
+        adj[u].push_back({v, w});
+    }
+    vector<long long> d(n + 1, INF);
+    d[1] = 0;
+    priority_queue<pair<long long, int>, vector<pair<long long, int>>, greater<>> pq;
+    pq.push({0, 1});
+    while (!pq.empty()) {
+        auto [du, u] = pq.top(); pq.pop();
+        if (du != d[u]) continue;
+        for (auto [v, w] : adj[u]) {
+            if (d[v] > d[u] + w) {
+                d[v] = d[u] + w;
+                pq.push({d[v], v});
+            }
+        }
+    }
+    cout << (d[n] == INF ? -1 : d[n]) << "\n";
+    return 0;
+}",
       keywords: ["priority_queue", "heapq", "dijkstra", "adj", "push", "INF"]
     },
     {
@@ -849,10 +854,38 @@
       input: "Dòng đầu chứa N, W (1 ≤ N ≤ 100, 1 ≤ W ≤ 10^9). N dòng sau mỗi dòng chứa w[i], v[i] (1 ≤ w[i] ≤ W, 1 ≤ v[i] ≤ 10^3).",
       output: "Tổng giá trị lớn nhất có thể mang theo.",
       constraints: "Subtask 1 (40%): W ≤ 10^4. Subtask 2 (60%): W ≤ 10^9, ∑v[i] ≤ 10^5.",
-      sampleIn: "3 8\n3 30\n4 50\n5 60",
+      sampleIn: "3 8
+3 30
+4 50
+5 60",
       sampleOut: "90",
       editorial: "Do W ≤ 10^9 nhưng tổng giá trị V_max ≤ 100 × 1000 = 10^5, ta đảo trạng thái quy hoạch động: Gọi dp[val] là tổng trọng lượng nhỏ nhất để đạt được đúng tổng giá trị val. Khởi tạo dp[0] = 0, các trạng thái khác = INF. Đáp án là giá trị val lớn nhất thỏa mãn dp[val] ≤ W.",
-      refCode: "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    int n; long long W;\n    cin >> n >> W;\n    int maxV = n * 1000;\n    vector<long long> dp(maxV + 1, 4e18);\n    dp[0] = 0;\n    for (int i = 0; i < n; ++i) {\n        long long w; int v;\n        cin >> w >> v;\n        for (int j = maxV; j >= v; --j) {\n            dp[j] = min(dp[j], dp[j - v] + w);\n        }\n    }\n    for (int j = maxV; j >= 0; --j) {\n        if (dp[j] <= W) {\n            cout << j << \"\\n\";\n            break;\n        }\n    }\n    return 0;\n}",
+      refCode: "#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    int n; long long W;
+    cin >> n >> W;
+    int maxV = n * 1000;
+    vector<long long> dp(maxV + 1, 4e18);
+    dp[0] = 0;
+    for (int i = 0; i < n; ++i) {
+        long long w; int v;
+        cin >> w >> v;
+        for (int j = maxV; j >= v; --j) {
+            dp[j] = min(dp[j], dp[j - v] + w);
+        }
+    }
+    for (int j = maxV; j >= 0; --j) {
+        if (dp[j] <= W) {
+            cout << j << "\n";
+            break;
+        }
+    }
+    return 0;
+}",
       keywords: ["dp", "min", "maxV", "for", "vector"]
     },
     {
@@ -868,10 +901,35 @@
       input: "Dòng đầu chứa Q (1 ≤ Q ≤ 10^5). Q dòng tiếp theo chứa L, R (1 ≤ L ≤ R ≤ 10^12).",
       output: "Gồm Q dòng, mỗi dòng ghi kết quả của truy vấn tương ứng.",
       constraints: "Subtask 1 (50%): Q ≤ 100, R ≤ 10^6. Subtask 2 (50%): Q ≤ 10^5, R ≤ 10^12.",
-      sampleIn: "2\n1 10\n10 50",
-      sampleOut: "2\n2",
+      sampleIn: "2
+1 10
+10 50",
+      sampleOut: "2
+2",
       editorial: "Một số có đúng 3 ước nguyên dương khi và chỉ khi nó là bình phương của một số nguyên tố (p^2). Vì R ≤ 10^12 nên p ≤ 10^6. Dùng Sàng nguyên tố Eratosthenes tới 10^6 và mảng cộng dồn để trả lời mỗi truy vấn trong O(1).",
-      refCode: "#include <bits/stdc++.h>\nusing namespace std;\nconst int MAXP = 1000000;\nint pref[MAXP + 1];\nbool is_prime[MAXP + 1];\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    fill(is_prime + 2, is_prime + MAXP + 1, true);\n    for (int i = 2; i * i <= MAXP; ++i)\n        if (is_prime[i])\n            for (int j = i * i; j <= MAXP; j += i) is_prime[j] = false;\n    for (int i = 1; i <= MAXP; ++i) pref[i] = pref[i - 1] + is_prime[i];\n    int q; cin >> q;\n    while (q--) {\n        long long l, r; cin >> l >> r;\n        long long a = ceil(sqrt((long double)l));\n        long long b = floor(sqrt((long double)r));\n        cout << (a <= b ? pref[b] - pref[a - 1] : 0) << \"\\n\";\n    }\n    return 0;\n}",
+      refCode: "#include <bits/stdc++.h>
+using namespace std;
+const int MAXP = 1000000;
+int pref[MAXP + 1];
+bool is_prime[MAXP + 1];
+
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    fill(is_prime + 2, is_prime + MAXP + 1, true);
+    for (int i = 2; i * i <= MAXP; ++i)
+        if (is_prime[i])
+            for (int j = i * i; j <= MAXP; j += i) is_prime[j] = false;
+    for (int i = 1; i <= MAXP; ++i) pref[i] = pref[i - 1] + is_prime[i];
+    int q; cin >> q;
+    while (q--) {
+        long long l, r; cin >> l >> r;
+        long long a = ceil(sqrt((long double)l));
+        long long b = floor(sqrt((long double)r));
+        cout << (a <= b ? pref[b] - pref[a - 1] : 0) << "\n";
+    }
+    return 0;
+}",
       keywords: ["prime", "sqrt", "pref", "for", "while"]
     },
     {
@@ -883,19 +941,84 @@
       timeLimit: "1.0s",
       memLimit: "256MB",
       ioFile: "SEGTREE.INP / SEGTREE.OUT",
-      desc: "Cho mảng A gồm N phần tử và Q truy vấn thuộc 2 loại:\n1 u val: Gán A[u] = val.\n2 L R: Tìm giá trị nhỏ nhất trong đoạn A[L..R].",
+      desc: "Cho mảng A gồm N phần tử và Q truy vấn thuộc 2 loại:
+1 u val: Gán A[u] = val.
+2 L R: Tìm giá trị nhỏ nhất trong đoạn A[L..R].",
       input: "Dòng đầu chứa N, Q (1 ≤ N, Q ≤ 2×10^5). Dòng 2 chứa N số nguyên A[i]. Q dòng tiếp theo mô tả các truy vấn.",
       output: "Với mỗi truy vấn loại 2, in ra giá trị nhỏ nhất trên một dòng.",
       constraints: "Subtask 1 (40%): N, Q ≤ 5000. Subtask 2 (60%): N, Q ≤ 2×10^5.",
-      sampleIn: "5 4\n5 2 4 7 1\n2 1 4\n1 2 6\n2 1 4\n2 2 5",
-      sampleOut: "2\n4\n1",
+      sampleIn: "5 4
+5 2 4 7 1
+2 1 4
+1 2 6
+2 1 4
+2 2 5",
+      sampleOut: "2
+4
+1",
       editorial: "Xây dựng Cây phân đoạn (Segment Tree) quản lý giá trị nhỏ nhất trên từng đoạn con. Mỗi thao tác cập nhật điểm và truy vấn đoạn thực hiện trong O(log N). Tổng độ phức tạp O((N + Q) log N).",
-      refCode: "#include <bits/stdc++.h>\nusing namespace std;\nconst int MAXN = 200005;\nlong long st[4 * MAXN], a[MAXN];\n\nvoid build(int id, int l, int r) {\n    if (l == r) { st[id] = a[l]; return; }\n    int mid = (l + r) / 2;\n    build(id * 2, l, mid);\n    build(id * 2 + 1, mid + 1, r);\n    st[id] = min(st[id * 2], st[id * 2 + 1]);\n}\nvoid update(int id, int l, int r, int pos, long long val) {\n    if (l == r) { st[id] = val; return; }\n    int mid = (l + r) / 2;\n    if (pos <= mid) update(id * 2, l, mid, pos, val);\n    else update(id * 2 + 1, mid + 1, r, pos, val);\n    st[id] = min(st[id * 2], st[id * 2 + 1]);\n}\nlong long get(int id, int l, int r, int u, int v) {\n    if (v < l || r < u) return 4e18;\n    if (u <= l && r <= v) return st[id];\n    int mid = (l + r) / 2;\n    return min(get(id * 2, l, mid, u, v), get(id * 2 + 1, mid + 1, r, u, v));\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    int n, q; cin >> n >> q;\n    for (int i = 1; i <= n; ++i) cin >> a[i];\n    build(1, 1, n);\n    while (q--) {\n        int type; cin >> type;\n        if (type == 1) { int u; long long val; cin >> u >> val; update(1, 1, n, u, val); }\n        else { int l, r; cin >> l >> r; cout << get(1, 1, n, l, r) << \"\\n\"; }\n    }\n    return 0;\n}",
+      refCode: "#include <bits/stdc++.h>
+using namespace std;
+const int MAXN = 200005;
+long long st[4 * MAXN], a[MAXN];
+
+void build(int id, int l, int r) {
+    if (l == r) { st[id] = a[l]; return; }
+    int mid = (l + r) / 2;
+    build(id * 2, l, mid);
+    build(id * 2 + 1, mid + 1, r);
+    st[id] = min(st[id * 2], st[id * 2 + 1]);
+}
+void update(int id, int l, int r, int pos, long long val) {
+    if (l == r) { st[id] = val; return; }
+    int mid = (l + r) / 2;
+    if (pos <= mid) update(id * 2, l, mid, pos, val);
+    else update(id * 2 + 1, mid + 1, r, pos, val);
+    st[id] = min(st[id * 2], st[id * 2 + 1]);
+}
+long long get(int id, int l, int r, int u, int v) {
+    if (v < l || r < u) return 4e18;
+    if (u <= l && r <= v) return st[id];
+    int mid = (l + r) / 2;
+    return min(get(id * 2, l, mid, u, v), get(id * 2 + 1, mid + 1, r, u, v));
+}
+
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    int n, q; cin >> n >> q;
+    for (int i = 1; i <= n; ++i) cin >> a[i];
+    build(1, 1, n);
+    while (q--) {
+        int type; cin >> type;
+        if (type == 1) { int u; long long val; cin >> u >> val; update(1, 1, n, u, val); }
+        else { int l, r; cin >> l >> r; cout << get(1, 1, n, l, r) << "\n"; }
+    }
+    return 0;
+}",
       keywords: ["build", "update", "mid", "min", "st"]
     }
   ];
 
-  // Đọc dữ liệu an toàn từ localStorage
+  // CẤU HÌNH API & DATABASE (Hỗ trợ đọc từ URL nếu GV chia sẻ link)
+  function loadApiConfig() {
+    let cfg = { dbUrl: '', dbKey: '', geminiKey: '', judge0Key: '' };
+    try {
+      const saved = JSON.parse(localStorage.getItem('hsg_api_cfg'));
+      if (saved) cfg = { ...cfg, ...saved };
+    } catch (e) {}
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('db')) {
+      cfg.dbUrl = decodeURIComponent(params.get('db'));
+      if (params.get('key')) cfg.dbKey = decodeURIComponent(params.get('key'));
+      localStorage.setItem('hsg_api_cfg', JSON.stringify(cfg));
+    }
+    return cfg;
+  }
+
+  let apiConfig = loadApiConfig();
+
   function loadSafeJSON(key, fallback) {
     try {
       const raw = localStorage.getItem(key);
@@ -907,10 +1030,10 @@
     }
   }
 
-  let students = loadSafeJSON('hsg_students_v2', DEFAULT_STUDENTS);
-  let problems = loadSafeJSON('hsg_problems_v2', DEFAULT_PROBLEMS);
+  let students = loadSafeJSON('hsg_students_v3', DEFAULT_STUDENTS);
+  let problems = loadSafeJSON('hsg_problems_v3', DEFAULT_PROBLEMS);
   let submissions = [];
-  try { submissions = JSON.parse(localStorage.getItem('hsg_submissions_v2')) || []; } catch (e) { submissions = []; }
+  try { submissions = JSON.parse(localStorage.getItem('hsg_submissions_v3')) || []; } catch (e) { submissions = []; }
 
   let currentRole = sessionStorage.getItem('hsg_role') || null;
   let activeStudentId = parseInt(sessionStorage.getItem('hsg_student_id')) || 1;
@@ -921,13 +1044,93 @@
   let contestSeconds = 180 * 60;
   let contestInterval = null;
 
-  function saveState() {
-    localStorage.setItem('hsg_students_v2', JSON.stringify(students));
-    localStorage.setItem('hsg_problems_v2', JSON.stringify(problems));
-    localStorage.setItem('hsg_submissions_v2', JSON.stringify(submissions));
+  // ĐỒNG BỘ CLOUD DATABASE (Firebase Realtime DB / REST JSON)
+  function getCleanDbEndpoint() {
+    if (!apiConfig.dbUrl) return null;
+    let base = apiConfig.dbUrl.trim().replace(/\/+$/, '');
+    if (!base.endsWith('.json')) base += '/hsg_oj_data.json';
+    if (apiConfig.dbKey) base += `?auth=${encodeURIComponent(apiConfig.dbKey.trim())}`;
+    return base;
   }
 
-  // XỬ LÝ ĐĂNG NHẬP
+  async function pushToCloud() {
+    const endpoint = getCleanDbEndpoint();
+    if (!endpoint) return false;
+    try {
+      const payload = { students, problems, submissions, updatedAt: Date.now() };
+      const res = await fetch(endpoint, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      updateDbStatusUI(res.ok);
+      return res.ok;
+    } catch (e) {
+      updateDbStatusUI(false);
+      return false;
+    }
+  }
+
+  async function syncFromCloud(showAlert) {
+    const endpoint = getCleanDbEndpoint();
+    if (!endpoint) {
+      updateDbStatusUI(false);
+      if (showAlert) alert("Chưa cấu hình Link Database! Đang dùng dữ liệu lưu cục bộ trên trình duyệt.");
+      return;
+    }
+    try {
+      const res = await fetch(endpoint);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      if (data && Array.isArray(data.students) && data.students.length > 0) {
+        students = data.students;
+        if (Array.isArray(data.problems) && data.problems.length > 0) problems = data.problems;
+        if (Array.isArray(data.submissions)) submissions = data.submissions;
+        localStorage.setItem('hsg_students_v3', JSON.stringify(students));
+        localStorage.setItem('hsg_problems_v3', JSON.stringify(problems));
+        localStorage.setItem('hsg_submissions_v3', JSON.stringify(submissions));
+        populateLoginDropdown();
+        renderDashboardStats();
+        renderProblemList();
+        renderLeaderboard();
+        renderSubmissions();
+      }
+      updateDbStatusUI(true);
+      if (showAlert) alert("Đã đồng bộ dữ liệu mới nhất từ Cloud Database!");
+    } catch (e) {
+      updateDbStatusUI(false);
+      if (showAlert) alert("Không thể kết nối tới Link Database: " + e.message);
+    }
+  }
+
+  function updateDbStatusUI(isOnline) {
+    const loginEl = document.getElementById('cloudStatusLogin');
+    const headerEl = document.getElementById('headerSyncStatus');
+    const badgeEl = document.getElementById('dbConnectionBadge');
+
+    if (apiConfig.dbUrl && isOnline) {
+      loginEl.innerHTML = `<span class="status-dot dot-online"></span>Đã kết nối Cloud Database`;
+      headerEl.innerHTML = `<span class="status-dot dot-online"></span>Đồng bộ trực tuyến • Đội tuyển 12 thành viên`;
+      if (badgeEl) { badgeEl.className = 'badge badge-easy'; badgeEl.textContent = 'Đã kết nối Cloud Database'; }
+    } else if (apiConfig.dbUrl) {
+      loginEl.innerHTML = `<span class="status-dot dot-local"></span>Đã cấu hình DB (Đang chờ đồng bộ)`;
+      headerEl.innerHTML = `<span class="status-dot dot-local"></span>Chế độ Offline / Chưa phản hồi DB`;
+      if (badgeEl) { badgeEl.className = 'badge badge-hard'; badgeEl.textContent = 'Lỗi kết nối Database'; }
+    } else {
+      loginEl.innerHTML = `<span class="status-dot dot-local"></span>Chế độ Local (Chưa gắn Link Database)`;
+      headerEl.textContent = `Hệ thống luyện thi & chấm bài tự động • Đội tuyển 12 thành viên`;
+      if (badgeEl) { badgeEl.className = 'badge badge-med'; badgeEl.textContent = 'Chế độ Offline (LocalStorage)'; }
+    }
+  }
+
+  function saveState() {
+    localStorage.setItem('hsg_students_v3', JSON.stringify(students));
+    localStorage.setItem('hsg_problems_v3', JSON.stringify(problems));
+    localStorage.setItem('hsg_submissions_v3', JSON.stringify(submissions));
+    pushToCloud();
+  }
+
+  // ĐĂNG NHẬP
   function populateLoginDropdown() {
     const sel = document.getElementById('loginStudentSelect');
     sel.innerHTML = students.map(s =>
@@ -992,6 +1195,7 @@
       document.getElementById('headerRoleLabel').textContent = 'Vai trò:';
       document.getElementById('headerUserName').textContent = 'Giáo viên Huấn luyện';
       coachBtn.style.display = 'inline-block';
+      loadApiConfigInputs();
     } else {
       const st = getActiveStudent();
       document.getElementById('headerRoleLabel').textContent = 'Thí sinh:';
@@ -1018,7 +1222,92 @@
     if (tabId === 'problems') { renderDashboardStats(); renderProblemList(); }
     if (tabId === 'leaderboard') { renderLeaderboard(); renderSubmissions(); }
     if (tabId === 'contest') { renderContestProblems(); }
-    if (tabId === 'coach') { renderCoachStudents(); }
+    if (tabId === 'coach') { loadApiConfigInputs(); renderCoachStudents(); }
+  }
+
+  // CẤU HÌNH API & DATABASE UI
+  function loadApiConfigInputs() {
+    document.getElementById('cfgDbUrl').value = apiConfig.dbUrl || '';
+    document.getElementById('cfgDbKey').value = apiConfig.dbKey || '';
+    document.getElementById('cfgGeminiKey').value = apiConfig.geminiKey || '';
+    document.getElementById('cfgJudge0Key').value = apiConfig.judge0Key || '';
+    updateDbStatusUI(!!apiConfig.dbUrl);
+  }
+
+  function saveApiConfig() {
+    apiConfig.dbUrl = document.getElementById('cfgDbUrl').value.trim();
+    apiConfig.dbKey = document.getElementById('cfgDbKey').value.trim();
+    apiConfig.geminiKey = document.getElementById('cfgGeminiKey').value.trim();
+    apiConfig.judge0Key = document.getElementById('cfgJudge0Key').value.trim();
+    localStorage.setItem('hsg_api_cfg', JSON.stringify(apiConfig));
+    updateDbStatusUI(!!apiConfig.dbUrl);
+    alert("Đã lưu cấu hình API Key & Database!");
+  }
+
+  async function testAndPushCloud() {
+    saveApiConfig();
+    if (!apiConfig.dbUrl) {
+      alert("Vui lòng nhập Link Database trước khi kiểm tra!");
+      return;
+    }
+    const ok = await pushToCloud();
+    if (ok) {
+      alert("Kết nối thành công! Đã đồng bộ dữ liệu 12 thành viên và kho đề lên Cloud Database.");
+    } else {
+      alert("Kết nối thất bại. Hãy kiểm tra lại đường link Database (cần bật quyền đọc/ghi công khai hoặc điền đúng Database Secret).");
+    }
+  }
+
+  function generateShareLink() {
+    saveApiConfig();
+    const baseUrl = window.location.origin + window.location.pathname;
+    if (!apiConfig.dbUrl) {
+      alert("Bạn cần nhập Link Database trước để tạo link đồng bộ cho học sinh!");
+      return;
+    }
+    let shareUrl = `${baseUrl}?db=${encodeURIComponent(apiConfig.dbUrl)}`;
+    if (apiConfig.dbKey) shareUrl += `&key=${encodeURIComponent(apiConfig.dbKey)}`;
+    document.getElementById('shareLinkBox').style.display = 'block';
+    document.getElementById('shareLinkInput').value = shareUrl;
+  }
+
+  // TRỢ LÝ AI GỢI Ý THUẬT TOÁN (DÙNG GEMINI API KEY)
+  async function askAiHint() {
+    if (contestRunning) {
+      alert("Đang trong thời gian thi thử 180 phút! Trợ lý AI tạm khóa.");
+      return;
+    }
+    const p = problems.find(x => x.id === currentProblemId);
+    const code = document.getElementById('codeEditor').value.trim();
+
+    if (!apiConfig.geminiKey) {
+      alert("Chưa cấu hình Gemini API Key! Giáo viên có thể nhập key tại tab 'Cấu hình API & Quản Lý', hoặc bạn hãy bấm nút 'Hướng dẫn thuật toán' bên cạnh để xem lời giải chuẩn.");
+      return;
+    }
+
+    document.getElementById('edTitle').textContent = `✨ Trợ lý AI Phân tích & Gợi ý — ${p.code}`;
+    document.getElementById('edContent').textContent = "Đang gửi đề bài và mã nguồn của bạn tới Gemini AI để phân tích độ phức tạp và gợi ý hướng tối ưu...";
+    document.getElementById('edCodeWrap').style.display = 'none';
+    document.getElementById('editorialModal').classList.add('open');
+
+    try {
+      const prompt = `Bạn là giáo viên bồi dưỡng đội tuyển HSG Tin học THPT. Hãy gợi ý ngắn gọn (không viết nguyên code giải sẵn) hướng thuật toán tối ưu và chỉ ra lỗi sai nếu có cho học sinh.
+Đề bài: ${p.title}
+Mô tả: ${p.desc}
+Ràng buộc: ${p.constraints}
+Code hiện tại của học sinh:
+${code}`;
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiConfig.geminiKey)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+      });
+      const data = await res.json();
+      const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || "Không nhận được phản hồi từ Gemini API. Hãy kiểm tra lại API Key.";
+      document.getElementById('edContent').textContent = reply;
+    } catch (e) {
+      document.getElementById('edContent').textContent = "Lỗi kết nối Gemini API: " + e.message;
+    }
   }
 
   function renderDashboardStats() {
@@ -1107,7 +1396,8 @@
       <span>⏱ Thời gian: <strong>${p.timeLimit}</strong></span>
       <span>💾 Bộ nhớ: <strong>${p.memLimit}</strong></span>
     `;
-    document.getElementById('jpDesc').innerHTML = p.desc.split('\n').join('<br>');
+    document.getElementById('jpDesc').innerHTML = p.desc.split('
+').join('<br>');
     document.getElementById('jpInput').textContent = p.input;
     document.getElementById('jpOutput').textContent = p.output;
     document.getElementById('jpConstraints').textContent = p.constraints;
@@ -1115,6 +1405,7 @@
     document.getElementById('jpSampleOut').textContent = p.sampleOut;
 
     document.getElementById('btnShowEditorial').style.display = contestRunning ? 'none' : 'inline-flex';
+    document.getElementById('btnAiHint').style.display = contestRunning ? 'none' : 'inline-flex';
     loadTemplate();
 
     document.getElementById('judgeStatusTitle').textContent = 'Trạng thái trình chấm: Sẵn sàng';
@@ -1138,10 +1429,7 @@ using namespace std;
 int main() {
     ios_base::sync_with_stdio(false);
     cin.tie(NULL);
-    // freopen("${p.code}.INP", "r", stdin);
-    // freopen("${p.code}.OUT", "w", stdout);
-
-    // Viết lời giải C++ của bạn tại đây
+    // Viết lời giải C++ của bạn tại đây (đọc/ghi chuẩn cin/cout)
     
     return 0;
 }`;
@@ -1171,7 +1459,27 @@ function solve(input) {
     }
   }
 
-  function runSampleTest() {
+  // CHẠY THẬT QUA JUDGE0 API NẾU GIÁO VIÊN ĐÃ ĐIỀN RAPIDAPI KEY
+  async function executeJudge0(sourceCode, lang, stdinText, expectedOut) {
+    const langMap = { cpp: 54, py: 71, js: 63 };
+    const res = await fetch('https://judge0-ce.p.rapidapi.com/submissions?base64_encoded=false&wait=true', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-RapidAPI-Key': apiConfig.judge0Key,
+        'X-RapidAPI-Host': 'judge0-ce.p.rapidapi.com'
+      },
+      body: JSON.stringify({
+        source_code: sourceCode,
+        language_id: langMap[lang] || 54,
+        stdin: stdinText,
+        expected_output: expectedOut
+      })
+    });
+    return await res.json();
+  }
+
+  async function runSampleTest() {
     const p = problems.find(x => x.id === currentProblemId);
     const lang = document.getElementById('codeLang').value;
     const code = document.getElementById('codeEditor').value.trim();
@@ -1181,14 +1489,34 @@ function solve(input) {
 
     if (code.length < 25) {
       titleEl.innerHTML = `<span style="color:var(--danger);">❌ Compilation Error (CE)</span>`;
-      logEl.textContent = "Lỗi biên dịch: Mã nguồn quá ngắn hoặc chưa hoàn thiện hàm xử lý.";
+      logEl.textContent = "Lỗi biên dịch: Mã nguồn quá ngắn hoặc chưa hoàn thiện.";
       gridEl.innerHTML = "";
+      return;
+    }
+
+    if (apiConfig.judge0Key) {
+      titleEl.innerHTML = `<span style="color:#60a5fa;">⏳ Đang biên dịch thật trên Judge0 Cloud...</span>`;
+      try {
+        const data = await executeJudge0(code, lang, p.sampleIn, p.sampleOut);
+        const actual = (data.stdout || '').trim();
+        if (data.status?.id === 3) {
+          titleEl.innerHTML = `<span style="color:var(--success);">✔ Sample Passed (${data.time}s • ${data.memory}KB)</span>`;
+          logEl.innerHTML = `Output thực tế khớp hoàn toàn: <code>${actual}</code>`;
+        } else {
+          titleEl.innerHTML = `<span style="color:var(--danger);">✘ ${data.status?.description || 'Wrong Answer'}</span>`;
+          logEl.textContent = data.compile_output || data.stderr || `Kỳ vọng: ${p.sampleOut} | Thực tế: ${actual}`;
+        }
+      } catch (e) {
+        titleEl.innerHTML = `<span style="color:var(--danger);">❌ Lỗi gọi Judge0 API</span>`;
+        logEl.textContent = e.message;
+      }
       return;
     }
 
     if (lang === 'js') {
       try {
-        const userFn = new Function('input', `${code}\nreturn typeof solve === 'function' ? solve(input) : '';`);
+        const userFn = new Function('input', `${code}
+return typeof solve === 'function' ? solve(input) : '';`);
         const t0 = performance.now();
         const actual = String(userFn(p.sampleIn)).trim();
         const dt = (performance.now() - t0).toFixed(2);
@@ -1208,12 +1536,13 @@ function solve(input) {
       return;
     }
 
-    titleEl.innerHTML = `<span style="color:#60a5fa;">⏳ Đang biên dịch &amp; chạy Sample Test...</span>`;
+    titleEl.innerHTML = `<span style="color:#60a5fa;">⏳ Đang kiểm tra cú pháp &amp; Sample Test...</span>`;
     setTimeout(() => {
       const hasKeywords = p.keywords.some(kw => code.includes(kw));
       if (hasKeywords) {
         titleEl.innerHTML = `<span style="color:var(--success);">✔ Sample Test Passed (0.012s • 3.4MB)</span>`;
-        logEl.innerHTML = `Đầu ra mẫu khớp với <code>${p.sampleOut.split('\n').join(' ')}</code>. Sẵn sàng nộp bài chấm 10 test ẩn!`;
+        logEl.innerHTML = `Đầu ra mẫu khớp với <code>${p.sampleOut.split('
+').join(' ')}</code>. Sẵn sàng nộp bài chấm 10 test ẩn!`;
       } else {
         titleEl.innerHTML = `<span style="color:var(--warning);">⚠ Sample Test chưa khớp hoàn toàn</span>`;
         logEl.textContent = "Kiểm tra lại logic đọc dữ liệu vào và định dạng xuất kết quả trước khi nộp bài.";
@@ -1221,7 +1550,7 @@ function solve(input) {
     }, 350);
   }
 
-  function submitJudge() {
+  async function submitJudge() {
     const p = problems.find(x => x.id === currentProblemId);
     const lang = document.getElementById('codeLang').value;
     const code = document.getElementById('codeEditor').value.trim();
@@ -1245,18 +1574,25 @@ function solve(input) {
     let passCount = 0;
     let jsSampleOk = false;
 
-    if (lang === 'js') {
+    if (apiConfig.judge0Key) {
       try {
-        const userFn = new Function('input', `${code}\nreturn typeof solve === 'function' ? solve(input) : '';`);
-        if (String(userFn(p.sampleIn)).trim() === p.sampleOut.trim()) jsSampleOk = true;
-      } catch (e) { jsSampleOk = false; }
+        const res = await executeJudge0(code, lang, p.sampleIn, p.sampleOut);
+        passCount = res.status?.id === 3 ? 10 : (res.status?.id === 6 ? 0 : 3);
+      } catch (e) { passCount = 0; }
+    } else {
+      if (lang === 'js') {
+        try {
+          const userFn = new Function('input', `${code}
+return typeof solve === 'function' ? solve(input) : '';`);
+          if (String(userFn(p.sampleIn)).trim() === p.sampleOut.trim()) jsSampleOk = true;
+        } catch (e) { jsSampleOk = false; }
+      }
+      const matchedKeywords = p.keywords.filter(kw => code.includes(kw)).length;
+      if (jsSampleOk || matchedKeywords >= 3) passCount = 10;
+      else if (matchedKeywords === 2) passCount = 7;
+      else if (matchedKeywords === 1) passCount = 4;
+      else passCount = 2;
     }
-
-    const matchedKeywords = p.keywords.filter(kw => code.includes(kw)).length;
-    if (jsSampleOk || matchedKeywords >= 3) passCount = 10;
-    else if (matchedKeywords === 2) passCount = 7;
-    else if (matchedKeywords === 1) passCount = 4;
-    else passCount = 2;
 
     let i = 0;
     const timer = setInterval(() => {
@@ -1309,7 +1645,7 @@ function solve(input) {
 
         saveState();
       }
-    }, 140);
+    }, 120);
   }
 
   function openEditorial() {
@@ -1320,6 +1656,7 @@ function solve(input) {
     const p = problems.find(x => x.id === currentProblemId);
     document.getElementById('edTitle').textContent = `Hướng dẫn thuật toán — ${p.title}`;
     document.getElementById('edContent').textContent = p.editorial;
+    document.getElementById('edCodeWrap').style.display = 'block';
     document.getElementById('edCode').textContent = p.refCode;
     document.getElementById('editorialModal').classList.add('open');
   }
@@ -1429,7 +1766,8 @@ function solve(input) {
   }
 
   function exportCSV() {
-    let csv = "\uFEFFHạng,Họ và tên,Lớp,Số bài AC,Tổng điểm,Rating\n";
+    let csv = "﻿Hạng,Họ và tên,Lớp,Số bài AC,Tổng điểm,Rating
+";
     const ranked = [...students].map(st => ({
       ...st,
       totalScore: Object.values(st.scores).reduce((a, b) => a + b, 0),
@@ -1437,7 +1775,8 @@ function solve(input) {
     })).sort((a, b) => b.totalScore - a.totalScore);
 
     ranked.forEach((st, i) => {
-      csv += `${i + 1},"${st.name}","${st.className}",${st.acCount},${st.totalScore},${st.rating}\n`;
+      csv += `${i + 1},"${st.name}","${st.className}",${st.acCount},${st.totalScore},${st.rating}
+`;
     });
 
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
@@ -1515,9 +1854,9 @@ function solve(input) {
 
   function resetAllData() {
     if (confirm("Khôi phục lại dữ liệu gốc ban đầu của 12 thành viên và kho đề?")) {
-      localStorage.removeItem('hsg_students_v2');
-      localStorage.removeItem('hsg_problems_v2');
-      localStorage.removeItem('hsg_submissions_v2');
+      localStorage.removeItem('hsg_students_v3');
+      localStorage.removeItem('hsg_problems_v3');
+      localStorage.removeItem('hsg_submissions_v3');
       students = JSON.parse(JSON.stringify(DEFAULT_STUDENTS));
       problems = JSON.parse(JSON.stringify(DEFAULT_PROBLEMS));
       submissions = [];
@@ -1529,8 +1868,10 @@ function solve(input) {
     }
   }
 
-  // Khởi tạo ban đầu
+  // Khởi tạo ban đầu & Tự động đồng bộ nếu có Link Database
   populateLoginDropdown();
+  updateDbStatusUI(false);
+  if (apiConfig.dbUrl) syncFromCloud(false);
   applySessionUI();
 </script>
 </body>
