@@ -308,7 +308,7 @@
     </div>
 
     <div class="role-tabs">
-      <button type="button" class="role-tab active" id="tabRoleStudent" onclick="setLoginRole('student')">👨‍🎓 Thí sinh (12 TV)</button>
+      <button type="button" class="role-tab active" id="tabRoleStudent" onclick="setLoginRole('student')">👨‍🎓 Thí sinh Đội tuyển</button>
       <button type="button" class="role-tab" id="tabRoleTeacher" onclick="setLoginRole('teacher')">👨‍🏫 Giáo viên / Cấu hình</button>
     </div>
 
@@ -348,7 +348,7 @@
     <div class="brand-icon">OJ</div>
     <div>
       <h1>HSG TIN HỌC THPT — ONLINE JUDGE</h1>
-      <p id="headerSyncStatus">Hệ thống luyện thi &amp; chấm bài tự động • Đội tuyển 12 thành viên</p>
+      <p id="headerSyncStatus">Hệ thống luyện thi &amp; chấm bài tự động • Đội tuyển HSG Tin học</p>
     </div>
   </div>
 
@@ -356,7 +356,7 @@
     <button class="nav-btn active" onclick="switchTab('problems', this)">📚 Kho Đề Luyện</button>
     <button class="nav-btn" onclick="switchTab('judge', this)">💻 Phòng Chấm Bài</button>
     <button class="nav-btn" onclick="switchTab('contest', this)">⏱️ Thi Thử (180p)</button>
-    <button class="nav-btn" onclick="switchTab('leaderboard', this)">🏆 Bảng Xếp Hạng (12 TV)</button>
+    <button class="nav-btn" onclick="switchTab('leaderboard', this)">🏆 Bảng Xếp Hạng</button>
     <button class="nav-btn" id="navCoachBtn" onclick="switchTab('coach', this)">⚙️ Cấu hình API &amp; Quản Lý</button>
   </nav>
 
@@ -365,6 +365,7 @@
       <span style="color:var(--text-muted);" id="headerRoleLabel">Thí sinh:</span>
       <strong id="headerUserName" style="color:#60a5fa; margin-left:0.25rem;">...</strong>
     </div>
+    <button class="btn btn-secondary btn-sm" id="btnChangePass" onclick="openChangePassModal()" style="display:none;">🔑 Đổi MK</button>
     <button class="btn btn-secondary btn-sm" onclick="handleLogout()">Đăng xuất</button>
   </div>
 </header>
@@ -505,7 +506,7 @@
     <div class="panel">
       <div class="panel-header">
         <div>
-          <span class="panel-title">BẢNG XẾP HẠNG &amp; TIẾN ĐỘ ĐỘI TUYỂN (12 THÀNH VIÊN)</span>
+          <span class="panel-title">BẢNG XẾP HẠNG &amp; TIẾN ĐỘ ĐỘI TUYỂN</span>
           <p style="font-size:0.82rem; color:var(--text-muted);">Đồng bộ tự động với Cloud Database (nếu đã kết nối) hoặc lưu cục bộ</p>
         </div>
         <div style="display:flex; gap:0.5rem;">
@@ -609,17 +610,27 @@
     </div>
 
     <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap:1.25rem;">
-      <!-- CỘT TRÁI: QUẢN LÝ 12 HỌC SINH -->
+      <!-- CỘT TRÁI: QUẢN LÝ THÀNH VIÊN ĐỘI TUYỂN -->
       <div class="panel">
         <div class="panel-header">
-          <span class="panel-title">Quản lý danh sách &amp; mật khẩu 12 thành viên</span>
+          <span class="panel-title">Quản lý danh sách &amp; mật khẩu thành viên (<span id="coachStudentCount">12</span> TV)</span>
         </div>
         <div class="panel-body">
-          <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.8rem;">
-            Chỉnh sửa họ tên, lớp và mật khẩu đăng nhập riêng của từng thành viên đội tuyển.
+          <div style="background:var(--bg-input); border:1px solid var(--border); border-radius:8px; padding:0.75rem; margin-bottom:0.9rem;">
+            <div style="font-size:0.82rem; font-weight:600; color:#34d399; margin-bottom:0.45rem;">➕ Thêm thành viên mới vào đội tuyển</div>
+            <div style="display:grid; grid-template-columns: 1.4fr 1fr 0.9fr auto; gap:0.45rem;">
+              <input type="text" id="addStName" placeholder="Họ và tên..." />
+              <input type="text" id="addStClass" placeholder="Lớp (VD: 11 Tin)" />
+              <input type="text" id="addStPass" value="123456" placeholder="Mật khẩu" />
+              <button type="button" class="btn btn-success btn-sm" onclick="addNewStudent()">Thêm</button>
+            </div>
+          </div>
+
+          <p style="font-size:0.83rem; color:var(--text-muted); margin-bottom:0.65rem;">
+            Chỉnh sửa họ tên, lớp, mật khẩu hoặc xóa thành viên khỏi danh sách:
           </p>
-          <div id="studentEditorList" style="display:flex; flex-direction:column; gap:0.5rem;"></div>
-          <div style="margin-top:1rem; display:flex; gap:0.5rem;">
+          <div id="studentEditorList" style="display:flex; flex-direction:column; gap:0.5rem; max-height:430px; overflow-y:auto; padding-right:0.2rem;"></div>
+          <div style="margin-top:1rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
             <button class="btn btn-primary" onclick="saveStudents()">💾 Lưu danh sách</button>
             <button class="btn btn-danger" onclick="resetAllData()">⚠️ Đặt lại dữ liệu gốc</button>
           </div>
@@ -715,6 +726,31 @@
     </div>
   </section>
 </main>
+
+
+<!-- MODAL ĐỔI MẬT KHẨU HỌC SINH -->
+<div class="modal-backdrop" id="changePassModal">
+  <div class="modal" style="max-width:420px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; border-bottom:1px solid var(--border); padding-bottom:0.75rem;">
+      <h3>🔑 Đổi mật khẩu thí sinh</h3>
+      <button class="btn btn-secondary btn-sm" onclick="closeChangePassModal()">✕ Đóng</button>
+    </div>
+    <div class="form-group">
+      <label>Mật khẩu hiện tại</label>
+      <input type="password" id="cpOldPass" class="form-control" placeholder="Nhập mật khẩu cũ..." />
+    </div>
+    <div class="form-group">
+      <label>Mật khẩu mới</label>
+      <input type="password" id="cpNewPass" class="form-control" placeholder="Nhập mật khẩu mới (tối thiểu 4 ký tự)..." />
+    </div>
+    <div class="form-group">
+      <label>Xác nhận mật khẩu mới</label>
+      <input type="password" id="cpConfirmPass" class="form-control" placeholder="Nhập lại mật khẩu mới..." />
+    </div>
+    <div id="cpMsg" style="font-size:0.84rem; margin-bottom:0.8rem; display:none;"></div>
+    <button type="button" class="btn btn-primary" style="width:100%;" onclick="submitChangePassword()">💾 Cập nhật mật khẩu</button>
+  </div>
+</div>
 
 <!-- MODAL HƯỚNG DẪN THUẬT TOÁN / AI GỢI Ý -->
 <div class="modal-backdrop" id="editorialModal">
@@ -1000,7 +1036,7 @@
 
     if (apiConfig.dbUrl && isOnline) {
       loginEl.innerHTML = `<span class="status-dot dot-online"></span>Đã kết nối Cloud Database`;
-      headerEl.innerHTML = `<span class="status-dot dot-online"></span>Đồng bộ trực tuyến • Đội tuyển 12 thành viên`;
+      headerEl.innerHTML = `<span class="status-dot dot-online"></span>Đồng bộ trực tuyến • Đội tuyển HSG Tin học`;
       if (badgeEl) { badgeEl.className = 'badge badge-easy'; badgeEl.textContent = 'Đã kết nối Cloud Database'; }
     } else if (apiConfig.dbUrl) {
       loginEl.innerHTML = `<span class="status-dot dot-local"></span>Đã cấu hình DB (Đang chờ đồng bộ)`;
@@ -1008,7 +1044,7 @@
       if (badgeEl) { badgeEl.className = 'badge badge-hard'; badgeEl.textContent = 'Lỗi kết nối Database'; }
     } else {
       loginEl.innerHTML = `<span class="status-dot dot-local"></span>Chế độ Local (Chưa gắn Link Database)`;
-      headerEl.textContent = `Hệ thống luyện thi & chấm bài tự động • Đội tuyển 12 thành viên`;
+      headerEl.textContent = `Hệ thống luyện thi & chấm bài tự động • Đội tuyển HSG Tin học`;
       if (badgeEl) { badgeEl.className = 'badge badge-med'; badgeEl.textContent = 'Chế độ Offline (LocalStorage)'; }
     }
   }
@@ -1081,16 +1117,19 @@
     document.getElementById('loginScreen').style.display = 'none';
 
     const coachBtn = document.getElementById('navCoachBtn');
+    const changePassBtn = document.getElementById('btnChangePass');
     if (currentRole === 'teacher') {
       document.getElementById('headerRoleLabel').textContent = 'Vai trò:';
       document.getElementById('headerUserName').textContent = 'Giáo viên Huấn luyện';
       coachBtn.style.display = 'inline-block';
+      changePassBtn.style.display = 'none';
       loadApiConfigInputs();
     } else {
       const st = getActiveStudent();
       document.getElementById('headerRoleLabel').textContent = 'Thí sinh:';
       document.getElementById('headerUserName').textContent = `${st.name} (${st.className})`;
       coachBtn.style.display = 'none';
+      changePassBtn.style.display = 'inline-block';
     }
 
     renderDashboardStats();
@@ -1161,6 +1200,21 @@
     document.getElementById('shareLinkInput').value = shareUrl;
   }
 
+  async function resolveGeminiModel(apiKey) {
+    try {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
+      if (!res.ok) return "gemini-3.8-flash";
+      const data = await res.json();
+      const valid = (data.models || []).filter(m =>
+        m.supportedGenerationMethods && m.supportedGenerationMethods.includes("generateContent") && m.name.includes("flash")
+      );
+      const pref = valid.find(m => m.name.includes("3.8-flash")) || valid[valid.length - 1];
+      return pref ? pref.name.replace("models/", "") : "gemini-3.8-flash";
+    } catch (e) {
+      return "gemini-3.8-flash";
+    }
+  }
+
   // SINH ĐỀ BÀI TỰ ĐỘNG BẰNG GEMINI API
   async function generateProblemWithGemini(autoSave = false) {
     const key = document.getElementById('cfgGeminiKey').value.trim() || apiConfig.geminiKey;
@@ -1207,7 +1261,8 @@ BẮT BUỘC trả về DUY NHẤT một đối tượng JSON hợp lệ (không
 }`;
 
     try {
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
+      const activeModel = await resolveGeminiModel(key);
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${activeModel}:generateContent?key=${encodeURIComponent(key)}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -1280,7 +1335,8 @@ BẮT BUỘC trả về DUY NHẤT một đối tượng JSON hợp lệ (không
 
     try {
       const prompt = `Bạn là giáo viên bồi dưỡng đội tuyển HSG Tin học THPT. Hãy gợi ý ngắn gọn (không viết nguyên code giải sẵn) hướng thuật toán tối ưu và chỉ ra lỗi sai nếu có cho học sinh.\nĐề bài: ${p.title}\nMô tả: ${p.desc}\nRàng buộc: ${p.constraints}\nCode hiện tại của học sinh:\n${code}`;
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiConfig.geminiKey)}`, {
+      const hintModel = await resolveGeminiModel(apiConfig.geminiKey);
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${hintModel}:generateContent?key=${encodeURIComponent(apiConfig.geminiKey)}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
@@ -1754,29 +1810,122 @@ function solve(input) {
     link.click();
   }
 
+  function openChangePassModal() {
+    document.getElementById('cpOldPass').value = '';
+    document.getElementById('cpNewPass').value = '';
+    document.getElementById('cpConfirmPass').value = '';
+    document.getElementById('cpMsg').style.display = 'none';
+    document.getElementById('changePassModal').classList.add('open');
+  }
+
+  function closeChangePassModal() {
+    document.getElementById('changePassModal').classList.remove('open');
+  }
+
+  function submitChangePassword() {
+    const st = getActiveStudent();
+    const oldP = document.getElementById('cpOldPass').value.trim();
+    const newP = document.getElementById('cpNewPass').value.trim();
+    const confP = document.getElementById('cpConfirmPass').value.trim();
+    const msgEl = document.getElementById('cpMsg');
+
+    if (oldP !== (st.pass || '123456')) {
+      msgEl.style.color = 'var(--danger)';
+      msgEl.textContent = 'Mật khẩu hiện tại không đúng!';
+      msgEl.style.display = 'block';
+      return;
+    }
+    if (newP.length < 4) {
+      msgEl.style.color = 'var(--danger)';
+      msgEl.textContent = 'Mật khẩu mới phải có ít nhất 4 ký tự!';
+      msgEl.style.display = 'block';
+      return;
+    }
+    if (newP !== confP) {
+      msgEl.style.color = 'var(--danger)';
+      msgEl.textContent = 'Xác nhận mật khẩu mới chưa khớp!';
+      msgEl.style.display = 'block';
+      return;
+    }
+
+    st.pass = newP;
+    saveState();
+    msgEl.style.color = 'var(--success)';
+    msgEl.textContent = '✔ Đổi mật khẩu thành công và đã đồng bộ dữ liệu!';
+    msgEl.style.display = 'block';
+    setTimeout(closeChangePassModal, 1100);
+  }
+
   function renderCoachStudents() {
+    const countEl = document.getElementById('coachStudentCount');
+    if (countEl) countEl.textContent = students.length;
     document.getElementById('studentEditorList').innerHTML = students.map((st, idx) => `
-      <div style="display:grid; grid-template-columns: 32px 1fr 110px 95px; gap:0.45rem; align-items:center;">
-        <span style="color:var(--text-muted); font-size:0.85rem;">#${idx + 1}</span>
+      <div style="display:grid; grid-template-columns: 28px 1.3fr 95px 85px 32px; gap:0.4rem; align-items:center;">
+        <span style="color:var(--text-muted); font-size:0.82rem;">#${idx + 1}</span>
         <input type="text" id="st-name-${st.id}" value="${st.name}" placeholder="Họ tên" />
         <input type="text" id="st-class-${st.id}" value="${st.className}" placeholder="Lớp" />
         <input type="text" id="st-pass-${st.id}" value="${st.pass || '123456'}" placeholder="Mật khẩu" />
+        <button type="button" class="btn btn-danger btn-sm" style="padding:0.35rem 0.5rem;" title="Xóa thành viên" onclick="deleteStudent(${st.id})">✕</button>
       </div>
     `).join('');
   }
 
-  function saveStudents() {
-    students.forEach(st => {
-      const n = document.getElementById(`st-name-${st.id}`).value.trim();
-      const c = document.getElementById(`st-class-${st.id}`).value.trim();
-      const p = document.getElementById(`st-pass-${st.id}`).value.trim();
-      if (n) st.name = n;
-      if (c) st.className = c;
-      if (p) st.pass = p;
+  function addNewStudent() {
+    const name = document.getElementById('addStName').value.trim();
+    const className = document.getElementById('addStClass').value.trim() || "11 Chuyên Tin";
+    const pass = document.getElementById('addStPass').value.trim() || "123456";
+    if (!name) {
+      alert("Vui lòng nhập họ và tên thành viên mới!");
+      return;
+    }
+    const maxId = students.reduce((m, s) => Math.max(m, s.id), 0);
+    students.push({
+      id: maxId + 1,
+      name,
+      className,
+      pass,
+      rating: 1500,
+      scores: {}
     });
     saveState();
     populateLoginDropdown();
-    alert("Đã lưu cập nhật danh sách & mật khẩu 12 thành viên!");
+    renderCoachStudents();
+    renderDashboardStats();
+    document.getElementById('addStName').value = '';
+    document.getElementById('addStClass').value = '';
+    document.getElementById('addStPass').value = '123456';
+    alert(`Đã thêm thành viên "${name}" (${className}) vào đội tuyển!`);
+  }
+
+  function deleteStudent(id) {
+    if (students.length <= 1) {
+      alert("Đội tuyển cần có ít nhất 1 thành viên!");
+      return;
+    }
+    const st = students.find(s => s.id === id);
+    if (!st) return;
+    if (confirm(`Bạn có chắc muốn xóa thành viên "${st.name}" khỏi đội tuyển?`)) {
+      students = students.filter(s => s.id !== id);
+      if (activeStudentId === id) activeStudentId = students[0].id;
+      saveState();
+      populateLoginDropdown();
+      renderCoachStudents();
+      renderDashboardStats();
+    }
+  }
+
+  function saveStudents() {
+    students.forEach(st => {
+      const nEl = document.getElementById(`st-name-${st.id}`);
+      const cEl = document.getElementById(`st-class-${st.id}`);
+      const pEl = document.getElementById(`st-pass-${st.id}`);
+      if (nEl && nEl.value.trim()) st.name = nEl.value.trim();
+      if (cEl && cEl.value.trim()) st.className = cEl.value.trim();
+      if (pEl && pEl.value.trim()) st.pass = pEl.value.trim();
+    });
+    saveState();
+    populateLoginDropdown();
+    alert(`Đã lưu cập nhật danh sách & mật khẩu ${students.length} thành viên!`);
   }
 
   function addNewProblem(silent = false) {
