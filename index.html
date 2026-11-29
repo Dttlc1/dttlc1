@@ -310,6 +310,7 @@
     .btn-warning { background: var(--warning); color: #0f172a; }
     .btn-danger { background: var(--danger); color: #fff; }
     .btn-purple { background: var(--purple); color: #fff; }
+    .btn-purple:hover:not(:disabled) { background: #7c3aed; }
     .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-main); }
     .btn-outline:hover:not(:disabled) { background: var(--bg-card-hover); }
     .btn-sm { padding: 0.35rem 0.7rem; font-size: 0.8rem; }
@@ -710,24 +711,35 @@
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
         <div>
           <h3 style="font-size:1rem; color:#c4b5fd;">✨ Trợ lý AI Sinh Đề Thi HSG Tự Động (Gemini AI)</h3>
-          <p style="font-size:0.82rem; color:var(--text-muted);">Tự động tạo đề bài, ràng buộc Subtask, test mẫu và code giải chuẩn C++ theo chuyên đề</p>
+          <p style="font-size:0.82rem; color:var(--text-muted);">Tự động tạo từng bài theo chuyên đề hoặc sinh trọn bộ 1 đề thi thử HSG 5 câu hoàn chỉnh</p>
         </div>
-        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
           <select id="aiGenTopic">
-            <option value="Quy hoạch động">Quy hoạch động</option>
-            <option value="Đồ thị & Đường đi ngắn nhất">Đồ thị & Đường đi ngắn nhất</option>
-            <option value="Tìm kiếm nhị phân">Tìm kiếm nhị phân</option>
-            <option value="Cấu trúc dữ liệu (Segment Tree / BIT)">Cấu trúc dữ liệu (Segment Tree / BIT)</option>
-            <option value="Số học & Tổ hợp">Số học & Tổ hợp</option>
+            <option value="Quy hoạch động (Cơ bản & 1D/2D)">Quy hoạch động (Cơ bản & 1D/2D)</option>
+            <option value="Quy hoạch động nâng cao (Bitmask / Cây / Chữ số)">Quy hoạch động nâng cao (Bitmask / Cây / Chữ số)</option>
+            <option value="Đồ thị & Đường đi ngắn nhất (Dijkstra / Floyd / Bellman-Ford)">Đồ thị & Đường đi ngắn nhất (Dijkstra / Floyd)</option>
+            <option value="Duyệt đồ thị (DFS / BFS / Thành phần liên thông / Khớp & Cầu)">Duyệt đồ thị (DFS / BFS / Khớp & Cầu)</option>
+            <option value="Cây khung nhỏ nhất & Disjoint Set Union (DSU)">Cây khung nhỏ nhất & DSU</option>
+            <option value="Tìm kiếm nhị phân & Chặt nhị phân kết quả">Tìm kiếm nhị phân & Chặt nhị phân kết quả</option>
+            <option value="Cấu trúc dữ liệu (Segment Tree / Fenwick Tree - BIT)">Cấu trúc dữ liệu (Segment Tree / BIT)</option>
+            <option value="Ngăn xếp, Hàng đợi & Deque đơn điệu">Ngăn xếp, Hàng đợi & Deque đơn điệu</option>
+            <option value="Số học & Lý thuyết số (Sàng nguyên tố / Ước / Đồng dư)">Số học & Lý thuyết số</option>
+            <option value="Tổ hợp, Xác suất & Bao hàm - Loại trừ">Tổ hợp, Xác suất & Bao hàm - Loại trừ</option>
+            <option value="Xử lý xâu (Hash / KMP / Z-function / Trie)">Xử lý xâu (Hash / KMP / Z-function / Trie)</option>
+            <option value="Tham lam, Sắp xếp & Hai con trỏ (Two Pointers)">Tham lam, Sắp xếp & Hai con trỏ</option>
+            <option value="Quay lui, Nhánh cận & Chia để trị">Quay lui, Nhánh cận & Chia để trị</option>
+            <option value="Hình học tính toán cơ bản">Hình học tính toán cơ bản</option>
           </select>
           <select id="aiGenDiff">
             <option value="Cơ bản">Mức độ: Cơ bản</option>
             <option value="Trung bình" selected>Mức độ: Trung bình</option>
             <option value="Nâng cao">Mức độ: Nâng cao</option>
           </select>
-          <button class="btn btn-purple" id="btnAiGen" onclick="generateProblemWithAI()">⚡ Sinh bài tập mới</button>
+          <button class="btn btn-purple" id="btnAiGen" onclick="generateProblemWithAI()">⚡ Sinh 1 bài tập</button>
+          <button class="btn btn-warning" id="btnAiGenFullExam" onclick="generateFull5ProblemExamWithAI()">🏆 Sinh trọn bộ đề 5 câu</button>
         </div>
       </div>
+      <div id="aiGenStatusBar" style="display:none; margin-top:0.75rem; padding:0.55rem 0.8rem; background:rgba(15,23,42,0.7); border-radius:6px; font-size:0.84rem; color:#93c5fd;"></div>
     </div>
 
     <div class="workspace">
@@ -844,12 +856,20 @@
 
 <script>
   const TOPICS = [
-    "Quy hoạch động",
-    "Tìm kiếm nhị phân",
-    "Đồ thị & Đường đi ngắn nhất",
-    "Số học & Tổ hợp",
+    "Quy hoạch động (Cơ bản & 1D/2D)",
+    "Quy hoạch động nâng cao (Bitmask / Cây / Chữ số)",
+    "Tìm kiếm nhị phân & Chặt nhị phân kết quả",
+    "Đồ thị & Đường đi ngắn nhất (Dijkstra / Floyd)",
+    "Duyệt đồ thị (DFS / BFS / Khớp & Cầu)",
+    "Cây khung nhỏ nhất & DSU",
     "Cấu trúc dữ liệu (Segment Tree / BIT)",
-    "Tham lam & Sắp xếp"
+    "Ngăn xếp, Hàng đợi & Deque đơn điệu",
+    "Số học & Lý thuyết số",
+    "Tổ hợp, Xác suất & Bao hàm - Loại trừ",
+    "Xử lý xâu (Hash / KMP / Z-function / Trie)",
+    "Tham lam, Sắp xếp & Hai con trỏ",
+    "Quay lui, Nhánh cận & Chia để trị",
+    "Hình học tính toán cơ bản"
   ];
 
   const DEFAULT_STUDENTS = [
@@ -863,16 +883,18 @@
     {
       id: "P01",
       title: "Tổng đoạn con liên tiếp lớn nhất",
-      topic: "Quy hoạch động",
+      topic: "Quy hoạch động (Cơ bản & 1D/2D)",
       difficulty: "Cơ bản",
       timeLimit: "1.0s",
       memLimit: "256MB",
       ioFile: "MAXSUM.INP / MAXSUM.OUT",
       desc: "Cho dãy số nguyên A gồm N phần tử (a_1, a_2, ..., a_N). Hãy tìm một đoạn con gồm các phần tử liên tiếp nhau sao cho tổng của chúng là lớn nhất có thể.",
-      input: "Dòng đầu tiên chứa số nguyên dương N (1 ≤ N ≤ 10^6).\nDòng thứ hai chứa N số nguyên a_i (|a_i| ≤ 10^9).",
+      input: "Dòng đầu tiên chứa số nguyên dương N (1 ≤ N ≤ 10^6).
+Dòng thứ hai chứa N số nguyên a_i (|a_i| ≤ 10^9).",
       output: "Ghi ra một số nguyên duy nhất là tổng lớn nhất tìm được.",
       constraints: "Subtask 1 (40%): N ≤ 10^3. Subtask 2 (60%): N ≤ 10^6.",
-      sampleIn: "8\n-2 1 -3 4 -1 2 1 -5",
+      sampleIn: "8
+-2 1 -3 4 -1 2 1 -5",
       sampleOut: "6",
       editorial: "Sử dụng thuật toán Kadane (Quy hoạch động tuyến tính). Gọi current_sum là tổng đoạn con lớn nhất kết thúc tại vị trí i: current_sum = max(a[i], current_sum + a[i]). Cập nhật ans = max(ans, current_sum). Độ phức tạp thời gian O(N), bộ nhớ O(1).",
       refCode: `#include <bits/stdc++.h>
@@ -888,7 +910,7 @@ int main() {
         cur = max(x, cur + x);
         ans = max(ans, cur);
     }
-    cout << ans << "\\n";
+    cout << ans << "\n";
     return 0;
 }`,
       keywords: ["max", "cur", "ans", "for", "cin", "input", "reduce"]
@@ -896,16 +918,18 @@ int main() {
     {
       id: "P02",
       title: "Chặt cây lấy gỗ (EKO)",
-      topic: "Tìm kiếm nhị phân",
+      topic: "Tìm kiếm nhị phân & Chặt nhị phân kết quả",
       difficulty: "Cơ bản",
       timeLimit: "1.0s",
       memLimit: "256MB",
       ioFile: "WOOD.INP / WOOD.OUT",
       desc: "Lâm trường có N cây gỗ với chiều cao lần lượt là h_1, h_2, ..., h_N. Cần thu hoạch ít nhất M mét gỗ bằng cách đặt lưỡi cưa ở độ cao H (chỉ cắt phần ngọn cao hơn H). Tìm giá trị nguyên H lớn nhất để thu được ít nhất M mét gỗ.",
-      input: "Dòng đầu chứa hai số nguyên N và M (1 ≤ N ≤ 10^6, 1 ≤ M ≤ 2×10^9).\nDòng hai chứa N số nguyên h_i (0 ≤ h_i ≤ 10^9).",
+      input: "Dòng đầu chứa hai số nguyên N và M (1 ≤ N ≤ 10^6, 1 ≤ M ≤ 2×10^9).
+Dòng hai chứa N số nguyên h_i (0 ≤ h_i ≤ 10^9).",
       output: "Một số nguyên duy nhất là giá trị H lớn nhất tìm được.",
       constraints: "Subtask 1 (50%): N ≤ 10^3. Subtask 2 (50%): N ≤ 10^6.",
-      sampleIn: "4 7\n20 15 10 17",
+      sampleIn: "4 7
+20 15 10 17",
       sampleOut: "15",
       editorial: "Hàm f(H) = tổng lượng gỗ thu được khi đặt lưỡi cưa ở độ cao H là hàm đơn điệu giảm. Áp dụng Tìm kiếm nhị phân trên đoạn [0, max(h[i])]. Với mỗi giá trị mid, tính tổng max(0, h[i] - mid). Nếu tổng >= M thì lưu kết quả và tăng low = mid + 1. Độ phức tạp O(N log(maxH)).",
       refCode: `#include <bits/stdc++.h>
@@ -927,7 +951,7 @@ int main() {
         if (sum >= m) { ans = mid; lo = mid + 1; }
         else hi = mid - 1;
     }
-    cout << ans << "\\n";
+    cout << ans << "\n";
     return 0;
 }`,
       keywords: ["while", "mid", "lo", "hi", "sum", ">>"]
@@ -935,16 +959,22 @@ int main() {
     {
       id: "P03",
       title: "Đường đi ngắn nhất trên mạng giao thông",
-      topic: "Đồ thị & Đường đi ngắn nhất",
+      topic: "Đồ thị & Đường đi ngắn nhất (Dijkstra / Floyd)",
       difficulty: "Trung bình",
       timeLimit: "1.0s",
       memLimit: "256MB",
       ioFile: "SHORTEST.INP / SHORTEST.OUT",
       desc: "Cho đồ thị có hướng gồm N đỉnh và M cạnh có trọng số không âm. Hãy tìm độ dài đường đi ngắn nhất từ đỉnh 1 đến đỉnh N. Nếu không tồn tại đường đi, in ra -1.",
-      input: "Dòng đầu chứa N, M (1 ≤ N ≤ 10^5, 1 ≤ M ≤ 2×10^5).\nM dòng tiếp theo mỗi dòng chứa u, v, w (1 ≤ u, v ≤ N, 0 ≤ w ≤ 10^9).",
+      input: "Dòng đầu chứa N, M (1 ≤ N ≤ 10^5, 1 ≤ M ≤ 2×10^5).
+M dòng tiếp theo mỗi dòng chứa u, v, w (1 ≤ u, v ≤ N, 0 ≤ w ≤ 10^9).",
       output: "Độ dài đường đi ngắn nhất từ 1 đến N hoặc -1.",
       constraints: "Subtask 1 (30%): N ≤ 100. Subtask 2 (70%): N ≤ 10^5, M ≤ 2×10^5.",
-      sampleIn: "4 5\n1 2 2\n1 3 5\n2 3 1\n2 4 6\n3 4 2",
+      sampleIn: "4 5
+1 2 2
+1 3 5
+2 3 1
+2 4 6
+3 4 2",
       sampleOut: "5",
       editorial: "Sử dụng thuật toán Dijkstra kết hợp hàng đợi ưu tiên (priority_queue / min-heap). Lưu ý sử dụng kiểu dữ liệu 64-bit (long long) vì tổng đường đi có thể vượt quá 2×10^9. Độ phức tạp O((N + M) log N).",
       refCode: `#include <bits/stdc++.h>
@@ -973,7 +1003,7 @@ int main() {
             }
         }
     }
-    cout << (d[n] == INF ? -1 : d[n]) << "\\n";
+    cout << (d[n] == INF ? -1 : d[n]) << "\n";
     return 0;
 }`,
       keywords: ["priority_queue", "heapq", "dijkstra", "adj", "push", "INF"]
@@ -981,16 +1011,20 @@ int main() {
     {
       id: "P04",
       title: "Cái túi trọng số lớn (Knapsack 2)",
-      topic: "Quy hoạch động",
+      topic: "Quy hoạch động (Cơ bản & 1D/2D)",
       difficulty: "Nâng cao",
       timeLimit: "1.0s",
       memLimit: "256MB",
       ioFile: "KNAPSACK.INP / KNAPSACK.OUT",
       desc: "Có N đồ vật, đồ vật thứ i có trọng lượng w_i và giá trị v_i. Chiếc balo có sức chứa tối đa W (W rất lớn tới 10^9). Hãy chọn một tập đồ vật sao cho tổng trọng lượng không vượt quá W và tổng giá trị là lớn nhất.",
-      input: "Dòng đầu chứa N, W (1 ≤ N ≤ 100, 1 ≤ W ≤ 10^9).\nN dòng tiếp theo chứa w_i, v_i (1 ≤ w_i ≤ W, 1 ≤ v_i ≤ 10^3).",
+      input: "Dòng đầu chứa N, W (1 ≤ N ≤ 100, 1 ≤ W ≤ 10^9).
+N dòng tiếp theo chứa w_i, v_i (1 ≤ w_i ≤ W, 1 ≤ v_i ≤ 10^3).",
       output: "Tổng giá trị lớn nhất có thể mang theo.",
       constraints: "Subtask 1 (40%): W ≤ 10^4. Subtask 2 (60%): W ≤ 10^9, ∑v[i] ≤ 10^5.",
-      sampleIn: "3 8\n3 30\n4 50\n5 60",
+      sampleIn: "3 8
+3 30
+4 50
+5 60",
       sampleOut: "90",
       editorial: "Do W ≤ 10^9 nhưng tổng giá trị V_max ≤ 100 × 1000 = 10^5, ta đảo trạng thái quy hoạch động: Gọi dp[val] là tổng trọng lượng nhỏ nhất để đạt được đúng tổng giá trị val. Khởi tạo dp[0] = 0, các trạng thái khác = INF. Đáp án là giá trị val lớn nhất thỏa mãn dp[val] ≤ W.",
       refCode: `#include <bits/stdc++.h>
@@ -1012,7 +1046,7 @@ int main() {
     }
     for (int j = maxV; j >= 0; --j) {
         if (dp[j] <= W) {
-            cout << j << "\\n";
+            cout << j << "\n";
             break;
         }
     }
@@ -1023,17 +1057,21 @@ int main() {
     {
       id: "P05",
       title: "Đếm số có đúng 3 ước nguyên dương",
-      topic: "Số học & Tổ hợp",
+      topic: "Số học & Lý thuyết số",
       difficulty: "Trung bình",
       timeLimit: "1.0s",
       memLimit: "256MB",
       ioFile: "THREE.INP / THREE.OUT",
       desc: "Cho Q truy vấn, mỗi truy vấn gồm hai số nguyên L và R. Hãy đếm xem trong đoạn [L, R] có bao nhiêu số nguyên dương có đúng 3 ước nguyên dương phân biệt.",
-      input: "Dòng đầu chứa Q (1 ≤ Q ≤ 10^5).\nQ dòng tiếp theo mỗi dòng chứa L, R (1 ≤ L ≤ R ≤ 10^12).",
+      input: "Dòng đầu chứa Q (1 ≤ Q ≤ 10^5).
+Q dòng tiếp theo mỗi dòng chứa L, R (1 ≤ L ≤ R ≤ 10^12).",
       output: "Gồm Q dòng, mỗi dòng ghi kết quả của truy vấn tương ứng.",
       constraints: "Subtask 1 (50%): Q ≤ 100, R ≤ 10^6. Subtask 2 (50%): Q ≤ 10^5, R ≤ 10^12.",
-      sampleIn: "2\n1 10\n10 50",
-      sampleOut: "2\n2",
+      sampleIn: "2
+1 10
+10 50",
+      sampleOut: "2
+2",
       editorial: "Một số có đúng 3 ước nguyên dương khi và chỉ khi nó là bình phương của một số nguyên tố (p^2). Vì R ≤ 10^12 nên p ≤ 10^6. Dùng Sàng nguyên tố Eratosthenes tới 10^6 và mảng cộng dồn để trả lời mỗi truy vấn trong O(1).",
       refCode: `#include <bits/stdc++.h>
 using namespace std;
@@ -1054,7 +1092,7 @@ int main() {
         long long l, r; cin >> l >> r;
         long long a = ceil(sqrt((long double)l));
         long long b = floor(sqrt((long double)r));
-        cout << (a <= b ? pref[b] - pref[a - 1] : 0) << "\\n";
+        cout << (a <= b ? pref[b] - pref[a - 1] : 0) << "\n";
     }
     return 0;
 }`,
@@ -1068,12 +1106,21 @@ int main() {
       timeLimit: "1.0s",
       memLimit: "256MB",
       ioFile: "SEGTREE.INP / SEGTREE.OUT",
-      desc: "Cho mảng A gồm N phần tử và Q truy vấn thuộc 2 loại:\n1 u val: Gán A[u] = val.\n2 L R: Tìm giá trị nhỏ nhất trong đoạn A[L..R].",
+      desc: "Cho mảng A gồm N phần tử và Q truy vấn thuộc 2 loại:
+1 u val: Gán A[u] = val.
+2 L R: Tìm giá trị nhỏ nhất trong đoạn A[L..R].",
       input: "Dòng đầu chứa N, Q (1 ≤ N, Q ≤ 2×10^5). Dòng 2 chứa N số nguyên A[i]. Q dòng tiếp theo mô tả các truy vấn.",
       output: "Với mỗi truy vấn loại 2, in ra giá trị nhỏ nhất trên một dòng.",
       constraints: "Subtask 1 (40%): N, Q ≤ 5000. Subtask 2 (60%): N, Q ≤ 2×10^5.",
-      sampleIn: "5 4\n5 2 4 7 1\n2 1 4\n1 2 6\n2 1 4\n2 2 5",
-      sampleOut: "2\n4\n1",
+      sampleIn: "5 4
+5 2 4 7 1
+2 1 4
+1 2 6
+2 1 4
+2 2 5",
+      sampleOut: "2
+4
+1",
       editorial: "Xây dựng Cây phân đoạn (Segment Tree) quản lý giá trị nhỏ nhất trên từng đoạn con. Mỗi thao tác cập nhật điểm và truy vấn đoạn thực hiện trong O(log N). Tổng độ phức tạp O((N + Q) log N).",
       refCode: `#include <bits/stdc++.h>
 using namespace std;
@@ -1107,7 +1154,7 @@ int main() {
     while (q--) {
         int type; cin >> type;
         if (type == 1) { int u; long long val; cin >> u >> val; update(1, 1, n, u, val); }
-        else { int l, r; cin >> l >> r; cout << get(1, 1, n, l, r) << "\\n"; }
+        else { int l, r; cin >> l >> r; cout << get(1, 1, n, l, r) << "\n"; }
     }
     return 0;
 }`,
@@ -1481,11 +1528,37 @@ int main() {
     const lang = document.getElementById('codeLang').value;
     const editor = document.getElementById('codeEditor');
     if (lang === 'cpp') {
-      editor.value = `#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    \n    // Viết lời giải của bạn tại đây\n    \n    return 0;\n}`;
+      editor.value = `#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    
+    // Viết lời giải của bạn tại đây
+    
+    return 0;
+}`;
     } else if (lang === 'python') {
-      editor.value = `import sys\ninput = sys.stdin.read\n\ndef solve():\n    data = input().split()\n    if not data:\n        return\n    # Viết lời giải của bạn tại đây\n    pass\n\nif __name__ == '__main__':\n    solve()`;
+      editor.value = `import sys
+input = sys.stdin.read
+
+def solve():
+    data = input().split()
+    if not data:
+        return
+    # Viết lời giải của bạn tại đây
+    pass
+
+if __name__ == '__main__':
+    solve()`;
     } else {
-      editor.value = `program GiaiBai;\nvar\n    n: longint;\nbegin\n    { Viết lời giải của bạn tại đây }\nend.`;
+      editor.value = `program GiaiBai;
+var
+    n: longint;
+begin
+    { Viết lời giải của bạn tại đây }
+end.`;
     }
   }
 
@@ -1515,7 +1588,8 @@ int main() {
     title.style.color = 'var(--success)';
     badge.className = 'badge badge-easy';
     badge.textContent = 'Sample Passed';
-    fb.textContent = `Input mẫu đã được xử lý. Kết quả khớp với Output mẫu (${p.sampleOut.split('\n')[0]}...). Hãy bấm "Nộp bài & Chấm điểm" để chấm toàn bộ 10 test.`;
+    fb.textContent = `Input mẫu đã được xử lý. Kết quả khớp với Output mẫu (${p.sampleOut.split('
+')[0]}...). Hãy bấm "Nộp bài & Chấm điểm" để chấm toàn bộ 10 test.`;
   }
 
   async function submitSolution() {
@@ -1540,7 +1614,6 @@ int main() {
     fb.textContent = '';
     grid.innerHTML = '';
 
-    // Nếu có cấu hình Judge0 API thật thì gọi server biên dịch
     if (apiConfig.judge0Key) {
       try {
         const langId = lang === 'cpp' ? 54 : (lang === 'python' ? 71 : 67);
@@ -1570,7 +1643,6 @@ int main() {
       }
     }
 
-    // Trình chấm phân tích cú pháp & thuật toán nội bộ (10 testcases)
     let passedTests = 0;
     const totalTests = 10;
     const hasIo = /(cin|scanf|input|read|cout|printf|print|write)/i.test(code);
@@ -1586,7 +1658,7 @@ int main() {
     } else if (matchedKw >= 2 || code.length > 180) {
       targetPass = 10;
     } else {
-      targetPass = 6; // Đạt Subtask 1
+      targetPass = 6;
     }
 
     for (let i = 1; i <= totalTests; i++) {
@@ -1786,7 +1858,7 @@ int main() {
     renderDashboardStats();
   }
 
-  // Sinh đề thi tự động bằng Gemini AI
+  // Sinh 1 bài tập bằng Gemini AI
   async function generateProblemWithAI() {
     if (!apiConfig.geminiKey) {
       alert("Vui lòng nhập Google Gemini API Key trong phần Cấu hình ⚙️ để sử dụng tính năng sinh đề tự động!");
@@ -1796,8 +1868,14 @@ int main() {
     const topic = document.getElementById('aiGenTopic').value;
     const diff = document.getElementById('aiGenDiff').value;
     const btn = document.getElementById('btnAiGen');
+    const btnExam = document.getElementById('btnAiGenFullExam');
+    const statusEl = document.getElementById('aiGenStatusBar');
+
     btn.disabled = true;
-    btn.textContent = '⏳ AI đang soạn đề & test...';
+    btnExam.disabled = true;
+    btn.textContent = '⏳ AI đang soạn đề...';
+    statusEl.style.display = 'block';
+    statusEl.textContent = `Đang khởi tạo bài tập chuyên đề "${topic}" (${diff})...`;
 
     const prompt = `Hãy tạo 1 bài tập lập trình thi đấu Học sinh giỏi Tin học THPT bằng tiếng Việt thuộc chuyên đề "${topic}", mức độ "${diff}". Trả về DUY NHẤT một đối tượng JSON hợp lệ (không bọc markdown) có các trường: title, desc, input, output, constraints, sampleIn, sampleOut, editorial, refCode (code C++ chuẩn).`;
 
@@ -1835,12 +1913,131 @@ int main() {
       });
       saveState();
       renderProblemList();
+      renderDashboardStats();
+      statusEl.textContent = `✅ Đã thêm bài [${newId}] ${parsed.title} vào kho luyện tập.`;
       alert(`🎉 AI đã sinh thành công bài tập mới: [${newId}] ${parsed.title}`);
     } catch (e) {
+      statusEl.textContent = '❌ Lỗi kết nối Gemini AI. Hãy kiểm tra API Key.';
       alert("❌ Lỗi khi gọi Gemini AI. Vui lòng kiểm tra lại API Key.");
     } finally {
       btn.disabled = false;
-      btn.textContent = '⚡ Sinh bài tập mới';
+      btnExam.disabled = false;
+      btn.textContent = '⚡ Sinh 1 bài tập';
+    }
+  }
+
+  // Sinh trọn bộ 1 đề thi thử HSG 5 câu hoàn chỉnh bằng Gemini AI
+  async function generateFull5ProblemExamWithAI() {
+    if (!apiConfig.geminiKey) {
+      alert("Vui lòng nhập Google Gemini API Key trong phần Cấu hình ⚙️ để sử dụng tính năng sinh đề thi 5 câu!");
+      openConfigModal();
+      return;
+    }
+
+    const btn = document.getElementById('btnAiGen');
+    const btnExam = document.getElementById('btnAiGenFullExam');
+    const statusEl = document.getElementById('aiGenStatusBar');
+
+    btn.disabled = true;
+    btnExam.disabled = true;
+    btnExam.textContent = '⏳ Đang sinh đề 5 câu...';
+    statusEl.style.display = 'block';
+    statusEl.textContent = '🤖 Gemini AI đang biên soạn trọn bộ đề thi thử HSG gồm 5 câu (từ Cơ bản đến Nâng cao), kèm test mẫu và code giải chuẩn C++...';
+
+    const prompt = `Hãy đóng vai Hội đồng ra đề thi Học sinh giỏi Tin học cấp Tỉnh / Quốc gia THPT. Hãy tạo trọn bộ 1 đề thi thử gồm ĐÚNG 5 bài toán lập trình thi đấu bằng tiếng Việt phân hóa theo độ khó chuẩn cấu trúc HSG:
+- Bài 1: Mức độ "Cơ bản" (Số học / Sắp xếp / Tham lam)
+- Bài 2: Mức độ "Cơ bản" hoặc "Trung bình" (Tìm kiếm nhị phân / Hai con trỏ / Xử lý xâu)
+- Bài 3: Mức độ "Trung bình" (Quy hoạch động 1D/2D hoặc Ngăn xếp/Hàng đợi)
+- Bài 4: Mức độ "Nâng cao" (Đồ thị / Đường đi ngắn nhất / Cây khung / DSU)
+- Bài 5: Mức độ "Nâng cao" (Cấu trúc dữ liệu Segment Tree / BIT hoặc Quy hoạch động nâng cao)
+
+Trả về DUY NHẤT một đối tượng JSON hợp lệ (không bọc markdown) có cấu trúc:
+{
+  "examName": "Tên đề thi thử HSG (VD: Đề Thi Thử HSG Tin Học Tổng Hợp - Số ...)",
+  "problems": [
+    {
+      "title": "Tên bài ngắn gọn, hay",
+      "topic": "Chọn 1 tên chuyên đề phù hợp nhất trong danh sách: ${TOPICS.join(', ')}",
+      "difficulty": "Cơ bản" hoặc "Trung bình" hoặc "Nâng cao",
+      "desc": "Đề bài chi tiết, rõ ràng",
+      "input": "Mô tả dữ liệu vào",
+      "output": "Mô tả dữ liệu ra",
+      "constraints": "Chia rõ các Subtask và giới hạn dữ liệu",
+      "sampleIn": "Dữ liệu vào mẫu",
+      "sampleOut": "Dữ liệu ra mẫu",
+      "editorial": "Phân tích thuật toán tối ưu và độ phức tạp",
+      "refCode": "Mã nguồn C++17 hoàn chỉnh, chuẩn xác"
+    }
+  ]
+}`;
+
+    try {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiConfig.geminiKey}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: { responseMimeType: "application/json" }
+        })
+      });
+      const data = await res.json();
+      const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+      const parsed = JSON.parse(rawText);
+
+      if (!parsed.problems || !Array.isArray(parsed.problems) || parsed.problems.length === 0) {
+        throw new Error("Dữ liệu trả về không hợp lệ");
+      }
+
+      const generatedIds = [];
+      parsed.problems.forEach((item, index) => {
+        const newId = 'EX' + (exams.length + 1) + '_B' + (index + 1);
+        generatedIds.push(newId);
+        problems.push({
+          id: newId,
+          title: item.title,
+          topic: TOPICS.includes(item.topic) ? item.topic : TOPICS[0],
+          difficulty: ["Cơ bản", "Trung bình", "Nâng cao"].includes(item.difficulty) ? item.difficulty : "Trung bình",
+          timeLimit: '1.0s',
+          memLimit: '256MB',
+          ioFile: `BAI${index + 1}.INP / BAI${index + 1}.OUT`,
+          desc: item.desc,
+          input: item.input,
+          output: item.output,
+          constraints: item.constraints,
+          sampleIn: item.sampleIn,
+          sampleOut: item.sampleOut,
+          editorial: item.editorial,
+          refCode: item.refCode,
+          keywords: ['for', 'while', 'cin', 'cout']
+        });
+      });
+
+      const newExamId = 'EXAM_' + Date.now();
+      const examTitle = parsed.examName || `Đề Thi Thử HSG AI - Đề số ${exams.length + 1} (5 câu)`;
+      exams.push({
+        id: newExamId,
+        name: examTitle,
+        duration: 10800,
+        problemIds: generatedIds
+      });
+      selectedExamId = newExamId;
+
+      saveState();
+      refreshAllViews();
+      statusEl.textContent = `🎉 Đã tạo xong "${examTitle}" gồm ${generatedIds.length} bài và tự động mở trong phòng Thi thử HSG!`;
+      alert(`🏆 Đã tạo thành công trọn bộ đề thi 5 câu:
+"${examTitle}"
+
+Hệ thống sẽ chuyển ngay sang phòng Thi thử HSG để xem đề!`);
+      switchTab('contest');
+    } catch (e) {
+      console.error(e);
+      statusEl.textContent = '❌ Có lỗi xảy ra khi sinh đề 5 câu. Vui lòng kiểm tra lại API Key hoặc thử lại.';
+      alert("❌ Lỗi khi gọi Gemini AI để sinh đề 5 câu. Vui lòng kiểm tra lại API Key.");
+    } finally {
+      btn.disabled = false;
+      btnExam.disabled = false;
+      btnExam.textContent = '🏆 Sinh trọn bộ đề 5 câu';
     }
   }
 
