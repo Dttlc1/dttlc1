@@ -2141,6 +2141,52 @@ function solve(input) {
     alert(`Đã tạo thành công bộ đề "${title}" gồm 5 câu và đồng bộ cho toàn đội tuyển!`);
   }
 
+  function safeParseGeminiJSON(rawText) {
+    let cleaned = rawText
+      .replace(/^```json\s*/i, '')
+      .replace(/^```\s*/i, '')
+      .replace(/```\s*$/i, '')
+      .trim();
+    const firstBrace = cleaned.indexOf('{');
+    const lastBrace = cleaned.lastIndexOf('}');
+    if (firstBrace !== -1 && lastBrace !== -1) {
+      cleaned = cleaned.slice(firstBrace, lastBrace + 1);
+    }
+    try {
+      return JSON.parse(cleaned);
+    } catch (e) {
+      // Xử lý trường hợp chuỗi chứa ký tự xuống dòng thô chưa escape trong JSON
+      let inString = false;
+      let escaped = false;
+      let fixed = '';
+      for (let i = 0; i < cleaned.length; i++) {
+        const ch = cleaned[i];
+        if (escaped) {
+          fixed += ch;
+          escaped = false;
+          continue;
+        }
+        if (ch === '\\') {
+          fixed += ch;
+          escaped = true;
+          continue;
+        }
+        if (ch === '"') {
+          inString = !inString;
+          fixed += ch;
+          continue;
+        }
+        if (inString && (ch === '\n' || ch === '\r' || ch === '\t')) {
+          if (ch === '\n') fixed += '\\n';
+          else if (ch === '\t') fixed += '\\t';
+          continue;
+        }
+        fixed += ch;
+      }
+      return JSON.parse(fixed);
+    }
+  }
+
   async function generateFull5ProblemExam() {
     const key = document.getElementById('cfgGeminiKey').value.trim() || apiConfig.geminiKey;
     if (!key) {
@@ -2148,6 +2194,126 @@ function solve(input) {
       document.getElementById('cfgGeminiKey').focus();
       return;
     }
+    apiConfig.geminiKey = key;
+    localStorage.setItem('hsg_api_cfg', JSON.stringify(apiConfig));
+
+    const examTitle = document.getElementById('aiExamTitle').value.trim() || `Đề Thi Thử HSG THPT — Đề Số ${String(exams.length + 1).padStart(2, '0')}`;
+    const duration = parseInt(document.getElementById('aiExamDuration').value) || 180;
+    const level = document.getElementById('aiExamLevel').value;
+    const focus = document.getElementById('aiExamFocus').value.trim();
+
+    const btn = document.getElementById('btnGenFullExam');
+    const statusEl = document.getElementById('aiFullExamStatus');
+    btn.disabled = true;
+    statusEl.style.display = 'block';
+
+    const matrix = [
+      { diff: "Cơ bản", defaultTopic: "Số học & Lý thuyết số" },
+      { diff: "Cơ bản", defaultTopic: "Tìm kiếm nhị phân & Chặt nhị phân đáp án" },
+      { diff: "Trung bình", defaultTopic: "Quy hoạch động" },
+      { diff: "Trung bình", defaultTopic: "Lý thuyết Đồ thị" },
+      { diff: "Khó", defaultTopic: "Cấu trúc dữ liệu (Segment Tree, BIT, DSU)" }
+    ];
+
+    const newProbIds = [];
+    const baseTime = Date.now();
+    const createdTitles = [];
+
+    try {
+      for (let idx = 0; idx < 5; idx++) {
+        const slot = matrix[idx];
+        statusEl.innerHTML = `⏳ Đang biên soạn <strong>Câu ${idx + 1}/5</strong> (Mức độ: ${slot.diff})...`;
+
+        const existingTitles = [...problems.map(p => p.title), ...createdTitles].join("; ");
+        const prompt = `Bạn là chuyên gia ra đề thi Học sinh giỏi Tin học THPT Việt Nam.
+Hãy biên soạn BÀI SỐ ${idx + 1} trong bộ đề thi 5 câu cấp độ "${level}".
+- Mức độ bài này: "${slot.diff}".
+- Chuyên đề gợi ý: "${slot.defaultTopic}".
+${focus ? `- Định hướng chung cả đề: "${focus}".` : ""}
+- Tránh trùng lặp với các bài: [${existingTitles}].
+
+Trả về DUY NHẤT 1 đối tượng JSON hợp lệ với đúng các trường sau (lưu ý escape đầy đủ dấu ngoặc kép \\" và xuống dòng \\n trong chuỗi):
+{
+  "code": "MA_BAI_${idx + 1}",
+  "title": "BÀI ${idx + 1}: TÊN BÀI TIẾNG VIỆT (MA_BAI_${idx + 1})",
+  "topic": "${slot.defaultTopic}",
+  "diff": "${slot.diff}",
+  "desc": "Mô tả đề bài rõ ràng, chuẩn văn phong thi HSG",
+  "input": "Dữ liệu vào",
+  "output": "Dữ liệu ra",
+  "constraints": "Subtask 1 (40%): ... Subtask 2 (60%): ...",
+  "sampleIn": "Input mẫu",
+  "sampleOut": "Output mẫu khớp tuyệt đối",
+  "editorial": "Phân tích thuật toán và độ phức tạp",
+  "refCode": "Code C++17 ngắn gọn, chuẩn xác",
+  "keywords": ["tu_khoa_1", "tu_khoa_2", "tu_khoa_3"]
+}`;
+
+        const data = await callGeminiWithFallback(key, {
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: {
+            responseMimeType: "application/json",
+            temperature: 0.7
+          }
+        }, (msg) => {
+          statusEl.innerHTML = `⏳ Câu ${idx + 1}/5: ${msg}`;
+        });
+
+        const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        const item = safeParseGeminiJSON(rawText);
+
+        const pid = `p_${baseTime}_${idx + 1}`;
+        const code = (item.code || `BAI${problems.length + 1}`).toUpperCase().replace(/[^A-Z0-9_]/g, '');
+        const title = item.title || `BÀI ${idx + 1}: ${code}`;
+        createdTitles.push(title);
+
+        problems.push({
+          id: pid,
+          code,
+          title,
+          topic: item.topic || slot.defaultTopic,
+          diff: ["Cơ bản", "Trung bình", "Khó"].includes(item.diff) ? item.diff : slot.diff,
+          timeLimit: "1.0s",
+          memLimit: "256MB",
+          ioFile: `${code}.INP / ${code}.OUT`,
+          desc: item.desc || "",
+          input: item.input || "Theo mô tả đề bài.",
+          output: item.output || "Theo mô tả đề bài.",
+          constraints: item.constraints || "Subtask 1 (40%): N ≤ 10^3. Subtask 2 (60%): N ≤ 10^5.",
+          sampleIn: item.sampleIn || "1",
+          sampleOut: item.sampleOut || "1",
+          editorial: item.editorial || "Phân tích thuật toán tối ưu.",
+          refCode: item.refCode || "// Code mẫu C++",
+          keywords: Array.isArray(item.keywords) && item.keywords.length > 0 ? item.keywords : ["for", "while", "cin", "cout"]
+        });
+        newProbIds.push(pid);
+      }
+
+      const newExam = {
+        id: 'exam_' + baseTime,
+        title: examTitle,
+        duration,
+        problemIds: newProbIds
+      };
+      exams.push(newExam);
+      selectedExamId = newExam.id;
+      saveState();
+
+      document.getElementById('aiExamTitle').value = '';
+      renderProblemList();
+      renderExamCreatorUI();
+      renderContestProblems();
+      renderDashboardStats();
+
+      statusEl.innerHTML = `<span style="color:var(--success);">✔ Đã sinh xong trọn bộ "${examTitle}" gồm 5 bài mới và đồng bộ lên Cloud!</span>`;
+      alert(`Thành công! Đã tạo mới bộ đề "${examTitle}" gồm 5 câu.\nHọc sinh có thể vào tab "⏱️ Thi Thử (180p)" và chọn ngay bộ đề này để làm bài!`);
+    } catch (e) {
+      statusEl.innerHTML = `<span style="color:var(--danger);">❌ Lỗi: ${e.message}</span>`;
+      alert("Không thể tạo trọn bộ đề 5 câu: " + e.message);
+    } finally {
+      btn.disabled = false;
+    }
+  }
     apiConfig.geminiKey = key;
     localStorage.setItem('hsg_api_cfg', JSON.stringify(apiConfig));
 
