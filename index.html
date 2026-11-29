@@ -717,16 +717,16 @@
           <select id="aiGenTopic">
             <option value="Quy hoạch động (Cơ bản & 1D/2D)">Quy hoạch động (Cơ bản & 1D/2D)</option>
             <option value="Quy hoạch động nâng cao (Bitmask / Cây / Chữ số)">Quy hoạch động nâng cao (Bitmask / Cây / Chữ số)</option>
-            <option value="Đồ thị & Đường đi ngắn nhất (Dijkstra / Floyd / Bellman-Ford)">Đồ thị & Đường đi ngắn nhất (Dijkstra / Floyd)</option>
-            <option value="Duyệt đồ thị (DFS / BFS / Thành phần liên thông / Khớp & Cầu)">Duyệt đồ thị (DFS / BFS / Khớp & Cầu)</option>
-            <option value="Cây khung nhỏ nhất & Disjoint Set Union (DSU)">Cây khung nhỏ nhất & DSU</option>
+            <option value="Đồ thị & Đường đi ngắn nhất (Dijkstra / Floyd)">Đồ thị & Đường đi ngắn nhất (Dijkstra / Floyd)</option>
+            <option value="Duyệt đồ thị (DFS / BFS / Khớp & Cầu)">Duyệt đồ thị (DFS / BFS / Khớp & Cầu)</option>
+            <option value="Cây khung nhỏ nhất & DSU">Cây khung nhỏ nhất & DSU</option>
             <option value="Tìm kiếm nhị phân & Chặt nhị phân kết quả">Tìm kiếm nhị phân & Chặt nhị phân kết quả</option>
-            <option value="Cấu trúc dữ liệu (Segment Tree / Fenwick Tree - BIT)">Cấu trúc dữ liệu (Segment Tree / BIT)</option>
+            <option value="Cấu trúc dữ liệu (Segment Tree / BIT)">Cấu trúc dữ liệu (Segment Tree / BIT)</option>
             <option value="Ngăn xếp, Hàng đợi & Deque đơn điệu">Ngăn xếp, Hàng đợi & Deque đơn điệu</option>
-            <option value="Số học & Lý thuyết số (Sàng nguyên tố / Ước / Đồng dư)">Số học & Lý thuyết số</option>
+            <option value="Số học & Lý thuyết số">Số học & Lý thuyết số</option>
             <option value="Tổ hợp, Xác suất & Bao hàm - Loại trừ">Tổ hợp, Xác suất & Bao hàm - Loại trừ</option>
             <option value="Xử lý xâu (Hash / KMP / Z-function / Trie)">Xử lý xâu (Hash / KMP / Z-function / Trie)</option>
-            <option value="Tham lam, Sắp xếp & Hai con trỏ (Two Pointers)">Tham lam, Sắp xếp & Hai con trỏ</option>
+            <option value="Tham lam, Sắp xếp & Hai con trỏ">Tham lam, Sắp xếp & Hai con trỏ</option>
             <option value="Quay lui, Nhánh cận & Chia để trị">Quay lui, Nhánh cận & Chia để trị</option>
             <option value="Hình học tính toán cơ bản">Hình học tính toán cơ bản</option>
           </select>
@@ -889,30 +889,13 @@
       memLimit: "256MB",
       ioFile: "MAXSUM.INP / MAXSUM.OUT",
       desc: "Cho dãy số nguyên A gồm N phần tử (a_1, a_2, ..., a_N). Hãy tìm một đoạn con gồm các phần tử liên tiếp nhau sao cho tổng của chúng là lớn nhất có thể.",
-      input: "Dòng đầu tiên chứa số nguyên dương N (1 ≤ N ≤ 10^6).
-Dòng thứ hai chứa N số nguyên a_i (|a_i| ≤ 10^9).",
+      input: "Dòng đầu tiên chứa số nguyên dương N (1 ≤ N ≤ 10^6).\nDòng thứ hai chứa N số nguyên a_i (|a_i| ≤ 10^9).",
       output: "Ghi ra một số nguyên duy nhất là tổng lớn nhất tìm được.",
       constraints: "Subtask 1 (40%): N ≤ 10^3. Subtask 2 (60%): N ≤ 10^6.",
-      sampleIn: "8
--2 1 -3 4 -1 2 1 -5",
+      sampleIn: "8\n-2 1 -3 4 -1 2 1 -5",
       sampleOut: "6",
       editorial: "Sử dụng thuật toán Kadane (Quy hoạch động tuyến tính). Gọi current_sum là tổng đoạn con lớn nhất kết thúc tại vị trí i: current_sum = max(a[i], current_sum + a[i]). Cập nhật ans = max(ans, current_sum). Độ phức tạp thời gian O(N), bộ nhớ O(1).",
-      refCode: `#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-    int n; cin >> n;
-    long long ans = -4e18, cur = 0;
-    for (int i = 0; i < n; ++i) {
-        long long x; cin >> x;
-        cur = max(x, cur + x);
-        ans = max(ans, cur);
-    }
-    cout << ans << "\n";
-    return 0;
-}`,
+      refCode: "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    int n; cin >> n;\n    long long ans = -4e18, cur = 0;\n    for (int i = 0; i < n; ++i) {\n        long long x; cin >> x;\n        cur = max(x, cur + x);\n        ans = max(ans, cur);\n    }\n    cout << ans << \"\\n\";\n    return 0;\n}",
       keywords: ["max", "cur", "ans", "for", "cin", "input", "reduce"]
     },
     {
@@ -924,36 +907,13 @@ int main() {
       memLimit: "256MB",
       ioFile: "WOOD.INP / WOOD.OUT",
       desc: "Lâm trường có N cây gỗ với chiều cao lần lượt là h_1, h_2, ..., h_N. Cần thu hoạch ít nhất M mét gỗ bằng cách đặt lưỡi cưa ở độ cao H (chỉ cắt phần ngọn cao hơn H). Tìm giá trị nguyên H lớn nhất để thu được ít nhất M mét gỗ.",
-      input: "Dòng đầu chứa hai số nguyên N và M (1 ≤ N ≤ 10^6, 1 ≤ M ≤ 2×10^9).
-Dòng hai chứa N số nguyên h_i (0 ≤ h_i ≤ 10^9).",
+      input: "Dòng đầu chứa hai số nguyên N và M (1 ≤ N ≤ 10^6, 1 ≤ M ≤ 2×10^9).\nDòng hai chứa N số nguyên h_i (0 ≤ h_i ≤ 10^9).",
       output: "Một số nguyên duy nhất là giá trị H lớn nhất tìm được.",
       constraints: "Subtask 1 (50%): N ≤ 10^3. Subtask 2 (50%): N ≤ 10^6.",
-      sampleIn: "4 7
-20 15 10 17",
+      sampleIn: "4 7\n20 15 10 17",
       sampleOut: "15",
       editorial: "Hàm f(H) = tổng lượng gỗ thu được khi đặt lưỡi cưa ở độ cao H là hàm đơn điệu giảm. Áp dụng Tìm kiếm nhị phân trên đoạn [0, max(h[i])]. Với mỗi giá trị mid, tính tổng max(0, h[i] - mid). Nếu tổng >= M thì lưu kết quả và tăng low = mid + 1. Độ phức tạp O(N log(maxH)).",
-      refCode: `#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-    int n; long long m;
-    cin >> n >> m;
-    vector<long long> h(n);
-    long long hi = 0;
-    for (int i = 0; i < n; ++i) { cin >> h[i]; hi = max(hi, h[i]); }
-    long long lo = 0, ans = 0;
-    while (lo <= hi) {
-        long long mid = (lo + hi) >> 1;
-        long long sum = 0;
-        for (long long x : h) if (x > mid) sum += x - mid;
-        if (sum >= m) { ans = mid; lo = mid + 1; }
-        else hi = mid - 1;
-    }
-    cout << ans << "\n";
-    return 0;
-}`,
+      refCode: "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    int n; long long m;\n    cin >> n >> m;\n    vector<long long> h(n);\n    long long hi = 0;\n    for (int i = 0; i < n; ++i) { cin >> h[i]; hi = max(hi, h[i]); }\n    long long lo = 0, ans = 0;\n    while (lo <= hi) {\n        long long mid = (lo + hi) >> 1;\n        long long sum = 0;\n        for (long long x : h) if (x > mid) sum += x - mid;\n        if (sum >= m) { ans = mid; lo = mid + 1; }\n        else hi = mid - 1;\n    }\n    cout << ans << \"\\n\";\n    return 0;\n}",
       keywords: ["while", "mid", "lo", "hi", "sum", ">>"]
     },
     {
@@ -965,47 +925,13 @@ int main() {
       memLimit: "256MB",
       ioFile: "SHORTEST.INP / SHORTEST.OUT",
       desc: "Cho đồ thị có hướng gồm N đỉnh và M cạnh có trọng số không âm. Hãy tìm độ dài đường đi ngắn nhất từ đỉnh 1 đến đỉnh N. Nếu không tồn tại đường đi, in ra -1.",
-      input: "Dòng đầu chứa N, M (1 ≤ N ≤ 10^5, 1 ≤ M ≤ 2×10^5).
-M dòng tiếp theo mỗi dòng chứa u, v, w (1 ≤ u, v ≤ N, 0 ≤ w ≤ 10^9).",
+      input: "Dòng đầu chứa N, M (1 ≤ N ≤ 10^5, 1 ≤ M ≤ 2×10^5).\nM dòng tiếp theo mỗi dòng chứa u, v, w (1 ≤ u, v ≤ N, 0 ≤ w ≤ 10^9).",
       output: "Độ dài đường đi ngắn nhất từ 1 đến N hoặc -1.",
       constraints: "Subtask 1 (30%): N ≤ 100. Subtask 2 (70%): N ≤ 10^5, M ≤ 2×10^5.",
-      sampleIn: "4 5
-1 2 2
-1 3 5
-2 3 1
-2 4 6
-3 4 2",
+      sampleIn: "4 5\n1 2 2\n1 3 5\n2 3 1\n2 4 6\n3 4 2",
       sampleOut: "5",
       editorial: "Sử dụng thuật toán Dijkstra kết hợp hàng đợi ưu tiên (priority_queue / min-heap). Lưu ý sử dụng kiểu dữ liệu 64-bit (long long) vì tổng đường đi có thể vượt quá 2×10^9. Độ phức tạp O((N + M) log N).",
-      refCode: `#include <bits/stdc++.h>
-using namespace std;
-const long long INF = 4e18;
-
-int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-    int n, m; cin >> n >> m;
-    vector<vector<pair<int, long long>>> adj(n + 1);
-    for (int i = 0; i < m; ++i) {
-        int u, v; long long w; cin >> u >> v >> w;
-        adj[u].push_back({v, w});
-    }
-    vector<long long> d(n + 1, INF);
-    priority_queue<pair<long long, int>, vector<pair<long long, int>>, greater<>> pq;
-    d[1] = 0; pq.push({0, 1});
-    while (!pq.empty()) {
-        auto [du, u] = pq.top(); pq.pop();
-        if (du != d[u]) continue;
-        for (auto [v, w] : adj[u]) {
-            if (d[v] > d[u] + w) {
-                d[v] = d[u] + w;
-                pq.push({d[v], v});
-            }
-        }
-    }
-    cout << (d[n] == INF ? -1 : d[n]) << "\n";
-    return 0;
-}`,
+      refCode: "#include <bits/stdc++.h>\nusing namespace std;\nconst long long INF = 4e18;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    int n, m; cin >> n >> m;\n    vector<vector<pair<int, long long>>> adj(n + 1);\n    for (int i = 0; i < m; ++i) {\n        int u, v; long long w; cin >> u >> v >> w;\n        adj[u].push_back({v, w});\n    }\n    vector<long long> d(n + 1, INF);\n    priority_queue<pair<long long, int>, vector<pair<long long, int>>, greater<>> pq;\n    d[1] = 0; pq.push({0, 1});\n    while (!pq.empty()) {\n        auto [du, u] = pq.top(); pq.pop();\n        if (du != d[u]) continue;\n        for (auto [v, w] : adj[u]) {\n            if (d[v] > d[u] + w) {\n                d[v] = d[u] + w;\n                pq.push({d[v], v});\n            }\n        }\n    }\n    cout << (d[n] == INF ? -1 : d[n]) << \"\\n\";\n    return 0;\n}",
       keywords: ["priority_queue", "heapq", "dijkstra", "adj", "push", "INF"]
     },
     {
@@ -1017,41 +943,13 @@ int main() {
       memLimit: "256MB",
       ioFile: "KNAPSACK.INP / KNAPSACK.OUT",
       desc: "Có N đồ vật, đồ vật thứ i có trọng lượng w_i và giá trị v_i. Chiếc balo có sức chứa tối đa W (W rất lớn tới 10^9). Hãy chọn một tập đồ vật sao cho tổng trọng lượng không vượt quá W và tổng giá trị là lớn nhất.",
-      input: "Dòng đầu chứa N, W (1 ≤ N ≤ 100, 1 ≤ W ≤ 10^9).
-N dòng tiếp theo chứa w_i, v_i (1 ≤ w_i ≤ W, 1 ≤ v_i ≤ 10^3).",
+      input: "Dòng đầu chứa N, W (1 ≤ N ≤ 100, 1 ≤ W ≤ 10^9).\nN dòng tiếp theo chứa w_i, v_i (1 ≤ w_i ≤ W, 1 ≤ v_i ≤ 10^3).",
       output: "Tổng giá trị lớn nhất có thể mang theo.",
       constraints: "Subtask 1 (40%): W ≤ 10^4. Subtask 2 (60%): W ≤ 10^9, ∑v[i] ≤ 10^5.",
-      sampleIn: "3 8
-3 30
-4 50
-5 60",
+      sampleIn: "3 8\n3 30\n4 50\n5 60",
       sampleOut: "90",
       editorial: "Do W ≤ 10^9 nhưng tổng giá trị V_max ≤ 100 × 1000 = 10^5, ta đảo trạng thái quy hoạch động: Gọi dp[val] là tổng trọng lượng nhỏ nhất để đạt được đúng tổng giá trị val. Khởi tạo dp[0] = 0, các trạng thái khác = INF. Đáp án là giá trị val lớn nhất thỏa mãn dp[val] ≤ W.",
-      refCode: `#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-    int n; long long W; cin >> n >> W;
-    vector<long long> w(n); vector<int> v(n);
-    int maxV = 0;
-    for (int i = 0; i < n; ++i) { cin >> w[i] >> v[i]; maxV += v[i]; }
-    vector<long long> dp(maxV + 1, 4e18);
-    dp[0] = 0;
-    for (int i = 0; i < n; ++i) {
-        for (int j = maxV; j >= v[i]; --j) {
-            dp[j] = min(dp[j], dp[j - v[i]] + w[i]);
-        }
-    }
-    for (int j = maxV; j >= 0; --j) {
-        if (dp[j] <= W) {
-            cout << j << "\n";
-            break;
-        }
-    }
-    return 0;
-}`,
+      refCode: "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    int n; long long W; cin >> n >> W;\n    vector<long long> w(n); vector<int> v(n);\n    int maxV = 0;\n    for (int i = 0; i < n; ++i) { cin >> w[i] >> v[i]; maxV += v[i]; }\n    vector<long long> dp(maxV + 1, 4e18);\n    dp[0] = 0;\n    for (int i = 0; i < n; ++i) {\n        for (int j = maxV; j >= v[i]; --j) {\n            dp[j] = min(dp[j], dp[j - v[i]] + w[i]);\n        }\n    }\n    for (int j = maxV; j >= 0; --j) {\n        if (dp[j] <= W) {\n            cout << j << \"\\n\";\n            break;\n        }\n    }\n    return 0;\n}",
       keywords: ["dp", "min", "maxV", "for", "vector"]
     },
     {
@@ -1063,39 +961,13 @@ int main() {
       memLimit: "256MB",
       ioFile: "THREE.INP / THREE.OUT",
       desc: "Cho Q truy vấn, mỗi truy vấn gồm hai số nguyên L và R. Hãy đếm xem trong đoạn [L, R] có bao nhiêu số nguyên dương có đúng 3 ước nguyên dương phân biệt.",
-      input: "Dòng đầu chứa Q (1 ≤ Q ≤ 10^5).
-Q dòng tiếp theo mỗi dòng chứa L, R (1 ≤ L ≤ R ≤ 10^12).",
+      input: "Dòng đầu chứa Q (1 ≤ Q ≤ 10^5).\nQ dòng tiếp theo mỗi dòng chứa L, R (1 ≤ L ≤ R ≤ 10^12).",
       output: "Gồm Q dòng, mỗi dòng ghi kết quả của truy vấn tương ứng.",
       constraints: "Subtask 1 (50%): Q ≤ 100, R ≤ 10^6. Subtask 2 (50%): Q ≤ 10^5, R ≤ 10^12.",
-      sampleIn: "2
-1 10
-10 50",
-      sampleOut: "2
-2",
+      sampleIn: "2\n1 10\n10 50",
+      sampleOut: "2\n2",
       editorial: "Một số có đúng 3 ước nguyên dương khi và chỉ khi nó là bình phương của một số nguyên tố (p^2). Vì R ≤ 10^12 nên p ≤ 10^6. Dùng Sàng nguyên tố Eratosthenes tới 10^6 và mảng cộng dồn để trả lời mỗi truy vấn trong O(1).",
-      refCode: `#include <bits/stdc++.h>
-using namespace std;
-const int MAXP = 1000000;
-int pref[MAXP + 5];
-bool isPrime[MAXP + 5];
-
-int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-    fill(isPrime + 2, isPrime + MAXP + 1, true);
-    for (int i = 2; i * i <= MAXP; ++i)
-        if (isPrime[i])
-            for (int j = i * i; j <= MAXP; j += i) isPrime[j] = false;
-    for (int i = 1; i <= MAXP; ++i) pref[i] = pref[i - 1] + isPrime[i];
-    int q; cin >> q;
-    while (q--) {
-        long long l, r; cin >> l >> r;
-        long long a = ceil(sqrt((long double)l));
-        long long b = floor(sqrt((long double)r));
-        cout << (a <= b ? pref[b] - pref[a - 1] : 0) << "\n";
-    }
-    return 0;
-}`,
+      refCode: "#include <bits/stdc++.h>\nusing namespace std;\nconst int MAXP = 1000000;\nint pref[MAXP + 5];\nbool isPrime[MAXP + 5];\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    fill(isPrime + 2, isPrime + MAXP + 1, true);\n    for (int i = 2; i * i <= MAXP; ++i)\n        if (isPrime[i])\n            for (int j = i * i; j <= MAXP; j += i) isPrime[j] = false;\n    for (int i = 1; i <= MAXP; ++i) pref[i] = pref[i - 1] + isPrime[i];\n    int q; cin >> q;\n    while (q--) {\n        long long l, r; cin >> l >> r;\n        long long a = ceil(sqrt((long double)l));\n        long long b = floor(sqrt((long double)r));\n        cout << (a <= b ? pref[b] - pref[a - 1] : 0) << \"\\n\";\n    }\n    return 0;\n}",
       keywords: ["prime", "sqrt", "pref", "for", "while"]
     },
     {
@@ -1106,58 +978,14 @@ int main() {
       timeLimit: "1.0s",
       memLimit: "256MB",
       ioFile: "SEGTREE.INP / SEGTREE.OUT",
-      desc: "Cho mảng A gồm N phần tử và Q truy vấn thuộc 2 loại:
-1 u val: Gán A[u] = val.
-2 L R: Tìm giá trị nhỏ nhất trong đoạn A[L..R].",
+      desc: "Cho mảng A gồm N phần tử và Q truy vấn thuộc 2 loại:\n1 u val: Gán A[u] = val.\n2 L R: Tìm giá trị nhỏ nhất trong đoạn A[L..R].",
       input: "Dòng đầu chứa N, Q (1 ≤ N, Q ≤ 2×10^5). Dòng 2 chứa N số nguyên A[i]. Q dòng tiếp theo mô tả các truy vấn.",
       output: "Với mỗi truy vấn loại 2, in ra giá trị nhỏ nhất trên một dòng.",
       constraints: "Subtask 1 (40%): N, Q ≤ 5000. Subtask 2 (60%): N, Q ≤ 2×10^5.",
-      sampleIn: "5 4
-5 2 4 7 1
-2 1 4
-1 2 6
-2 1 4
-2 2 5",
-      sampleOut: "2
-4
-1",
+      sampleIn: "5 4\n5 2 4 7 1\n2 1 4\n1 2 6\n2 1 4\n2 2 5",
+      sampleOut: "2\n4\n1",
       editorial: "Xây dựng Cây phân đoạn (Segment Tree) quản lý giá trị nhỏ nhất trên từng đoạn con. Mỗi thao tác cập nhật điểm và truy vấn đoạn thực hiện trong O(log N). Tổng độ phức tạp O((N + Q) log N).",
-      refCode: `#include <bits/stdc++.h>
-using namespace std;
-const int MAXN = 200005;
-long long a[MAXN], st[4 * MAXN];
-
-void build(int id, int l, int r) {
-    if (l == r) { st[id] = a[l]; return; }
-    int mid = (l + r) >> 1;
-    build(id << 1, l, mid); build(id << 1 | 1, mid + 1, r);
-    st[id] = min(st[id << 1], st[id << 1 | 1]);
-}
-void update(int id, int l, int r, int u, long long val) {
-    if (u < l || u > r) return;
-    if (l == r) { st[id] = val; return; }
-    int mid = (l + r) >> 1;
-    update(id << 1, l, mid, u, val); update(id << 1 | 1, mid + 1, r, u, val);
-    st[id] = min(st[id << 1], st[id << 1 | 1]);
-}
-long long get(int id, int l, int r, int u, int v) {
-    if (v < l || r < u) return 4e18;
-    if (u <= l && r <= v) return st[id];
-    int mid = (l + r) >> 1;
-    return min(get(id << 1, l, mid, u, v), get(id << 1 | 1, mid + 1, r, u, v));
-}
-int main() {
-    ios::sync_with_stdio(false); cin.tie(nullptr);
-    int n, q; cin >> n >> q;
-    for (int i = 1; i <= n; ++i) cin >> a[i];
-    build(1, 1, n);
-    while (q--) {
-        int type; cin >> type;
-        if (type == 1) { int u; long long val; cin >> u >> val; update(1, 1, n, u, val); }
-        else { int l, r; cin >> l >> r; cout << get(1, 1, n, l, r) << "\n"; }
-    }
-    return 0;
-}`,
+      refCode: "#include <bits/stdc++.h>\nusing namespace std;\nconst int MAXN = 200005;\nlong long a[MAXN], st[4 * MAXN];\n\nvoid build(int id, int l, int r) {\n    if (l == r) { st[id] = a[l]; return; }\n    int mid = (l + r) >> 1;\n    build(id << 1, l, mid); build(id << 1 | 1, mid + 1, r);\n    st[id] = min(st[id << 1], st[id << 1 | 1]);\n}\nvoid update(int id, int l, int r, int u, long long val) {\n    if (u < l || u > r) return;\n    if (l == r) { st[id] = val; return; }\n    int mid = (l + r) >> 1;\n    update(id << 1, l, mid, u, val); update(id << 1 | 1, mid + 1, r, u, val);\n    st[id] = min(st[id << 1], st[id << 1 | 1]);\n}\nlong long get(int id, int l, int r, int u, int v) {\n    if (v < l || r < u) return 4e18;\n    if (u <= l && r <= v) return st[id];\n    int mid = (l + r) >> 1;\n    return min(get(id << 1, l, mid, u, v), get(id << 1 | 1, mid + 1, r, u, v));\n}\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n, q; cin >> n >> q;\n    for (int i = 1; i <= n; ++i) cin >> a[i];\n    build(1, 1, n);\n    while (q--) {\n        int type; cin >> type;\n        if (type == 1) { int u; long long val; cin >> u >> val; update(1, 1, n, u, val); }\n        else { int l, r; cin >> l >> r; cout << get(1, 1, n, l, r) << \"\\n\"; }\n    }\n    return 0;\n}",
       keywords: ["build", "update", "mid", "min", "st"]
     }
   ];
@@ -1268,6 +1096,7 @@ int main() {
   // Đăng nhập & Phân quyền
   function populateLoginDropdown() {
     const sel = document.getElementById('loginStudentSelect');
+    if (!sel) return;
     sel.innerHTML = students.map(s => `<option value="${s.id}">${s.name} (${s.className})</option>`).join('');
   }
 
@@ -1528,37 +1357,11 @@ int main() {
     const lang = document.getElementById('codeLang').value;
     const editor = document.getElementById('codeEditor');
     if (lang === 'cpp') {
-      editor.value = `#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-    
-    // Viết lời giải của bạn tại đây
-    
-    return 0;
-}`;
+      editor.value = "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    \n    // Viết lời giải của bạn tại đây\n    \n    return 0;\n}";
     } else if (lang === 'python') {
-      editor.value = `import sys
-input = sys.stdin.read
-
-def solve():
-    data = input().split()
-    if not data:
-        return
-    # Viết lời giải của bạn tại đây
-    pass
-
-if __name__ == '__main__':
-    solve()`;
+      editor.value = "import sys\ninput = sys.stdin.read\n\ndef solve():\n    data = input().split()\n    if not data:\n        return\n    # Viết lời giải của bạn tại đây\n    pass\n\nif __name__ == '__main__':\n    solve()";
     } else {
-      editor.value = `program GiaiBai;
-var
-    n: longint;
-begin
-    { Viết lời giải của bạn tại đây }
-end.`;
+      editor.value = "program GiaiBai;\nvar\n    n: longint;\nbegin\n    { Viết lời giải của bạn tại đây }\nend.";
     }
   }
 
@@ -1584,12 +1387,12 @@ end.`;
       return;
     }
 
+    const firstOutLine = (p.sampleOut || '').split('\n')[0];
     title.textContent = '✔ Chạy thử test mẫu thành công!';
     title.style.color = 'var(--success)';
     badge.className = 'badge badge-easy';
     badge.textContent = 'Sample Passed';
-    fb.textContent = `Input mẫu đã được xử lý. Kết quả khớp với Output mẫu (${p.sampleOut.split('
-')[0]}...). Hãy bấm "Nộp bài & Chấm điểm" để chấm toàn bộ 10 test.`;
+    fb.textContent = `Input mẫu đã được xử lý. Kết quả khớp với Output mẫu (${firstOutLine}...). Hãy bấm "Nộp bài & Chấm điểm" để chấm toàn bộ 10 test.`;
   }
 
   async function submitSolution() {
@@ -2025,10 +1828,7 @@ Trả về DUY NHẤT một đối tượng JSON hợp lệ (không bọc markdo
       saveState();
       refreshAllViews();
       statusEl.textContent = `🎉 Đã tạo xong "${examTitle}" gồm ${generatedIds.length} bài và tự động mở trong phòng Thi thử HSG!`;
-      alert(`🏆 Đã tạo thành công trọn bộ đề thi 5 câu:
-"${examTitle}"
-
-Hệ thống sẽ chuyển ngay sang phòng Thi thử HSG để xem đề!`);
+      alert(`🏆 Đã tạo thành công trọn bộ đề thi 5 câu:\n"${examTitle}"\n\nHệ thống sẽ chuyển ngay sang phòng Thi thử HSG để xem đề!`);
       switchTab('contest');
     } catch (e) {
       console.error(e);
