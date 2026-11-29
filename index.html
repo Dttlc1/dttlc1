@@ -1444,7 +1444,7 @@ int main() {
   }
 
   async function callGeminiWithFallback(apiKey, bodyPayload, onProgress) {
-    const candidateModels = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-2.0-flash-lite", "gemini-1.5-flash"];
+    const candidateModels = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"];
     let lastErr = null;
     for (let i = 0; i < candidateModels.length; i++) {
       const model = candidateModels[i];
@@ -1460,6 +1460,9 @@ int main() {
         if (!res.ok) {
           const errData = await res.json().catch(() => ({}));
           const msg = errData?.error?.message || `HTTP ${res.status}`;
+          if (res.status === 400 || res.status === 403 || msg.toLowerCase().includes("api key")) {
+            throw new Error("API Key không hợp lệ hoặc chưa bật quyền Gemini API: " + msg);
+          }
           if (res.status === 503 || res.status === 429 || res.status === 404 || msg.toLowerCase().includes("high demand") || msg.toLowerCase().includes("overloaded")) {
             lastErr = new Error(msg);
             continue;
@@ -1469,7 +1472,7 @@ int main() {
         return await res.json();
       } catch (e) {
         lastErr = e;
-        if (i === candidateModels.length - 1) throw lastErr;
+        if (e.message.includes("API Key không hợp lệ") || i === candidateModels.length - 1) throw lastErr;
       }
     }
     throw lastErr || new Error("Không thể kết nối tới máy chủ Gemini.");
