@@ -294,14 +294,15 @@
       margin-bottom: 1.1rem;
     }
 
-    .exam-progress-bar {
-      width: 100%; height: 6px; background: var(--bg-input);
-      border-radius: 999px; overflow: hidden; margin-top: 0.45rem;
+    .picker-item {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 0.5rem; padding: 0.5rem 0.65rem;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 7px; font-size: 0.82rem; transition: border-color 0.15s;
     }
-    .exam-progress-fill {
-      height: 100%; width: 0%;
-      background: linear-gradient(90deg, var(--purple), var(--success));
-      transition: width 0.35s ease;
+    .picker-item.picked {
+      border-color: var(--success);
+      background: rgba(16, 185, 129, 0.08);
     }
   </style>
 </head>
@@ -365,7 +366,7 @@
   <nav>
     <button class="nav-btn active" onclick="switchTab('problems', this)">📚 Kho Đề Luyện</button>
     <button class="nav-btn" onclick="switchTab('judge', this)">💻 Phòng Chấm Bài</button>
-    <button class="nav-btn" onclick="switchTab('contest', this)">⏱️ Thi Thử (180p)</button>
+    <button class="nav-btn" onclick="switchTab('contest', this)">⏱️ Thi Thử / Giao Đề</button>
     <button class="nav-btn" onclick="switchTab('leaderboard', this)">🏆 Bảng Xếp Hạng</button>
     <button class="nav-btn" id="navCoachBtn" onclick="switchTab('coach', this)">⚙️ Cấu hình API &amp; Quản Lý</button>
   </nav>
@@ -489,23 +490,23 @@
     </div>
   </section>
 
-  <!-- TAB 3: THI THỬ 180 PHÚT -->
+  <!-- TAB 3: THI THỬ / ĐỀ ĐƯỢC GIAO -->
   <section id="tab-contest" class="tab-content">
     <div class="panel" style="margin-bottom:1.25rem;">
       <div class="panel-header">
         <div>
-          <span class="panel-title">KỲ THI THỬ ĐỘI TUYỂN HSG TIN HỌC THPT (MÔ PHỎNG KỲ THI CHÍNH THỨC)</span>
-          <p style="font-size:0.82rem; color:var(--text-muted);" id="contestSubDesc">Thời gian làm bài: 180 phút • Bộ đề 5 câu phân hóa chuẩn HSG • Tự động khóa hướng dẫn giải trong khi thi</p>
+          <span class="panel-title">KỲ THI THỬ &amp; ĐỀ LUYỆN TẬP ĐƯỢC GIAO</span>
+          <p style="font-size:0.82rem; color:var(--text-muted);" id="contestSubDesc">Chọn bộ đề được giáo viên giao • Tự động khóa hướng dẫn giải trong khi bấm giờ thi</p>
         </div>
         <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
-          <select id="contestExamSelect" onchange="onSelectContestExam()" style="min-width:230px; font-weight:600; border-color:var(--primary);"></select>
+          <select id="contestExamSelect" onchange="onSelectContestExam()" style="min-width:250px; font-weight:600; border-color:var(--primary);"></select>
           <div class="contest-timer" id="contestTimer">03:00:00</div>
           <button class="btn btn-primary" id="btnStartContest" onclick="toggleContest()">Bắt đầu làm bài</button>
         </div>
       </div>
       <div class="panel-body">
         <div id="contestInfo" style="margin-bottom:1rem; color:var(--text-muted); font-size:0.9rem;">
-          Chọn bộ đề thi thử ở góc trên, sau đó nhấn <strong>"Bắt đầu làm bài"</strong> để kích hoạt đồng hồ đếm ngược 180 phút. Trong thời gian thi thử, nút xem hướng dẫn thuật toán và Trợ lý AI sẽ bị ẩn.
+          Chọn bộ đề thi ở góc trên, sau đó nhấn <strong>"Bắt đầu làm bài"</strong> để kích hoạt đồng hồ đếm ngược. Trong thời gian thi thử, nút xem hướng dẫn thuật toán và Trợ lý AI sẽ bị ẩn.
         </div>
         <div class="problem-list" id="contestProblemList"></div>
       </div>
@@ -572,7 +573,7 @@
       <div class="panel-header">
         <div>
           <span class="panel-title">🔌 KẾT NỐI API KEY &amp; CLOUD DATABASE (ĐỒNG BỘ ONLINE TRÊN GITHUB PAGES)</span>
-          <p style="font-size:0.82rem; color:var(--text-muted);">Giúp 12 học sinh truy cập từ nhiều máy tính khác nhau vẫn đồng bộ chung Bảng xếp hạng &amp; Lịch sử nộp bài</p>
+          <p style="font-size:0.82rem; color:var(--text-muted);">Giúp 12 học sinh truy cập từ nhiều máy tính khác nhau vẫn đồng bộ chung Kho đề, Đề được giao &amp; Bảng xếp hạng</p>
         </div>
         <span id="dbConnectionBadge" class="badge badge-med">Chế độ Offline (LocalStorage)</span>
       </div>
@@ -593,7 +594,7 @@
             </p>
           </div>
           <div>
-            <label style="font-size:0.84rem; font-weight:600; color:#c4b5fd;">3. Gemini API Key (Sinh đề tự động &amp; AI Gợi ý)</label>
+            <label style="font-size:0.84rem; font-weight:600; color:#c4b5fd;">3. Gemini API Key (Sinh đề từng câu &amp; AI Gợi ý)</label>
             <input type="password" id="cfgGeminiKey" placeholder="AQ.... hoặc AIzaSy..." style="width:100%; margin-top:0.3rem;" />
             <p style="font-size:0.76rem; color:var(--text-muted); margin-top:0.25rem;">
               Hỗ trợ cả khóa mới <code>AQ....</code> từ Google AI Studio và khóa <code>AIzaSy...</code>.
@@ -620,175 +621,76 @@
       </div>
     </div>
 
-    <!-- KHUNG TẠO MỚI HẲN 1 ĐỀ THI 5 CÂU HOÀN CHỈNH -->
+    <!-- KHU VỰC 1: AI SINH TỪNG CÂU & THÊM VÀO KHO ĐỀ -->
     <div class="panel" style="margin-bottom:1.25rem; border-color: var(--purple);">
       <div class="panel-header">
         <div>
-          <span class="panel-title">📝 TẠO MỚI BỘ ĐỀ THI HOÀN CHỈNH (5 CÂU CHUẨN CẤU TRÚC HSG)</span>
-          <p style="font-size:0.82rem; color:var(--text-muted);">AI sinh lần lượt từng bài (Bài 1 → Bài 5) kèm ràng buộc chống trùng lặp ý tưởng &amp; ký tự</p>
+          <span class="panel-title">✨ BƯỚC 1: AI SOẠN ĐỀ TỪNG CÂU CHUẨN HSG (LƯU VÀO KHO ĐỀ)</span>
+          <p style="font-size:0.82rem; color:var(--text-muted);">Sinh từng bài lẻ theo chuyên đề &amp; độ khó mong muốn, kiểm tra nội dung và lưu vào Kho Đề</p>
         </div>
-        <span class="badge badge-topic" id="examCountBadge">Đang có 1 bộ đề</span>
+        <span class="badge badge-topic" id="totalProblemsBadge">Kho đang có 6 bài</span>
       </div>
       <div class="panel-body">
-        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:1.25rem;">
-          <!-- Cột 1: AI Tự động sinh lần lượt 5 câu -->
-          <div class="ai-gen-box" style="margin-bottom:0;">
-            <strong style="color:#c4b5fd; font-size:0.95rem; display:block; margin-bottom:0.5rem;">🤖 CÁCH 1: AI SINH LẦN LƯỢT BỘ ĐỀ 5 CÂU (CHỐNG TRÙNG LẶP)</strong>
-            <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.7rem;">
-              Hệ thống tự động chọn mô hình Gemini mới nhất và sinh <strong>tuần tự từng câu (Câu 1 → Câu 5)</strong> theo 5 chuyên đề khác nhau để đảm bảo đa dạng thuật toán, không trùng lặp ký tự hay mô-típ.
-            </p>
-            <div style="margin-bottom:0.6rem;">
-              <label style="font-size:0.8rem; color:var(--text-muted);">Tên bộ đề thi (VD: Đề thi thử HSG Tỉnh - Đề số 02)</label>
-              <input type="text" id="aiExamTitle" placeholder="VD: Đề luyện tổng hợp HSG THPT — Đề số 02" style="width:100%; margin-top:0.25rem;" />
+        <div class="ai-gen-box">
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:0.7rem; margin-bottom:0.7rem;">
+            <div>
+              <label style="font-size:0.8rem; color:var(--text-muted);">Chuyên đề HSG</label>
+              <select id="newProbTopic" style="width:100%; margin-top:0.2rem;"></select>
             </div>
-            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.5rem; margin-bottom:0.6rem;">
-              <div>
-                <label style="font-size:0.8rem; color:var(--text-muted);">Thời gian làm bài (phút)</label>
-                <input type="number" id="aiExamDuration" value="180" min="45" max="300" style="width:100%; margin-top:0.25rem;" />
-              </div>
-              <div>
-                <label style="font-size:0.8rem; color:var(--text-muted);">Cấp độ đề thi</label>
-                <select id="aiExamLevel" style="width:100%; margin-top:0.25rem;">
-                  <option value="Cấp Tỉnh (Chuẩn cấu trúc 5 bài)">Cấp Tỉnh (5 bài chuẩn)</option>
-                  <option value="Cấp Trường / Cơ bản">Cấp Trường / Khởi động</option>
-                  <option value="Chọn Đội tuyển QG (Nâng cao)">Chọn Đội tuyển QG</option>
-                </select>
-              </div>
+            <div>
+              <label style="font-size:0.8rem; color:var(--text-muted);">Mức độ đề</label>
+              <select id="newProbDiff" style="width:100%; margin-top:0.2rem;">
+                <option value="Cơ bản">Cơ bản (HSG Cấp Trường/Huyện)</option>
+                <option value="Trung bình">Trung bình (HSG Cấp Tỉnh)</option>
+                <option value="Khó">Khó (HSG Quốc gia / Olympic)</option>
+              </select>
             </div>
-            <div style="margin-bottom:0.75rem;">
-              <label style="font-size:0.8rem; color:var(--text-muted);">Trọng tâm kiến thức 5 câu (Tùy chọn)</label>
-              <input type="text" id="aiExamFocus" placeholder="VD: Câu 1 Số học, Câu 2 Chặt nhị phân, Câu 3 QHĐ, Câu 4 Đồ thị, Câu 5 Cây phân đoạn" style="width:100%; margin-top:0.25rem;" />
-            </div>
-            <button type="button" class="btn btn-purple" id="btnGenFullExam" onclick="generateFull5ProblemExam()" style="width:100%; padding:0.65rem;">
-              🚀 AI Tạo Lần Lượt Bộ Đề 5 Câu
-            </button>
-            <div id="aiFullExamStatus" style="font-size:0.8rem; color:#c4b5fd; margin-top:0.55rem; display:none;"></div>
-            <div class="exam-progress-bar" id="aiFullExamProgressWrap" style="display:none;">
-              <div class="exam-progress-fill" id="aiFullExamProgressFill"></div>
-            </div>
-          </div>
-
-          <!-- Cột 2: Ghép thủ công 5 câu có sẵn & Quản lý danh sách bộ đề -->
-          <div style="background:var(--bg-input); border:1px solid var(--border); border-radius:10px; padding:1rem;">
-            <strong style="color:#60a5fa; font-size:0.95rem; display:block; margin-bottom:0.5rem;">📋 CÁCH 2: GHÉP 5 BÀI CÓ SẴN THÀNH 1 ĐỀ THI</strong>
-            <div style="display:grid; grid-template-columns: 1.6fr 0.7fr; gap:0.5rem; margin-bottom:0.6rem;">
-              <input type="text" id="manualExamTitle" placeholder="Tên bộ đề mới (VD: Đề kiểm tra tuần 4)..." />
-              <input type="number" id="manualExamDuration" value="180" placeholder="Phút" />
-            </div>
-            <div style="display:flex; flex-direction:column; gap:0.4rem; margin-bottom:0.7rem;">
-              <select id="examSlot1" class="exam-slot-select"></select>
-              <select id="examSlot2" class="exam-slot-select"></select>
-              <select id="examSlot3" class="exam-slot-select"></select>
-              <select id="examSlot4" class="exam-slot-select"></select>
-              <select id="examSlot5" class="exam-slot-select"></select>
-            </div>
-            <button type="button" class="btn btn-success btn-sm" style="width:100%; margin-bottom:0.85rem;" onclick="createManual5ProblemExam()">
-              💾 Lưu Bộ Đề 5 Câu Này
-            </button>
-
-            <div style="border-top:1px solid var(--border); padding-top:0.65rem;">
-              <div style="font-size:0.8rem; font-weight:600; color:var(--text-muted); margin-bottom:0.4rem;">Danh sách các Bộ Đề Thi 5 Câu đã tạo:</div>
-              <div id="examListManager" style="display:flex; flex-direction:column; gap:0.4rem; max-height:145px; overflow-y:auto;"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap:1.25rem;">
-      <!-- CỘT TRÁI: QUẢN LÝ THÀNH VIÊN ĐỘI TUYỂN -->
-      <div class="panel">
-        <div class="panel-header">
-          <span class="panel-title">Quản lý danh sách &amp; mật khẩu thành viên (<span id="coachStudentCount">12</span> TV)</span>
-        </div>
-        <div class="panel-body">
-          <div style="background:var(--bg-input); border:1px solid var(--border); border-radius:8px; padding:0.75rem; margin-bottom:0.9rem;">
-            <div style="font-size:0.82rem; font-weight:600; color:#34d399; margin-bottom:0.45rem;">➕ Thêm thành viên mới vào đội tuyển</div>
-            <div style="display:grid; grid-template-columns: 1.4fr 1fr 0.9fr auto; gap:0.45rem;">
-              <input type="text" id="addStName" placeholder="Họ và tên..." />
-              <input type="text" id="addStClass" placeholder="Lớp (VD: 11 Tin)" />
-              <input type="text" id="addStPass" value="123456" placeholder="Mật khẩu" />
-              <button type="button" class="btn btn-success btn-sm" onclick="addNewStudent()">Thêm</button>
-            </div>
-          </div>
-
-          <p style="font-size:0.83rem; color:var(--text-muted); margin-bottom:0.65rem;">
-            Chỉnh sửa họ tên, lớp, mật khẩu hoặc xóa thành viên khỏi danh sách:
-          </p>
-          <div id="studentEditorList" style="display:flex; flex-direction:column; gap:0.5rem; max-height:430px; overflow-y:auto; padding-right:0.2rem;"></div>
-          <div style="margin-top:1rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
-            <button class="btn btn-primary" onclick="saveStudents()">💾 Lưu danh sách</button>
-            <button class="btn btn-danger" onclick="resetAllData()">⚠️ Đặt lại dữ liệu gốc</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- CỘT PHẢI: AI SINH ĐỀ TỰ ĐỘNG & THÊM BÀI TẬP -->
-      <div class="panel">
-        <div class="panel-header">
-          <span class="panel-title">✨ Tạo đề bài chuẩn HSG (AI Tự động / Thủ công)</span>
-        </div>
-        <div class="panel-body">
-          <!-- KHUNG SINH ĐỀ TỰ ĐỘNG BẰNG GEMINI API -->
-          <div class="ai-gen-box">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.6rem;">
-              <strong style="color:#c4b5fd; font-size:0.95rem;">🤖 SINH ĐỀ TỰ ĐỘNG BẰNG GEMINI AI</strong>
-              <span class="badge badge-topic">14 Chuyên đề HSG</span>
-            </div>
-            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.6rem; margin-bottom:0.65rem;">
-              <div>
-                <label style="font-size:0.8rem; color:var(--text-muted);">Chuyên đề HSG</label>
-                <select id="newProbTopic" style="width:100%; margin-top:0.2rem;"></select>
-              </div>
-              <div>
-                <label style="font-size:0.8rem; color:var(--text-muted);">Mức độ đề</label>
-                <select id="newProbDiff" style="width:100%; margin-top:0.2rem;">
-                  <option value="Cơ bản">Cơ bản (HSG Cấp Trường/Huyện)</option>
-                  <option value="Trung bình">Trung bình (HSG Cấp Tỉnh)</option>
-                  <option value="Khó">Khó (HSG Quốc gia / Olympic)</option>
-                </select>
-              </div>
-            </div>
-            <div style="margin-bottom:0.7rem;">
+            <div>
               <label style="font-size:0.8rem; color:var(--text-muted);">Yêu cầu thêm cho AI (Tùy chọn)</label>
-              <input type="text" id="aiTopicPrompt" placeholder="VD: Dạng bài Quy hoạch động trên cây, hoặc bài toán thực tế về giao thông..." style="width:100%; margin-top:0.2rem;" />
+              <input type="text" id="aiTopicPrompt" placeholder="VD: Bài toán quy hoạch động trên cây..." style="width:100%; margin-top:0.2rem;" />
             </div>
-            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-              <button type="button" class="btn btn-purple" id="btnAiGenerate" onclick="generateProblemWithGemini()" style="flex:1;">
-                ✨ AI Tự động soạn Đề + Test + Code C++
-              </button>
-              <button type="button" class="btn btn-success" id="btnAiGenerateAndSave" onclick="generateProblemWithGemini(true)">
-                ⚡ Sinh &amp; Lưu thẳng
-              </button>
-            </div>
-            <div id="aiGenStatus" style="font-size:0.8rem; color:#c4b5fd; margin-top:0.5rem; display:none;"></div>
           </div>
 
-          <!-- BIỂU MẪU XEM TRƯỚC / CHỈNH SỬA / THÊM THỦ CÔNG -->
-          <div style="display:flex; flex-direction:column; gap:0.65rem;">
+          <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+            <button type="button" class="btn btn-purple" id="btnAiGenerate" onclick="generateProblemWithGemini(false)">
+              ✨ AI Soạn 1 Câu Để Xem Trước
+            </button>
+            <button type="button" class="btn btn-success" id="btnAiGenerateAndSave" onclick="generateProblemWithGemini(true)">
+              ⚡ AI Soạn &amp; Lưu Thẳng Vào Kho Đề
+            </button>
+          </div>
+          <div id="aiGenStatus" style="font-size:0.82rem; color:#c4b5fd; margin-top:0.55rem; display:none;"></div>
+        </div>
+
+        <!-- BIỂU MẪU XEM TRƯỚC / CHỈNH SỬA / THÊM THỦ CÔNG -->
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:0.75rem;">
+          <div style="display:flex; flex-direction:column; gap:0.55rem;">
             <div>
               <label style="font-size:0.82rem; color:var(--text-muted);">Mã &amp; Tên bài tập</label>
               <input type="text" id="newProbTitle" placeholder="AI sẽ tự điền hoặc nhập tên bài..." style="width:100%; margin-top:0.2rem;" />
             </div>
             <div>
               <label style="font-size:0.82rem; color:var(--text-muted);">Nội dung đề bài</label>
-              <textarea id="newProbDesc" rows="3" placeholder="AI sẽ tự sinh đề bài hoàn chỉnh..." style="width:100%; margin-top:0.2rem;"></textarea>
+              <textarea id="newProbDesc" rows="4" placeholder="AI sẽ tự sinh đề bài hoàn chỉnh..." style="width:100%; margin-top:0.2rem;"></textarea>
             </div>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.6rem;">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.55rem;">
               <div>
                 <label style="font-size:0.82rem; color:var(--text-muted);">Dữ liệu vào (Input)</label>
-                <textarea id="newProbInputSpec" rows="2" placeholder="Mô tả định dạng Input..." style="width:100%; margin-top:0.2rem;"></textarea>
+                <textarea id="newProbInputSpec" rows="2" placeholder="Mô tả Input..." style="width:100%; margin-top:0.2rem;"></textarea>
               </div>
               <div>
                 <label style="font-size:0.82rem; color:var(--text-muted);">Dữ liệu ra (Output)</label>
-                <textarea id="newProbOutputSpec" rows="2" placeholder="Mô tả định dạng Output..." style="width:100%; margin-top:0.2rem;"></textarea>
+                <textarea id="newProbOutputSpec" rows="2" placeholder="Mô tả Output..." style="width:100%; margin-top:0.2rem;"></textarea>
               </div>
             </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:0.55rem;">
             <div>
               <label style="font-size:0.82rem; color:var(--text-muted);">Ràng buộc &amp; Phân chia Subtasks</label>
               <input type="text" id="newProbConstraints" placeholder="Subtask 1 (40%): ... Subtask 2 (60%): ..." style="width:100%; margin-top:0.2rem;" />
             </div>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.6rem;">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.55rem;">
               <div>
                 <label style="font-size:0.82rem; color:var(--text-muted);">Input mẫu</label>
                 <textarea id="newProbIn" rows="2" placeholder="5&#10;1 2 3 4 5" style="width:100%; margin-top:0.2rem; font-family:var(--font-mono);"></textarea>
@@ -798,15 +700,87 @@
                 <textarea id="newProbOut" rows="2" placeholder="15" style="width:100%; margin-top:0.2rem; font-family:var(--font-mono);"></textarea>
               </div>
             </div>
-            <details style="background:var(--bg-input); padding:0.6rem; border-radius:8px; border:1px solid var(--border);">
-              <summary style="cursor:pointer; font-size:0.83rem; color:#60a5fa; font-weight:600;">Xem / Sửa Hướng dẫn thuật toán &amp; Code mẫu C++ (AI tự sinh)</summary>
-              <div style="margin-top:0.6rem; display:flex; flex-direction:column; gap:0.5rem;">
+            <details style="background:var(--bg-input); padding:0.55rem; border-radius:8px; border:1px solid var(--border);">
+              <summary style="cursor:pointer; font-size:0.82rem; color:#60a5fa; font-weight:600;">Xem / Sửa Hướng dẫn thuật toán &amp; Code mẫu C++</summary>
+              <div style="margin-top:0.5rem; display:flex; flex-direction:column; gap:0.45rem;">
                 <textarea id="newProbEditorial" rows="2" placeholder="Lời giải thuật toán..."></textarea>
                 <textarea id="newProbRefCode" rows="4" placeholder="#include <bits/stdc++.h>..." style="font-family:var(--font-mono); font-size:0.8rem;"></textarea>
               </div>
             </details>
-            <button type="button" class="btn btn-primary" onclick="addNewProblem()">➕ Lưu bài tập này vào Kho Đề</button>
+            <button type="button" class="btn btn-primary" onclick="addNewProblem(false)" style="margin-top:auto;">➕ Lưu bài tập này vào Kho Đề</button>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KHU VỰC 2: CHỌN CÂU TỪ KHO ĐỂ LẮP RÁP THÀNH 1 ĐỀ GIAO CHO HỌC SINH -->
+    <div class="panel" style="margin-bottom:1.25rem; border-color: var(--success);">
+      <div class="panel-header">
+        <div>
+          <span class="panel-title">📋 BƯỚC 2: CHỌN CÂU TỪ KHO ĐỀ ĐỂ TẠO &amp; GIAO ĐỀ THI CHO HỌC SINH</span>
+          <p style="font-size:0.82rem; color:var(--text-muted);">Tích chọn các bài tập từ Kho đề bên trái để thêm vào Đề thi bên phải, sắp xếp thứ tự và giao cho 12 học sinh</p>
+        </div>
+        <span class="badge badge-easy" id="examCountBadge">Đang có 1 bộ đề</span>
+      </div>
+      <div class="panel-body">
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap:1.25rem;">
+          <!-- Cột trái: Danh sách bài tập trong Kho để chọn -->
+          <div style="background:var(--bg-input); border:1px solid var(--border); border-radius:10px; padding:0.9rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.6rem; flex-wrap:wrap;">
+              <strong style="color:#60a5fa; font-size:0.9rem;">1. CHỌN CÂU TỪ KHO BÀI TẬP</strong>
+              <input type="text" id="pickerSearchInput" oninput="renderProblemPicker()" placeholder="🔍 Tìm tên bài / chuyên đề..." style="font-size:0.8rem; padding:0.35rem 0.6rem; width:190px;" />
+            </div>
+            <div id="problemPickerList" style="display:flex; flex-direction:column; gap:0.45rem; max-height:330px; overflow-y:auto; padding-right:0.2rem;"></div>
+          </div>
+
+          <!-- Cột phải: Cấu trúc đề đang soạn & Danh sách đề đã giao -->
+          <div style="background:var(--bg-input); border:1px solid var(--border); border-radius:10px; padding:0.9rem; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <strong style="color:#34d399; font-size:0.9rem; display:block; margin-bottom:0.55rem;">2. CẤU TRÚC ĐỀ THI ĐANG CHỌN (<span id="selectedDraftCount">0</span> câu)</strong>
+              <div style="display:grid; grid-template-columns: 1.7fr 0.6fr; gap:0.5rem; margin-bottom:0.65rem;">
+                <input type="text" id="manualExamTitle" placeholder="Tên đề giao (VD: Đề luyện đội tuyển tuần 5)..." />
+                <input type="number" id="manualExamDuration" value="180" min="15" max="300" title="Thời gian làm bài (phút)" placeholder="Phút" />
+              </div>
+
+              <div id="selectedDraftList" style="display:flex; flex-direction:column; gap:0.4rem; min-height:110px; max-height:190px; overflow-y:auto; margin-bottom:0.75rem; padding:0.45rem; background:rgba(15,23,42,0.55); border-radius:8px; border:1px dashed var(--border);"></div>
+
+              <div style="display:flex; gap:0.5rem; margin-bottom:0.9rem;">
+                <button type="button" class="btn btn-success" style="flex:1;" onclick="createExamFromDraft()">
+                  🚀 Lưu &amp; Giao Đề Này Cho Học Sinh
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="clearExamDraft()">Xóa chọn</button>
+              </div>
+            </div>
+
+            <div style="border-top:1px solid var(--border); padding-top:0.65rem;">
+              <div style="font-size:0.8rem; font-weight:600; color:var(--text-muted); margin-bottom:0.4rem;">Danh sách các Đề thi đã giao cho lớp:</div>
+              <div id="examListManager" style="display:flex; flex-direction:column; gap:0.4rem; max-height:130px; overflow-y:auto;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KHU VỰC 3: QUẢN LÝ THÀNH VIÊN ĐỘI TUYỂN -->
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-title">👥 Quản lý danh sách &amp; mật khẩu thành viên đội tuyển (<span id="coachStudentCount">12</span> TV)</span>
+      </div>
+      <div class="panel-body">
+        <div style="background:var(--bg-input); border:1px solid var(--border); border-radius:8px; padding:0.75rem; margin-bottom:0.9rem;">
+          <div style="font-size:0.82rem; font-weight:600; color:#34d399; margin-bottom:0.45rem;">➕ Thêm thành viên mới vào đội tuyển</div>
+          <div style="display:grid; grid-template-columns: 1.5fr 1fr 0.9fr auto; gap:0.5rem;">
+            <input type="text" id="addStName" placeholder="Họ và tên..." />
+            <input type="text" id="addStClass" placeholder="Lớp (VD: 11 Tin)" />
+            <input type="text" id="addStPass" value="123456" placeholder="Mật khẩu" />
+            <button type="button" class="btn btn-success btn-sm" onclick="addNewStudent()">Thêm</button>
+          </div>
+        </div>
+
+        <div id="studentEditorList" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap:0.55rem; max-height:340px; overflow-y:auto; padding-right:0.2rem;"></div>
+        <div style="margin-top:1rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="saveStudents()">💾 Lưu danh sách</button>
+          <button class="btn btn-danger" onclick="resetAllData()">⚠️ Đặt lại dữ liệu gốc</button>
         </div>
       </div>
     </div>
@@ -1213,6 +1187,7 @@ int main() {
   let problems = loadSafeJSON('hsg_problems_v4', DEFAULT_PROBLEMS);
   let exams = loadSafeJSON('hsg_exams_v4', DEFAULT_EXAMS);
   let selectedExamId = exams[0].id;
+  let draftExamProblemIds = [];
   let submissions = [];
   try { submissions = JSON.parse(localStorage.getItem('hsg_submissions_v4')) || []; } catch (e) { submissions = []; }
 
@@ -1262,22 +1237,35 @@ int main() {
       const res = await fetch(endpoint);
       if (!res.ok) throw new Error("HTTP " + res.status);
       const data = await res.json();
-      if (data && Array.isArray(data.students) && data.students.length > 0) {
-        students = data.students;
-        if (Array.isArray(data.problems) && data.problems.length > 0) problems = data.problems;
-        if (Array.isArray(data.exams) && data.exams.length > 0) exams = data.exams;
-        if (Array.isArray(data.submissions)) submissions = data.submissions;
-        localStorage.setItem('hsg_students_v4', JSON.stringify(students));
-        localStorage.setItem('hsg_problems_v4', JSON.stringify(problems));
-        localStorage.setItem('hsg_exams_v4', JSON.stringify(exams));
-        localStorage.setItem('hsg_submissions_v4', JSON.stringify(submissions));
-        populateLoginDropdown();
-        renderDashboardStats();
-        renderProblemList();
-        renderContestProblems();
-        renderLeaderboard();
-        renderSubmissions();
+
+      // Nếu Firebase đang trống (null), tự động khởi tạo dữ liệu gốc lên Cloud
+      if (!data || typeof data !== 'object') {
+        const pushed = await pushToCloud();
+        updateDbStatusUI(pushed);
+        if (showAlert) {
+          alert(pushed
+            ? "Database trên Cloud đang trống, hệ thống đã tự động đồng bộ dữ liệu mẫu lên Cloud!"
+            : "Database trên Cloud đang trống và chưa cấp quyền ghi (.write: true).");
+        }
+        return;
       }
+
+      if (Array.isArray(data.students) && data.students.length > 0) students = data.students;
+      if (Array.isArray(data.problems) && data.problems.length > 0) problems = data.problems;
+      if (Array.isArray(data.exams) && data.exams.length > 0) exams = data.exams;
+      if (Array.isArray(data.submissions)) submissions = data.submissions;
+
+      localStorage.setItem('hsg_students_v4', JSON.stringify(students));
+      localStorage.setItem('hsg_problems_v4', JSON.stringify(problems));
+      localStorage.setItem('hsg_exams_v4', JSON.stringify(exams));
+      localStorage.setItem('hsg_submissions_v4', JSON.stringify(submissions));
+
+      populateLoginDropdown();
+      renderDashboardStats();
+      renderProblemList();
+      renderContestProblems();
+      renderLeaderboard();
+      renderSubmissions();
       updateDbStatusUI(true);
       if (showAlert) alert("Đã đồng bộ dữ liệu mới nhất từ Cloud Database!");
     } catch (e) {
@@ -1456,7 +1444,7 @@ int main() {
     document.getElementById('shareLinkInput').value = shareUrl;
   }
 
-  // Bộ nhớ cache danh sách mô hình tương thích theo API Key
+  // Tự động dò tìm mô hình Gemini tương thích theo API Key
   let cachedModelsByKey = { key: null, models: null };
 
   async function discoverGeminiModels(apiKey) {
@@ -1501,7 +1489,6 @@ int main() {
 
       if (validNames.length === 0) return fallbackModels;
 
-      // Sắp xếp ưu tiên phiên bản mới nhất & dòng Flash/Pro ổn định
       const scoreModel = (name) => {
         let score = 0;
         if (name.includes("3.")) score += 300;
@@ -1563,6 +1550,7 @@ int main() {
     throw lastErr || new Error("Không thể kết nối tới máy chủ Gemini.");
   }
 
+  // Làm sạch triệt để các ký tự thoát lỗi (LaTeX \le, \sum, C++ \n) trước khi JSON.parse
   function safeParseGeminiJson(rawText) {
     let cleaned = (rawText || "").trim();
     cleaned = cleaned.replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/i, '').trim();
@@ -1571,9 +1559,23 @@ int main() {
     if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
       cleaned = cleaned.slice(firstBrace, lastBrace + 1);
     }
-    return JSON.parse(cleaned);
+
+    try {
+      return JSON.parse(cleaned);
+    } catch (firstErr) {
+      // Sửa các dấu gạch chéo ngược không hợp lệ trong JSON (ví dụ \le, \ge, \times, \a...)
+      const repaired = cleaned.replace(/\\(?!["\\/bfnrtu])/g, '\\\\');
+      try {
+        return JSON.parse(repaired);
+      } catch (secondErr) {
+        // Loại bỏ ký tự điều khiển thô bên trong chuỗi nếu vẫn lỗi
+        const strippedCtrl = repaired.replace(/[\u0000-\u001F]+/g, ' ');
+        return JSON.parse(strippedCtrl);
+      }
+    }
   }
 
+  // AI SINH TỪNG CÂU
   async function generateProblemWithGemini(autoSave = false) {
     const key = document.getElementById('cfgGeminiKey').value.trim() || apiConfig.geminiKey;
     if (!key) {
@@ -1595,7 +1597,7 @@ int main() {
     btn1.disabled = true;
     btn2.disabled = true;
     statusEl.style.display = 'block';
-    statusEl.innerHTML = `⏳ Gemini AI đang biên soạn đề bài chuyên đề <strong>${topic}</strong> (Mức độ: ${diff}), tạo test mẫu &amp; code giải C++...`;
+    statusEl.innerHTML = `⏳ Gemini AI đang biên soạn 1 bài chuyên đề <strong>${topic}</strong> (${diff})...`;
 
     const existingTitles = problems.slice(-15).map(p => p.title).join("; ");
     const prompt = `Bạn là chuyên gia ra đề thi Học sinh giỏi Tin học THPT Quốc gia Việt Nam.
@@ -1603,19 +1605,23 @@ Hãy tạo MỘT bài toán lập trình thi đấu hoàn chỉnh bằng tiếng
 ${extraReq ? `Yêu cầu bổ sung của giáo viên: "${extraReq}".` : ""}
 Tránh trùng lặp ý tưởng với các bài đã có: [${existingTitles}].
 
-BẮT BUỘC trả về DUY NHẤT một đối tượng JSON hợp lệ (không bọc trong markdown \`\`\`json, không thêm lời dẫn bên ngoài) với đúng cấu trúc các khóa sau:
+LƯU Ý ĐỊNH DẠNG QUAN TRỌNG:
+- Không dùng ký hiệu LaTeX chứa dấu gạch chéo ngược như \\le, \\ge, \\times, \\sum trong chuỗi JSON; hãy dùng ký tự Unicode chuẩn như ≤, ≥, ×, ∑ hoặc <=, >=.
+- Trong refCode C++, dùng endl thay cho "\\n" để tránh lỗi escape JSON.
+
+BẮT BUỘC trả về DUY NHẤT một đối tượng JSON hợp lệ (không bọc markdown) với đúng các khóa sau:
 {
-  "code": "MÃ_BÀI_TIẾNG_ANH_VIẾT_HOA_NGẮN_GỌN",
-  "title": "BÀI ${problems.length + 1}: TÊN BÀI TIẾNG VIỆT (MÃ_BÀI)",
+  "code": "MA_BAI_TIENG_ANH_VIET_HOA",
+  "title": "BÀI ${problems.length + 1}: TÊN BÀI TIẾNG VIỆT (MA_BAI)",
   "desc": "Mô tả chi tiết bài toán, rõ ràng, chuẩn văn phong đề thi HSG.",
   "input": "Mô tả dữ liệu vào và giới hạn kích thước.",
   "output": "Mô tả dữ liệu ra.",
   "constraints": "Subtask 1 (40%): ... Subtask 2 (60%): ...",
-  "sampleIn": "Dữ liệu input ví dụ chuẩn xác (dùng \\n để xuống dòng)",
-  "sampleOut": "Kết quả output ví dụ tính toán chính xác tuyệt đối tương ứng với sampleIn",
+  "sampleIn": "Dữ liệu input ví dụ chuẩn xác",
+  "sampleOut": "Kết quả output ví dụ tính toán chính xác tuyệt đối",
   "editorial": "Phân tích thuật toán tối ưu, độ phức tạp thời gian và không gian.",
-  "refCode": "Mã nguồn C++17 hoàn chỉnh, chuẩn xác, chạy đúng 100% test của đề bài này",
-  "keywords": ["từ_khóa_thuật_toán_1", "từ_khóa_2", "từ_khóa_3", "từ_khóa_4"]
+  "refCode": "Mã nguồn C++17 hoàn chỉnh, chuẩn xác, chạy đúng 100%",
+  "keywords": ["tu_khoa_1", "tu_khoa_2", "tu_khoa_3", "tu_khoa_4"]
 }`;
 
     try {
@@ -1645,7 +1651,7 @@ BẮT BUỘC trả về DUY NHẤT một đối tượng JSON hợp lệ (không
         keywords: Array.isArray(generated.keywords) && generated.keywords.length > 0 ? generated.keywords : ["for", "while", "cin", "cout"]
       };
 
-      statusEl.innerHTML = `<span style="color:var(--success);">✔ AI đã sinh xong đề bài "${generated.title}" kèm Test mẫu và Code C++!</span>`;
+      statusEl.innerHTML = `<span style="color:var(--success);">✔ AI đã sinh xong đề bài "${generated.title}"! Bạn có thể chọn bài này ở Bước 2 bên dưới để giao cho học sinh.</span>`;
 
       if (autoSave) {
         addNewProblem(true);
@@ -2091,7 +2097,7 @@ function solve(input) {
     const ex = exams.find(e => e.id === selectedExamId) || exams[0];
     const subDesc = document.getElementById('contestSubDesc');
     if (subDesc) {
-      subDesc.textContent = `Thời gian làm bài: ${ex.duration || 180} phút • Bộ đề gồm ${ex.problemIds.length} câu phân hóa • Tự động khóa hướng dẫn giải trong khi thi`;
+      subDesc.textContent = `Thời gian làm bài: ${ex.duration || 180} phút • Bộ đề gồm ${ex.problemIds.length} câu • Tự động khóa hướng dẫn giải trong khi thi`;
     }
     if (!contestRunning) {
       contestSeconds = (ex.duration || 180) * 60;
@@ -2122,19 +2128,16 @@ function solve(input) {
     }).join('');
   }
 
-  // QUẢN LÝ & TẠO MỚI BỘ ĐỀ THI 5 CÂU
+  // BỘ LẮP RÁP & GIAO ĐỀ THI TỪ KHO BÀI TẬP
   function renderExamCreatorUI() {
     const badge = document.getElementById('examCountBadge');
     if (badge) badge.textContent = `Đang có ${exams.length} bộ đề`;
 
-    const probOpts = problems.map((p, i) => `<option value="${p.id}">#${i + 1} - ${p.title} [${p.diff}]</option>`).join('');
-    for (let k = 1; k <= 5; k++) {
-      const slot = document.getElementById(`examSlot${k}`);
-      if (slot) {
-        slot.innerHTML = `<option value="">-- Chọn Bài ${k} trong đề --</option>` + probOpts;
-        if (problems[k - 1]) slot.value = problems[k - 1].id;
-      }
-    }
+    const totalBadge = document.getElementById('totalProblemsBadge');
+    if (totalBadge) totalBadge.textContent = `Kho đang có ${problems.length} bài`;
+
+    renderProblemPicker();
+    renderSelectedDraftList();
 
     const mgr = document.getElementById('examListManager');
     if (mgr) {
@@ -2153,6 +2156,127 @@ function solve(input) {
     }
   }
 
+  function renderProblemPicker() {
+    const listEl = document.getElementById('problemPickerList');
+    if (!listEl) return;
+    const kw = (document.getElementById('pickerSearchInput')?.value || "").trim().toLowerCase();
+
+    const filtered = problems.filter(p =>
+      !kw ||
+      p.title.toLowerCase().includes(kw) ||
+      p.topic.toLowerCase().includes(kw) ||
+      p.code.toLowerCase().includes(kw) ||
+      p.diff.toLowerCase().includes(kw)
+    );
+
+    if (filtered.length === 0) {
+      listEl.innerHTML = `<div style="color:var(--text-muted); font-size:0.82rem; text-align:center; padding:1rem;">Không tìm thấy bài tập nào khớp từ khóa.</div>`;
+      return;
+    }
+
+    listEl.innerHTML = filtered.map(p => {
+      const idxInDraft = draftExamProblemIds.indexOf(p.id);
+      const isPicked = idxInDraft !== -1;
+      const diffClass = p.diff === 'Cơ bản' ? 'badge-easy' : (p.diff === 'Trung bình' ? 'badge-med' : 'badge-hard');
+      return `
+        <div class="picker-item ${isPicked ? 'picked' : ''}">
+          <div style="min-width:0; flex:1;">
+            <div style="font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${p.title}">${p.title}</div>
+            <div style="font-size:0.75rem; color:var(--text-muted); margin-top:0.15rem;">
+              <span class="badge ${diffClass}" style="padding:0.08rem 0.45rem; font-size:0.7rem;">${p.diff}</span>
+              <span style="margin-left:0.35rem;">${p.topic}</span>
+            </div>
+          </div>
+          <button type="button" class="btn ${isPicked ? 'btn-danger' : 'btn-primary'} btn-sm" style="padding:0.25rem 0.6rem; font-size:0.76rem; white-space:nowrap;" onclick="togglePickProblemForExam('${p.id}')">
+            ${isPicked ? `✓ Câu ${idxInDraft + 1} (Bỏ)` : '+ Thêm vào đề'}
+          </button>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderSelectedDraftList() {
+    const countEl = document.getElementById('selectedDraftCount');
+    if (countEl) countEl.textContent = draftExamProblemIds.length;
+
+    const listEl = document.getElementById('selectedDraftList');
+    if (!listEl) return;
+
+    if (draftExamProblemIds.length === 0) {
+      listEl.innerHTML = `<div style="color:var(--text-muted); font-size:0.8rem; text-align:center; margin:auto;">Chưa chọn câu nào. Hãy bấm <strong>"+ Thêm vào đề"</strong> ở danh sách bên trái.</div>`;
+      return;
+    }
+
+    listEl.innerHTML = draftExamProblemIds.map((pid, idx) => {
+      const p = problems.find(x => x.id === pid);
+      if (!p) return '';
+      return `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem; background:var(--bg-card); padding:0.4rem 0.6rem; border-radius:6px; border:1px solid var(--border); font-size:0.8rem;">
+          <div style="min-width:0; flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+            <strong style="color:#34d399;">Bài ${idx + 1}:</strong> ${p.title}
+          </div>
+          <div style="display:flex; gap:0.25rem; align-items:center;">
+            <button type="button" class="btn btn-secondary btn-sm" style="padding:0.15rem 0.4rem; font-size:0.72rem;" ${idx === 0 ? 'disabled' : ''} onclick="moveDraftProblem(${idx}, -1)" title="Đưa lên">↑</button>
+            <button type="button" class="btn btn-secondary btn-sm" style="padding:0.15rem 0.4rem; font-size:0.72rem;" ${idx === draftExamProblemIds.length - 1 ? 'disabled' : ''} onclick="moveDraftProblem(${idx}, 1)" title="Đưa xuống">↓</button>
+            <button type="button" class="btn btn-danger btn-sm" style="padding:0.15rem 0.45rem; font-size:0.72rem;" onclick="togglePickProblemForExam('${pid}')" title="Xóa khỏi đề">✕</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function togglePickProblemForExam(probId) {
+    const idx = draftExamProblemIds.indexOf(probId);
+    if (idx === -1) {
+      draftExamProblemIds.push(probId);
+    } else {
+      draftExamProblemIds.splice(idx, 1);
+    }
+    renderProblemPicker();
+    renderSelectedDraftList();
+  }
+
+  function moveDraftProblem(index, delta) {
+    const newIndex = index + delta;
+    if (newIndex < 0 || newIndex >= draftExamProblemIds.length) return;
+    const temp = draftExamProblemIds[index];
+    draftExamProblemIds[index] = draftExamProblemIds[newIndex];
+    draftExamProblemIds[newIndex] = temp;
+    renderProblemPicker();
+    renderSelectedDraftList();
+  }
+
+  function clearExamDraft() {
+    draftExamProblemIds = [];
+    renderProblemPicker();
+    renderSelectedDraftList();
+  }
+
+  function createExamFromDraft() {
+    if (draftExamProblemIds.length === 0) {
+      alert("Bạn chưa chọn bài nào từ Kho đề! Hãy bấm '+ Thêm vào đề' ở danh sách bên trái.");
+      return;
+    }
+    const title = document.getElementById('manualExamTitle').value.trim() || `Đề Luyện Đội Tuyển — Đề Số ${String(exams.length + 1).padStart(2, '0')} (${draftExamProblemIds.length} Câu)`;
+    const duration = parseInt(document.getElementById('manualExamDuration').value) || 180;
+
+    const newExam = {
+      id: 'exam_' + Date.now(),
+      title,
+      duration,
+      problemIds: [...draftExamProblemIds]
+    };
+    exams.push(newExam);
+    selectedExamId = newExam.id;
+    draftExamProblemIds = [];
+    saveState();
+
+    document.getElementById('manualExamTitle').value = '';
+    renderExamCreatorUI();
+    renderContestProblems();
+    alert(`Đã tạo & giao đề "${title}" (${newExam.problemIds.length} câu) lên Cloud! Học sinh có thể vào mục "⏱️ Thi Thử / Giao Đề" để làm bài ngay.`);
+  }
+
   function openExamInContest(examId) {
     selectedExamId = examId;
     switchTab('contest', document.querySelectorAll('.nav-btn')[2]);
@@ -2160,214 +2284,12 @@ function solve(input) {
 
   function deleteExam(examId) {
     if (exams.length <= 1) return;
-    if (confirm("Xóa bộ đề thi này khỏi danh sách thi thử? (Các bài tập lẻ vẫn giữ nguyên trong Kho Đề)")) {
+    if (confirm("Xóa bộ đề thi này khỏi danh sách giao đề? (Các bài tập lẻ vẫn giữ nguyên trong Kho Đề)")) {
       exams = exams.filter(e => e.id !== examId);
       if (selectedExamId === examId) selectedExamId = exams[0].id;
       saveState();
       renderExamCreatorUI();
       renderContestProblems();
-    }
-  }
-
-  function createManual5ProblemExam() {
-    const title = document.getElementById('manualExamTitle').value.trim() || `Đề Luyện Tổng Hợp HSG — Đề Số ${String(exams.length + 1).padStart(2, '0')}`;
-    const duration = parseInt(document.getElementById('manualExamDuration').value) || 180;
-    const ids = [];
-    for (let k = 1; k <= 5; k++) {
-      const val = document.getElementById(`examSlot${k}`).value;
-      if (!val) {
-        alert(`Vui lòng chọn đầy đủ cả 5 bài (đang thiếu Bài ${k})!`);
-        return;
-      }
-      if (ids.includes(val)) {
-        alert(`Bài ${k} đang bị trùng lặp với bài trước đó! Hãy chọn 5 bài khác nhau.`);
-        return;
-      }
-      ids.push(val);
-    }
-
-    const newExam = {
-      id: 'exam_' + Date.now(),
-      title,
-      duration,
-      problemIds: ids
-    };
-    exams.push(newExam);
-    selectedExamId = newExam.id;
-    saveState();
-    document.getElementById('manualExamTitle').value = '';
-    renderExamCreatorUI();
-    renderContestProblems();
-    alert(`Đã tạo thành công bộ đề "${title}" gồm 5 câu và đồng bộ cho toàn đội tuyển!`);
-  }
-
-  // TẠO LẦN LƯỢT 5 CÂU ĐỂ CHỐNG TRÙNG KÝ TỰ & MÔ-TÍP
-  async function generateFull5ProblemExam() {
-    const key = document.getElementById('cfgGeminiKey').value.trim() || apiConfig.geminiKey;
-    if (!key) {
-      alert("Bạn chưa nhập Gemini API Key ở ô số 3 phía trên! Vui lòng nhập API Key trước khi dùng AI tạo trọn bộ đề 5 câu.");
-      document.getElementById('cfgGeminiKey').focus();
-      return;
-    }
-    apiConfig.geminiKey = key;
-    localStorage.setItem('hsg_api_cfg', JSON.stringify(apiConfig));
-
-    const examTitle = document.getElementById('aiExamTitle').value.trim() || `Đề Thi Thử HSG THPT — Đề Số ${String(exams.length + 1).padStart(2, '0')}`;
-    const duration = parseInt(document.getElementById('aiExamDuration').value) || 180;
-    const level = document.getElementById('aiExamLevel').value;
-    const focus = document.getElementById('aiExamFocus').value.trim();
-
-    const btn = document.getElementById('btnGenFullExam');
-    const statusEl = document.getElementById('aiFullExamStatus');
-    const progWrap = document.getElementById('aiFullExamProgressWrap');
-    const progFill = document.getElementById('aiFullExamProgressFill');
-
-    btn.disabled = true;
-    statusEl.style.display = 'block';
-    progWrap.style.display = 'block';
-    progFill.style.width = '5%';
-
-    // Ma trận 5 câu phân hóa từ dễ đến khó và xáo trộn chuyên đề để không trùng nhau
-    const shuffledTopics = [...HSG_TOPICS].sort(() => Math.random() - 0.5);
-    const blueprints = [
-      { idx: 1, diff: "Cơ bản", defaultTopic: shuffledTopics[0], role: "Câu 1 khởi động, tư duy cài đặt / số học / mảng cộng dồn nhẹ nhàng" },
-      { idx: 2, diff: "Cơ bản", defaultTopic: shuffledTopics[1], role: "Câu 2 phân loại khá, áp dụng tìm kiếm nhị phân, hai con trỏ hoặc tham lam" },
-      { idx: 3, diff: "Trung bình", defaultTopic: shuffledTopics[2], role: "Câu 3 trọng tâm HSG Tỉnh, quy hoạch động hoặc xử lý xâu / tổ hợp" },
-      { idx: 4, diff: "Trung bình", defaultTopic: shuffledTopics[3], role: "Câu 4 phân hóa cao, lý thuyết đồ thị (BFS/DFS/Dijkstra/DSU/Cây)" },
-      { idx: 5, diff: "Khó", defaultTopic: shuffledTopics[4], role: "Câu 5 chốt điểm 10, cấu trúc dữ liệu nâng cao (Segment Tree, BIT, QHĐ trạng thái)" }
-    ];
-
-    const newProbIds = [];
-    const generatedSummaries = [];
-    const usedCodes = new Set(problems.map(p => p.code));
-    const baseTime = Date.now();
-
-    try {
-      for (let step = 0; step < 5; step++) {
-        const bp = blueprints[step];
-        const pct = Math.round(((step + 0.3) / 5) * 100);
-        progFill.style.width = `${pct}%`;
-        statusEl.innerHTML = `⏳ Đang sinh lần lượt <strong>Câu ${bp.idx}/5</strong> (Mức độ: ${bp.diff} • Chuyên đề gợi ý: ${bp.defaultTopic})...`;
-
-        const recentExisting = problems.slice(-10).map(p => `${p.code}: ${p.title}`).join("; ");
-        const prevInThisExam = generatedSummaries.length > 0
-          ? generatedSummaries.map((s, k) => `- Câu ${k + 1} (${s.code}): ${s.title} [Chuyên đề: ${s.topic}] — Tóm tắt: ${s.summary}`).join("\n")
-          : "Chưa có (đây là câu đầu tiên).";
-
-        const prompt = `Bạn là Hội đồng ra đề thi Học sinh giỏi Tin học THPT Quốc gia Việt Nam.
-Hãy biên soạn DUY NHẤT BÀI SỐ ${bp.idx} trong bộ đề thi 5 câu cấp độ "${level}".
-- Vai trò của Bài ${bp.idx}: ${bp.role}.
-- Mức độ bắt buộc: "${bp.diff}".
-- Chuyên đề ưu tiên: "${bp.defaultTopic}".
-${focus ? `- Định hướng chung của giáo viên cho cả đề: "${focus}".` : ""}
-
-CÁC BÀI ĐÃ SINH TRƯỚC ĐÓ TRONG CÙNG ĐỀ NÀY (TUYỆT ĐỐI KHÔNG ĐƯỢC TRÙNG MÃ BÀI, BỐI CẢNH, CẤU TRÚC ĐỀ HAY KÝ TỰ LẶP LẠI):
-${prevInThisExam}
-
-CÁC BÀI ĐÃ CÓ SẴN TRONG KHO (TRÁNH TRÙNG LẶP):
-[${recentExisting}]
-
-YÊU CẦU CHỐNG TRÙNG LẶP:
-1. Đặt mã bài tiếng Anh viết hoa độc nhất (4–8 chữ cái, khác hoàn toàn các mã trên).
-2. Viết đề bài súc tích, rõ ràng, văn phong chuẩn thi HSG, KHÔNG lặp lại các cụm từ mở đầu hay bối cảnh của các câu trước.
-3. Tính toán sampleOut chính xác tuyệt đối 100% theo sampleIn và refCode.
-
-BẮT BUỘC trả về DUY NHẤT một đối tượng JSON hợp lệ (không bọc markdown \`\`\`json) theo đúng định dạng:
-{
-  "code": "MÃ_BÀI_ĐỘC_NHẤT",
-  "title": "BÀI ${bp.idx}: TÊN BÀI TIẾNG VIỆT (MÃ_BÀI_ĐỘC_NHẤT)",
-  "topic": "Tên chuyên đề phù hợp nhất trong danh sách chuyên đề HSG",
-  "diff": "${bp.diff}",
-  "desc": "Đề bài chi tiết, rõ ràng, súc tích",
-  "input": "Mô tả dữ liệu vào",
-  "output": "Mô tả dữ liệu ra",
-  "constraints": "Subtask 1 (40%): ... Subtask 2 (60%): ...",
-  "sampleIn": "Dữ liệu input mẫu chuẩn xác",
-  "sampleOut": "Kết quả output mẫu chính xác tuyệt đối",
-  "editorial": "Phân tích thuật toán tối ưu và độ phức tạp",
-  "refCode": "Mã nguồn C++17 hoàn chỉnh chạy đúng 100%",
-  "keywords": ["từ_khóa_1", "từ_khóa_2", "từ_khóa_3"]
-}`;
-
-        const data = await callGeminiWithFallback(key, {
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: {
-            responseMimeType: "application/json",
-            temperature: 0.85
-          }
-        }, (msg) => {
-          statusEl.innerHTML = `⏳ <strong>Câu ${bp.idx}/5</strong>: ${msg.replace(/^⏳\s*/, '')}`;
-        });
-
-        const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-        const item = safeParseGeminiJson(rawText);
-
-        let code = (item.code || `BAI${bp.idx}_${problems.length + 1}`).toUpperCase().replace(/[^A-Z0-9_]/g, '');
-        if (usedCodes.has(code)) code = `${code}_${bp.idx}`;
-        usedCodes.add(code);
-
-        const pid = `p_${baseTime}_${bp.idx}`;
-        const cleanTitle = (item.title || `BÀI ${bp.idx}: ${code}`).replace(/^BÀI\s*\d+\s*:/i, `BÀI ${bp.idx}:`);
-
-        problems.push({
-          id: pid,
-          code,
-          title: cleanTitle,
-          topic: item.topic || bp.defaultTopic,
-          diff: bp.diff,
-          timeLimit: "1.0s",
-          memLimit: "256MB",
-          ioFile: `${code}.INP / ${code}.OUT`,
-          desc: item.desc || "",
-          input: item.input || "Theo mô tả đề bài.",
-          output: item.output || "Theo mô tả đề bài.",
-          constraints: item.constraints || "Subtask 1 (40%): N ≤ 10^3. Subtask 2 (60%): N ≤ 10^5.",
-          sampleIn: item.sampleIn || "1",
-          sampleOut: item.sampleOut || "1",
-          editorial: item.editorial || "Phân tích thuật toán tối ưu.",
-          refCode: item.refCode || "// Code mẫu C++",
-          keywords: Array.isArray(item.keywords) && item.keywords.length > 0 ? item.keywords : ["for", "while", "cin", "cout"]
-        });
-
-        newProbIds.push(pid);
-        generatedSummaries.push({
-          code,
-          title: cleanTitle,
-          topic: item.topic || bp.defaultTopic,
-          summary: (item.desc || "").slice(0, 140)
-        });
-
-        progFill.style.width = `${Math.round(((step + 1) / 5) * 100)}%`;
-      }
-
-      const newExam = {
-        id: 'exam_' + baseTime,
-        title: examTitle,
-        duration,
-        problemIds: newProbIds
-      };
-      exams.push(newExam);
-      selectedExamId = newExam.id;
-      saveState();
-
-      document.getElementById('aiExamTitle').value = '';
-      renderProblemList();
-      renderExamCreatorUI();
-      renderContestProblems();
-      renderDashboardStats();
-
-      statusEl.innerHTML = `<span style="color:var(--success);">✔ Hoàn tất sinh lần lượt 5/5 câu cho bộ đề "${examTitle}" và đã đồng bộ!</span>`;
-      alert(`Thành công! Đã sinh lần lượt 5 bài độc lập và đóng gói thành bộ đề "${examTitle}".\nHọc sinh có thể vào tab "⏱️ Thi Thử (180p)" và chọn ngay bộ đề này để làm bài!`);
-    } catch (e) {
-      if (newProbIds.length > 0) {
-        saveState();
-        renderProblemList();
-        renderExamCreatorUI();
-      }
-      statusEl.innerHTML = `<span style="color:var(--danger);">❌ Dừng ở câu ${newProbIds.length + 1}/5: ${e.message}</span>`;
-      alert(`Đã sinh được ${newProbIds.length}/5 câu trước khi gặp lỗi: ${e.message}`);
-    } finally {
-      btn.disabled = false;
     }
   }
 
@@ -2571,14 +2493,14 @@ BẮT BUỘC trả về DUY NHẤT một đối tượng JSON hợp lệ (không
     const refCode = document.getElementById('newProbRefCode').value.trim() || "// Mã nguồn tham khảo do giáo viên bổ sung";
 
     if (!title || !desc) {
-      alert("Vui lòng bấm 'AI Tự động soạn Đề' hoặc nhập đầy đủ Tên bài và Nội dung đề bài!");
+      alert("Vui lòng bấm 'AI Soạn 1 Câu' hoặc nhập đầy đủ Tên bài và Nội dung đề bài!");
       return;
     }
 
     const aiMeta = window._lastAiGeneratedMeta || {};
     const code = aiMeta.code || ("BAI" + (problems.length + 1));
     const keywords = aiMeta.keywords || ["for", "while", "cin", "input", "return"];
-    const id = 'p' + (problems.length + 1);
+    const id = 'p_' + Date.now();
 
     problems.push({
       id,
@@ -2612,10 +2534,13 @@ BẮT BUỘC trả về DUY NHẤT một đối tượng JSON hợp lệ (không
     document.getElementById('newProbEditorial').value = '';
     document.getElementById('newProbRefCode').value = '';
 
-    if (!silent) {
-      alert(`Đã lưu bài tập "${title}" vào Kho Đề và đồng bộ cho đội tuyển!`);
-    }
     renderProblemList();
+    renderExamCreatorUI();
+    renderDashboardStats();
+
+    if (!silent) {
+      alert(`Đã lưu bài tập "${title}" vào Kho Đề! Bạn có thể tích chọn bài này ở Bước 2 bên dưới để giao cho học sinh.`);
+    }
   }
 
   function resetAllData() {
@@ -2628,10 +2553,12 @@ BẮT BUỘC trả về DUY NHẤT một đối tượng JSON hợp lệ (không
       problems = JSON.parse(JSON.stringify(DEFAULT_PROBLEMS));
       exams = JSON.parse(JSON.stringify(DEFAULT_EXAMS));
       selectedExamId = exams[0].id;
+      draftExamProblemIds = [];
       submissions = [];
       saveState();
       populateLoginDropdown();
       renderCoachStudents();
+      renderExamCreatorUI();
       renderDashboardStats();
       renderProblemList();
     }
