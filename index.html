@@ -1054,13 +1054,43 @@ return (N === 1 ? 0n : (used === N - 1 ? total : -1n)).toString();`,
       };
     }
 
+    function compactExamForBank(examObj) {
+      const cloned = JSON.parse(JSON.stringify(examObj));
+      if (Array.isArray(cloned.problems)) {
+        cloned.problems.forEach(p => {
+          // Nếu bài có bộ sinh test tự động (testGeneratorJs + referenceJs), chỉ giữ lại 3 test mẫu nhỏ trong kho
+          // để giảm dung lượng từ ~2MB xuống ~15KB, tránh tràn localStorage 5MB và Firebase!
+          if (p.testGeneratorJs && p.referenceJs && Array.isArray(p.tests) && p.tests.length > 3) {
+            p.totalTestCount = p.tests.length;
+            p.tests = p.tests.slice(0, 3);
+          } else if (Array.isArray(p.tests)) {
+            p.totalTestCount = p.tests.length;
+          }
+        });
+      }
+      return cloned;
+    }
+
+    function hydrateExamFromBank(examObj) {
+      const cloned = JSON.parse(JSON.stringify(examObj));
+      if (Array.isArray(cloned.problems)) {
+        cloned.problems.forEach((p, idx) => {
+          p.points = Number(p.points || THPT_QUESTION_POINTS[idx] || 4.0);
+          if (p.testGeneratorJs || p.referenceJs) {
+            ensureTenVerifiedTests(p);
+          }
+        });
+      }
+      return cloned;
+    }
+
     function createBankEntry(examObj, sourceNote = 'Tự động lưu') {
-      const clonedExam = JSON.parse(JSON.stringify(examObj));
+      const compactedExam = compactExamForBank(examObj);
       return {
         bankId: 'BK_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6),
         savedAt: new Date().toLocaleTimeString('vi-VN') + ' ' + new Date().toLocaleDateString('vi-VN'),
         sourceNote,
-        exam: clonedExam
+        exam: compactedExam
       };
     }
 
@@ -1227,9 +1257,34 @@ return (N === 1 ? 0n : (used === N - 1 ? total : -1n)).toString();`,
       }
     }
 
+    function persistAppStateSafe(stateObj) {
+      if (Array.isArray(stateObj.examBank)) {
+        stateObj.examBank = stateObj.examBank.map(entry => {
+          if (entry && entry.exam) {
+            entry.exam = compactExamForBank(entry.exam);
+          }
+          return entry;
+        });
+      }
+      try {
+        localStorage.setItem(STORAGE_KEY_MAIN, JSON.stringify(stateObj));
+        return true;
+      } catch (e) {
+        console.warn('localStorage gần đầy, tiến hành dọn bớt đề cũ nhất trong kho:', e);
+        while (Array.isArray(stateObj.examBank) && stateObj.examBank.length > 1) {
+          stateObj.examBank.shift();
+          try {
+            localStorage.setItem(STORAGE_KEY_MAIN, JSON.stringify(stateObj));
+            return true;
+          } catch (e2) {}
+        }
+        return false;
+      }
+    }
+
     function saveAppState(newState) {
       appState = newState;
-      localStorage.setItem(STORAGE_KEY_MAIN, JSON.stringify(appState));
+      persistAppStateSafe(appState);
       populateLoginStudentDropdown();
       const roomCode = (localStorage.getItem('thpt_hsg_room_code') || 'hsg_thpt_2026').trim();
       if (fbDb) {
@@ -1273,11 +1328,15 @@ return (N === 1 ? 0n : (used === N - 1 ? total : -1n)).toString();`,
           fbDb.ref(roomCode).on('value', (snap) => {
             const val = snap.val();
             if (val && val.exam && Array.isArray(val.exam.problems) && val.exam.problems.length === 5) {
-              if (!Array.isArray(val.examBank)) val.examBank = appState.examBank || [];
+              if (!Array.isArray(val.examBank) || val.examBank.length === 0) {
+                val.examBank = (Array.isArray(appState.examBank) && appState.examBank.length > 0)
+                  ? appState.examBank
+                  : [createBankEntry(val.exam, 'Đồng bộ từ phòng thi Online')];
+              }
               if (!Array.isArray(val.students) || val.students.length === 0) val.students = appState.students || DEFAULT_12_STUDENTS;
               if (!val.progress) val.progress = {};
               appState = val;
-              localStorage.setItem(STORAGE_KEY_MAIN, JSON.stringify(appState));
+              persistAppStateSafe(appState);
               populateLoginStudentDropdown();
               if (currentSession?.role === 'TEACHER') renderTeacherView();
               if (currentSession?.role === 'STUDENT') renderStudentProblem(activeProblemIdx);
@@ -1427,6 +1486,7 @@ return (N === 1 ? 0n : (used === N - 1 ? total : -1n)).toString();`,
       document.getElementById('tab-btn-students').className = tab === 'STUDENTS' ? activeClass : inactiveClass;
       document.getElementById('tab-btn-bank').className = tab === 'BANK' ? activeClass : inactiveClass;
 
+      if (tab === 'BANK' || tab === 'QUESTIONS') renderTeacherView();
       if (tab === 'PROGRESS') renderProgressMatrixTable();
       if (tab === 'STUDENTS') renderStudentAccountsTable();
     }
@@ -1819,7 +1879,7 @@ return (N === 1 ? 0n : (used === N - 1 ? total : -1n)).toString();`,
           <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5">
             <div class="flex items-center justify-between">
               <strong class="text-amber-300 text-sm">${p.title}</strong>
-              <span class="px-2 py-0.5 rounded bg-slate-800 text-indigo-300 text-[11px] font-bold">${p.topic} (${p.tests?.length || 0} test)</span>
+              <span class="px-2 py-0.5 rounded bg-slate-800 text-indigo-300 text-[11px] font-bold">${p.topic} (${p.totalTestCount || p.tests?.length || 10} test)</span>
             </div>
             <div class="text-slate-300 leading-relaxed">${p.statement}</div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-[11px] text-slate-400">
@@ -1843,16 +1903,17 @@ return (N === 1 ? 0n : (used === N - 1 ? total : -1n)).toString();`,
       if (!item) return;
       if (!confirm(`Khôi phục đề "${item.exam.title}" làm đề thi đang phát hành cho học sinh?`)) return;
       const next = JSON.parse(JSON.stringify(appState));
-      next.exam = JSON.parse(JSON.stringify(item.exam));
+      next.exam = hydrateExamFromBank(item.exam);
       saveAppState(next);
       switchTeacherTab('QUESTIONS');
-      alert(`🎉 Đã khôi phục và phát hành đề: "${item.exam.title}"!`);
+      alert(`🎉 Đã khôi phục và phát hành đề: "${item.exam.title}" (đầy đủ 10 test/câu)!`);
     }
 
     function downloadBankExamJson(idx) {
       const item = appState.examBank[idx];
       if (!item) return;
-      const blob = new Blob([JSON.stringify(item.exam, null, 2)], { type: 'application/json' });
+      const fullExam = hydrateExamFromBank(item.exam);
+      const blob = new Blob([JSON.stringify(fullExam, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = `${item.exam.examId || 'de_thpt'}.json`;
@@ -2406,7 +2467,7 @@ Trả về DUY NHẤT 1 JSON thuần (không bọc markdown):
 
         closeGeminiGeneratorModal();
         const totalTests = generatedExam.problems.reduce((sum, p) => sum + (p.tests?.length || 0), 0);
-        alert(`🎉 Hoàn thành siêu tốc 5/5 câu qua mô hình [${lastUsedModel}]!\nĐã sinh đề "${generatedExam.title}" (Thang 5 - 4 - 4 - 4 - 3 = 20 điểm • ${totalTests} Test) và tự động lưu vào Kho Lưu Trữ!`);
+        alert(`🎉 Hoàn thành siêu tốc 5/5 câu qua mô hình [${lastUsedModel}]!\nĐã sinh đề "${generatedExam.title}" (Thang 5 - 4 - 4 - 4 - 3 = 20 điểm • ${totalTests} Test) và tự động lưu vào Kho Lưu Trữ (Hiện có ${appState.examBank.length} đề trong kho)!`);
       } catch (err) {
         alert('Không thể sinh đề từ Gemini AI: ' + err.message);
       } finally {
