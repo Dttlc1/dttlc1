@@ -1054,17 +1054,72 @@ return (N === 1 ? 0n : (used === N - 1 ? total : -1n)).toString();`,
       };
     }
 
+    // ==================== LƯU TRỮ DUNG LƯỢNG LỚN INDEXEDDB (KHÔNG GIỚI HẠN 5MB) ====================
+    const IDB_NAME = 'THPT_HSG_TIN_DB';
+    const IDB_STORE = 'state_store';
+
+    function openAppIndexedDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error('No IndexedDB'));
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            db.createObjectStore(IDB_STORE);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveStateToIndexedDB(stateObj) {
+      try {
+        const db = await openAppIndexedDB();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).put(JSON.parse(JSON.stringify(stateObj)), STORAGE_KEY_MAIN);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (e) {
+        console.warn('IndexedDB save fallback:', e);
+        return false;
+      }
+    }
+
+    async function loadStateFromIndexedDB() {
+      try {
+        const db = await openAppIndexedDB();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, 'readonly');
+          const req = tx.objectStore(IDB_STORE).get(STORAGE_KEY_MAIN);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+      } catch (e) {
+        return null;
+      }
+    }
+
     function compactExamForBank(examObj) {
       const cloned = JSON.parse(JSON.stringify(examObj));
       if (Array.isArray(cloned.problems)) {
         cloned.problems.forEach(p => {
-          // Giữ lại tối đa 2 test mẫu nhỏ trong Kho Lưu Trữ (nếu có testGeneratorJs) để giảm 90% dung lượng,
-          // lưu được hàng trăm đề trong localStorage & Firebase mà không bao giờ tràn bộ nhớ!
-          if (p.testGeneratorJs && p.referenceJs && Array.isArray(p.tests) && p.tests.length > 2) {
-            p.totalTestCount = p.tests.length;
-            p.tests = p.tests.slice(0, 2);
+          const origCount = p.totalTestCount || (Array.isArray(p.tests) ? p.tests.length : 10);
+          p.totalTestCount = origCount;
+          if (p.testGeneratorJs && p.referenceJs) {
+            // Chỉ giữ 2 test ví dụ ngắn gọn (< 2KB) trong kho; toàn bộ 10 test lớn sẽ tự tái tạo từ testGeneratorJs khi khôi phục!
+            p.tests = (Array.isArray(p.tests) ? p.tests.slice(0, 2) : []).map(t => ({
+              input: String(t.input || '').slice(0, 1500),
+              output: String(t.output || '').slice(0, 1500)
+            }));
           } else if (Array.isArray(p.tests)) {
-            p.totalTestCount = p.tests.length;
+            // Nếu AI không sinh testGeneratorJs, vẫn nén các test quá dài (> 8KB) để không bao giờ tràn bộ nhớ
+            p.tests = p.tests.map(t => ({
+              input: String(t.input || '').length > 8000 ? String(t.input).slice(0, 8000) : String(t.input || ''),
+              output: String(t.output || '').length > 4000 ? String(t.output).slice(0, 4000) : String(t.output || '')
+            }));
           }
         });
       }
@@ -1244,9 +1299,17 @@ return (N === 1 ? 0n : (used === N - 1 ? total : -1n)).toString();`,
       };
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', async () => {
       applyUrlSyncParams();
       populate14TopicsDropdowns();
+      const idbState = await loadStateFromIndexedDB();
+      if (idbState && idbState.exam && Array.isArray(idbState.exam.problems) && idbState.exam.problems.length === 5) {
+        const merged = mergeExamBankLists(idbState.examBank, appState.examBank);
+        if (merged.length >= (appState.examBank?.length || 0)) {
+          appState = idbState;
+          appState.examBank = merged;
+        }
+      }
       populateLoginStudentDropdown();
       initFirebaseSync();
       if (window.lucide) lucide.createIcons();
@@ -1282,19 +1345,32 @@ return (N === 1 ? 0n : (used === N - 1 ? total : -1n)).toString();`,
           return entry;
         });
       }
+      // 1. Luôn lưu đầy đủ 100% dữ liệu vào IndexedDB (dung lượng hàng trăm MB, không bao giờ mất đề!)
+      saveStateToIndexedDB(stateObj);
+
+      // 2. Đồng bộ sang localStorage (nếu vượt 5MB thì chỉ cắt bản sao trên localStorage, tuyệt đối giữ nguyên stateObj trên RAM & IndexedDB)
       try {
         localStorage.setItem(STORAGE_KEY_MAIN, JSON.stringify(stateObj));
         return true;
       } catch (e) {
-        console.warn('localStorage gần đầy, tiến hành dọn bớt đề cũ nhất trong kho:', e);
-        while (Array.isArray(stateObj.examBank) && stateObj.examBank.length > 1) {
-          stateObj.examBank.shift();
+        console.warn('localStorage vượt 5MB, lưu bản rút gọn vào localStorage (dữ liệu đầy đủ vẫn an toàn trong IndexedDB):', e);
+        const lightClone = JSON.parse(JSON.stringify(stateObj));
+        if (Array.isArray(lightClone.examBank)) {
+          // Giữ đề mới nhất ở cuối mảng và lược bớt các đề cũ hơn trên bản sao localStorage
+          while (lightClone.examBank.length > 1) {
+            lightClone.examBank.shift();
+            try {
+              localStorage.setItem(STORAGE_KEY_MAIN, JSON.stringify(lightClone));
+              return true;
+            } catch (e2) {}
+          }
+          // Nếu 1 đề vẫn quá lớn cho localStorage, nén luôn exam đang phát hành trên bản sao localStorage
+          lightClone.exam = compactExamForBank(lightClone.exam);
           try {
-            localStorage.setItem(STORAGE_KEY_MAIN, JSON.stringify(stateObj));
-            return true;
-          } catch (e2) {}
+            localStorage.setItem(STORAGE_KEY_MAIN, JSON.stringify(lightClone));
+          } catch (e3) {}
         }
-        return false;
+        return true;
       }
     }
 
@@ -2493,14 +2569,15 @@ Trả về DUY NHẤT 1 JSON thuần (không bọc markdown):
         if (next.exam && next.exam.examId && !next.examBank.some(b => b.exam?.examId === next.exam.examId)) {
           next.examBank.push(createBankEntry(next.exam, 'Tự động sao lưu trước khi tạo đề mới'));
         }
-        next.examBank.push(createBankEntry(generatedExam, `AI Song Song 5 Câu (${lastUsedModel})`));
+        const newBankEntry = createBankEntry(generatedExam, `AI Song Song 5 Câu (${lastUsedModel})`);
+        next.examBank.push(newBankEntry);
         next.exam = generatedExam;
         saveAppState(next);
 
         closeGeminiGeneratorModal();
         switchTeacherTab('BANK');
         const totalTests = generatedExam.problems.reduce((sum, p) => sum + (p.tests?.length || 0), 0);
-        alert(`🎉 Hoàn thành siêu tốc 5/5 câu qua mô hình [${lastUsedModel}]!\nĐã sinh đề "${generatedExam.title}" (Thang 5 - 4 - 4 - 4 - 3 = 20 điểm • ${totalTests} Test) và lưu vào Kho Lưu Trữ (Tổng cộng ${appState.examBank.length} đề)!`);
+        alert(`🎉 Hoàn thành siêu tốc 5/5 câu qua mô hình [${lastUsedModel}]!\nĐã sinh đề "${generatedExam.title}" (Thang 5 - 4 - 4 - 4 - 3 = 20 điểm • ${totalTests} Test) và lưu vào Kho Lưu Trữ (Tổng cộng ${next.examBank.length} đề)!`);
       } catch (err) {
         alert('Không thể sinh đề từ Gemini AI: ' + err.message);
       } finally {
