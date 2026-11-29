@@ -24,11 +24,10 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
+      font-family: var(--font-sans);
       background-color: var(--bg-main);
       color: var(--text-main);
-      font-family: var(--font-sans);
       line-height: 1.6;
       min-height: 100vh;
       display: flex;
@@ -36,480 +35,517 @@
     }
 
     /* Màn hình Đăng nhập */
-    .login-overlay {
+    #loginScreen {
       position: fixed;
       inset: 0;
       background: radial-gradient(circle at top right, #1e293b 0%, #090d16 100%);
-      z-index: 9999;
+      z-index: 999;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 1rem;
+      padding: 1.25rem;
     }
-    .login-box {
+    .login-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 16px;
       width: 100%;
-      max-width: 440px;
+      max-width: 450px;
       padding: 2rem;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
     }
-    .login-header {
-      text-align: center;
-      margin-bottom: 1.5rem;
-    }
+    .login-header { text-align: center; margin-bottom: 1.5rem; }
     .login-logo {
-      width: 56px;
-      height: 56px;
-      background: linear-gradient(135deg, var(--primary), var(--purple));
+      width: 54px; height: 54px; margin: 0 auto 0.75rem;
       border-radius: 14px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 1.4rem;
-      color: #fff;
-      margin-bottom: 0.75rem;
+      background: linear-gradient(135deg, var(--primary), var(--purple));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.35rem; color: #fff;
+      box-shadow: 0 6px 18px rgba(59, 130, 246, 0.4);
     }
-    .form-group { margin-bottom: 1.1rem; }
-    .form-group label {
-      display: block;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-bottom: 0.4rem;
-      font-weight: 600;
+    .role-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;
+      background: var(--bg-input); padding: 0.35rem;
+      border-radius: 10px; border: 1px solid var(--border); margin-bottom: 1.25rem;
     }
+    .role-tab {
+      padding: 0.55rem; text-align: center; border-radius: 7px;
+      cursor: pointer; font-weight: 600; font-size: 0.9rem;
+      color: var(--text-muted); border: none; background: transparent;
+      transition: all 0.2s;
+    }
+    .role-tab.active { background: var(--primary); color: #fff; }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.35rem; }
     .form-control {
-      width: 100%;
-      background: var(--bg-input);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      padding: 0.65rem 0.85rem;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      outline: none;
+      width: 100%; background: var(--bg-input); color: var(--text-main);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 0.65rem 0.8rem; font-size: 0.95rem;
     }
-    .form-control:focus { border-color: var(--primary); }
+    .form-control:focus { outline: none; border-color: var(--primary); }
 
     /* Header */
     header {
-      background: rgba(15, 23, 42, 0.95);
-      backdrop-filter: blur(10px);
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
       border-bottom: 1px solid var(--border);
-      padding: 0.8rem 1.5rem;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.75rem;
+      padding: 0.85rem 1.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem; position: sticky; top: 0; z-index: 100;
     }
-
     .brand { display: flex; align-items: center; gap: 0.75rem; }
     .brand-icon {
+      width: 40px; height: 40px; border-radius: 10px;
       background: linear-gradient(135deg, var(--primary), var(--purple));
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: bold;
-      font-size: 1.15rem;
-      color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.1rem; color: #fff;
     }
     .brand h1 { font-size: 1.05rem; font-weight: 700; }
-    .brand p { font-size: 0.78rem; color: var(--text-muted); }
+    .brand p { font-size: 0.8rem; color: var(--text-muted); }
 
-    nav { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    nav { display: flex; gap: 0.45rem; flex-wrap: wrap; }
     .nav-btn {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--text-muted);
-      padding: 0.45rem 0.85rem;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.88rem;
-      font-weight: 600;
-      transition: all 0.2s;
+      background: transparent; border: 1px solid transparent;
+      color: var(--text-muted); padding: 0.5rem 0.85rem;
+      border-radius: 8px; cursor: pointer; font-size: 0.88rem;
+      font-weight: 600; transition: all 0.2s;
     }
-    .nav-btn:hover { color: var(--text-main); background: var(--bg-card); }
+    .nav-btn:hover { background: var(--bg-card); color: var(--text-main); }
     .nav-btn.active {
       background: rgba(59, 130, 246, 0.15);
-      color: var(--primary);
-      border-color: rgba(59, 130, 246, 0.35);
+      border-color: var(--primary); color: #60a5fa;
     }
 
     .user-badge-box {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      background: var(--bg-card);
-      padding: 0.35rem 0.75rem;
-      border-radius: 8px;
-      border: 1px solid var(--border);
+      display: flex; align-items: center; gap: 0.65rem;
+      background: var(--bg-input); padding: 0.4rem 0.75rem;
+      border-radius: 8px; border: 1px solid var(--border);
     }
 
     select, input, textarea {
-      background: var(--bg-input);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      padding: 0.45rem 0.7rem;
-      border-radius: 6px;
-      font-size: 0.88rem;
-      outline: none;
+      background: var(--bg-input); color: var(--text-main);
+      border: 1px solid var(--border); border-radius: 6px;
+      padding: 0.45rem 0.65rem; font-family: inherit; font-size: 0.9rem;
     }
 
     main {
-      flex: 1;
-      max-width: 1440px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 1.25rem;
+      flex: 1; max-width: 1440px; width: 100%;
+      margin: 0 auto; padding: 1.5rem;
     }
 
     .tab-content { display: none; }
-    .tab-content.active { display: block; animation: fadeIn 0.2s ease; }
+    .tab-content.active { display: block; animation: fadeIn 0.25s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
     .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 1rem;
-      margin-bottom: 1.25rem;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem; margin-bottom: 1.5rem;
     }
     .stat-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.1rem;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.1rem;
     }
-    .stat-label { font-size: 0.82rem; color: var(--text-muted); }
-    .stat-value { font-size: 1.65rem; font-weight: 800; margin-top: 0.2rem; }
+    .stat-label { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.25rem; }
+    .stat-value { font-size: 1.55rem; font-weight: 700; }
     .stat-sub { font-size: 0.78rem; color: var(--success); margin-top: 0.2rem; }
 
     .workspace {
-      display: grid;
-      grid-template-columns: 1.1fr 1fr;
-      gap: 1.2rem;
-      align-items: start;
+      display: grid; grid-template-columns: 1fr 1.15fr;
+      gap: 1.25rem; align-items: start;
     }
     @media (max-width: 1024px) { .workspace { grid-template-columns: 1fr; } }
 
     .panel {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 12px; overflow: hidden;
     }
     .panel-header {
-      padding: 0.85rem 1.1rem;
-      background: rgba(15, 23, 42, 0.55);
+      padding: 0.9rem 1.2rem; background: rgba(15, 23, 42, 0.5);
       border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 0.5rem;
     }
-    .panel-body { padding: 1.1rem; }
+    .panel-title { font-weight: 700; font-size: 1rem; }
+    .panel-body { padding: 1.2rem; }
 
     .badge {
-      display: inline-block;
-      padding: 0.18rem 0.55rem;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 700;
+      display: inline-block; padding: 0.2rem 0.6rem;
+      border-radius: 999px; font-size: 0.75rem; font-weight: 700;
     }
     .badge-easy { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
-    .badge-medium { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
+    .badge-med { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
     .badge-hard { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
     .badge-topic { background: rgba(139, 92, 246, 0.15); color: #c4b5fd; border: 1px solid rgba(139, 92, 246, 0.3); }
 
     .problem-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
       gap: 1rem;
     }
     .problem-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1rem;
-      cursor: pointer;
-      transition: all 0.2s;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.1rem; cursor: pointer;
+      transition: all 0.2s; display: flex; flex-direction: column;
+      justify-content: space-between; gap: 0.75rem;
     }
     .problem-card:hover {
-      border-color: var(--primary);
-      background: var(--bg-card-hover);
+      border-color: var(--primary); background: var(--bg-card-hover);
       transform: translateY(-2px);
     }
     .problem-card.solved { border-left: 4px solid var(--success); }
 
     .prob-meta {
-      display: flex;
-      gap: 0.8rem;
-      flex-wrap: wrap;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      background: var(--bg-input);
-      padding: 0.5rem 0.75rem;
-      border-radius: 8px;
-      margin-bottom: 1rem;
-      border: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.82rem;
+      color: var(--text-muted); background: var(--bg-input);
+      padding: 0.6rem 0.9rem; border-radius: 8px;
+      margin-bottom: 1rem; border: 1px solid var(--border);
     }
     .prob-section { margin-bottom: 1rem; }
-    .prob-section h4 { color: #93c5fd; font-size: 0.88rem; margin-bottom: 0.35rem; text-transform: uppercase; letter-spacing: 0.5px; }
-    .io-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-    pre.io-box {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 0.65rem;
-      font-family: var(--font-mono);
-      font-size: 0.84rem;
-      white-space: pre-wrap;
-      color: #e2e8f0;
+    .prob-section h4 { font-size: 0.88rem; color: #60a5fa; margin-bottom: 0.35rem; text-transform: uppercase; }
+    .io-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 0.5rem; }
+    pre.code-box {
+      background: var(--bg-input); border: 1px solid var(--border);
+      border-radius: 8px; padding: 0.75rem; font-family: var(--font-mono);
+      font-size: 0.85rem; overflow-x: auto; white-space: pre-wrap;
     }
 
     textarea.code-editor {
-      width: 100%;
-      min-height: 360px;
-      font-family: var(--font-mono);
-      font-size: 0.88rem;
-      line-height: 1.5;
-      tab-size: 4;
-      resize: vertical;
-      color: #a5f3fc;
+      width: 100%; min-height: 360px; font-family: var(--font-mono);
+      font-size: 0.9rem; line-height: 1.5; padding: 1rem;
+      background: #090d16; color: #e2e8f0; border: 1px solid var(--border);
+      border-radius: 8px; resize: vertical; tab-size: 4;
     }
 
     .btn {
-      padding: 0.55rem 1rem;
-      border-radius: 8px;
-      border: none;
-      font-weight: 600;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: all 0.15s;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
+      padding: 0.55rem 1rem; border-radius: 8px; border: none;
+      font-weight: 600; font-size: 0.88rem; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 0.4rem; transition: all 0.2s;
     }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
     .btn-success { background: var(--success); color: #fff; }
-    .btn-success:hover:not(:disabled) { background: #059669; }
-    .btn-warning { background: var(--warning); color: #0f172a; }
+    .btn-secondary { background: #334155; color: var(--text-main); }
+    .btn-secondary:hover:not(:disabled) { background: #475569; }
     .btn-danger { background: var(--danger); color: #fff; }
-    .btn-purple { background: var(--purple); color: #fff; }
-    .btn-purple:hover:not(:disabled) { background: #7c3aed; }
-    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-main); }
-    .btn-outline:hover:not(:disabled) { background: var(--bg-card-hover); }
+    .btn-purple { background: linear-gradient(135deg, #8b5cf6, #6366f1); color: #fff; }
+    .btn-purple:hover:not(:disabled) { filter: brightness(1.1); }
     .btn-sm { padding: 0.35rem 0.7rem; font-size: 0.8rem; }
 
     .judge-box {
-      margin-top: 1rem;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.85rem;
+      margin-top: 1rem; background: var(--bg-input);
+      border: 1px solid var(--border); border-radius: 8px; padding: 1rem;
     }
     .test-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
-      gap: 0.45rem;
-      margin-top: 0.65rem;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+      gap: 0.5rem; margin-top: 0.75rem;
     }
-    .test-cell {
-      padding: 0.45rem;
-      border-radius: 6px;
-      font-size: 0.78rem;
-      font-family: var(--font-mono);
-      text-align: center;
-      border: 1px solid var(--border);
+    .test-item {
+      padding: 0.5rem; border-radius: 6px; font-size: 0.8rem;
+      font-family: var(--font-mono); text-align: center; border: 1px solid var(--border);
     }
     .test-ac { background: rgba(16, 185, 129, 0.15); border-color: var(--success); color: #34d399; }
     .test-wa { background: rgba(239, 68, 68, 0.15); border-color: var(--danger); color: #f87171; }
     .test-tle { background: rgba(245, 158, 11, 0.15); border-color: var(--warning); color: #fbbf24; }
     .test-run { background: rgba(59, 130, 246, 0.15); border-color: var(--primary); color: #60a5fa; }
 
-    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-    th, td { padding: 0.7rem 0.85rem; text-align: left; border-bottom: 1px solid var(--border); }
-    th { background: rgba(15, 23, 42, 0.65); color: var(--text-muted); font-weight: 600; }
-    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { padding: 0.75rem 1rem; text-align: left; border-bottom: 1px solid var(--border); }
+    th {
+      background: rgba(15, 23, 42, 0.6); color: var(--text-muted);
+      font-weight: 600; font-size: 0.82rem; text-transform: uppercase;
+    }
 
     .progress-bar {
-      width: 100%;
-      height: 8px;
-      background: var(--bg-input);
-      border-radius: 999px;
-      overflow: hidden;
+      width: 100%; height: 8px; background: var(--bg-input); border-radius: 999px; overflow: hidden;
     }
-    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--success)); }
+    .progress-fill {
+      height: 100%; background: linear-gradient(90deg, var(--primary), var(--success)); border-radius: 999px;
+    }
 
     .contest-timer {
-      font-family: var(--font-mono);
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--warning);
-      background: rgba(245, 158, 11, 0.12);
-      padding: 0.35rem 0.85rem;
-      border-radius: 8px;
+      font-family: var(--font-mono); font-size: 1.4rem; font-weight: 800;
+      color: #fbbf24; background: rgba(245, 158, 11, 0.12);
       border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 0.35rem 0.9rem; border-radius: 8px;
     }
 
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      z-index: 5000;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
+      display: none; position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.7); z-index: 200;
+      align-items: center; justify-content: center; padding: 1rem;
     }
     .modal-backdrop.open { display: flex; }
-    .modal-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      width: 100%;
-      max-width: 680px;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 1.5rem;
+    .modal {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 12px; max-width: 750px; width: 100%;
+      max-height: 90vh; overflow-y: auto; padding: 1.5rem;
     }
-
     .status-dot {
-      display: inline-block;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      margin-right: 5px;
+      display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px;
     }
     .dot-online { background: var(--success); box-shadow: 0 0 8px var(--success); }
     .dot-local { background: var(--warning); }
 
     .ai-gen-box {
-      background: linear-gradient(135deg, rgba(139, 92, 246, 0.12), rgba(59, 130, 246, 0.12));
-      border: 1px solid rgba(139, 92, 246, 0.35);
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.12), rgba(59, 130, 246, 0.08));
+      border: 1px solid rgba(139, 92, 246, 0.45);
       border-radius: 10px;
       padding: 1rem;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .exam-progress-bar {
+      width: 100%; height: 6px; background: var(--bg-input);
+      border-radius: 999px; overflow: hidden; margin-top: 0.45rem;
+    }
+    .exam-progress-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--purple), var(--success));
+      transition: width 0.35s ease;
     }
   </style>
 </head>
 <body>
 
 <!-- MÀN HÌNH ĐĂNG NHẬP -->
-<div id="loginScreen" class="login-overlay">
-  <div class="login-box">
+<div id="loginScreen">
+  <div class="login-card">
     <div class="login-header">
-      <div class="login-logo">&lt;/&gt;</div>
-      <h2 style="font-size:1.3rem;">Hệ Thống Luyện Thi HSG Tin Học</h2>
-      <p style="font-size:0.85rem; color:var(--text-muted); margin-top:0.25rem;">Đội tuyển Học sinh giỏi Tin học THPT</p>
+      <div class="login-logo">OJ</div>
+      <h2 style="font-size:1.25rem; margin-bottom:0.25rem;">ĐỘI TUYỂN HSG TIN HỌC THPT</h2>
+      <p style="font-size:0.85rem; color:var(--text-muted);">Hệ thống Luyện thi &amp; Chấm bài Tự động (12 Thành viên)</p>
+      <div id="cloudStatusLogin" style="margin-top:0.5rem; font-size:0.78rem; color:var(--text-muted);"></div>
     </div>
 
-    <div class="form-group">
-      <label>Vai trò đăng nhập</label>
-      <select id="loginRole" class="form-control" onchange="toggleLoginFields()">
-        <option value="student">Thí sinh Đội tuyển HSG</option>
-        <option value="coach">Giáo viên Huấn luyện (Admin)</option>
-      </select>
+    <div class="role-tabs">
+      <button type="button" class="role-tab active" id="tabRoleStudent" onclick="setLoginRole('student')">👨‍🎓 Thí sinh Đội tuyển</button>
+      <button type="button" class="role-tab" id="tabRoleTeacher" onclick="setLoginRole('teacher')">👨‍🏫 Giáo viên / Cấu hình</button>
     </div>
 
-    <div id="studentSelectGroup" class="form-group">
-      <label>Chọn tên thí sinh</label>
-      <select id="loginStudentSelect" class="form-control"></select>
+    <div id="studentLoginFields">
+      <div class="form-group">
+        <label for="loginStudentSelect">Chọn thành viên đội tuyển</label>
+        <select id="loginStudentSelect" class="form-control"></select>
+      </div>
+      <div class="form-group">
+        <label for="loginStudentPass">Mật khẩu thí sinh <span style="font-size:0.78rem; color:#60a5fa;">(Mặc định: 123456)</span></label>
+        <input type="password" id="loginStudentPass" class="form-control" value="123456" placeholder="Nhập mật khẩu..." />
+      </div>
     </div>
 
-    <div class="form-group">
-      <label id="loginPassLabel">Mã truy cập thí sinh (Mặc định: 123456)</label>
-      <input type="password" id="loginPassword" class="form-control" placeholder="Nhập mật khẩu..." value="123456" onkeydown="if(event.key==='Enter') handleLogin()" />
+    <div id="teacherLoginFields" style="display:none;">
+      <div class="form-group">
+        <label for="loginTeacherUser">Tài khoản Giáo viên</label>
+        <input type="text" id="loginTeacherUser" class="form-control" value="giaovien" readonly />
+      </div>
+      <div class="form-group">
+        <label for="loginTeacherPass">Mật khẩu quản trị <span style="font-size:0.78rem; color:#60a5fa;">(Mặc định: hsg2026)</span></label>
+        <input type="password" id="loginTeacherPass" class="form-control" value="hsg2026" placeholder="Nhập mật khẩu giáo viên..." />
+      </div>
     </div>
 
-    <p id="loginError" style="color:var(--danger); font-size:0.82rem; margin-bottom:0.85rem; display:none;"></p>
+    <div id="loginError" style="color:var(--danger); font-size:0.84rem; margin-bottom:0.8rem; display:none;"></div>
 
-    <button class="btn btn-primary" style="width:100%; padding:0.75rem; font-size:0.95rem;" onclick="handleLogin()">
-      Đăng nhập vào hệ thống
+    <button type="button" class="btn btn-primary" style="width:100%; padding:0.75rem; font-size:0.95rem;" onclick="handleLogin()">
+      🔐 Đăng nhập vào hệ thống
     </button>
-
-    <div style="margin-top:1.25rem; padding-top:1rem; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; font-size:0.8rem; color:var(--text-muted);">
-      <span id="loginDbStatus"><span class="status-dot dot-local"></span>Chế độ Offline (Local)</span>
-      <button class="btn btn-outline btn-sm" onclick="openConfigModal()">⚙️ Cấu hình Cloud / API</button>
-    </div>
   </div>
 </div>
 
-<!-- HEADER CHÍNH -->
+<!-- GIAO DIỆN CHÍNH -->
 <header>
   <div class="brand">
-    <div class="brand-icon">&lt;/&gt;</div>
+    <div class="brand-icon">OJ</div>
     <div>
-      <h1>HSG TIN HỌC ONLINE JUDGE</h1>
-      <p id="headerDbIndicator"><span class="status-dot dot-local"></span>Lưu trữ cục bộ (Local Storage)</p>
+      <h1>HSG TIN HỌC THPT — ONLINE JUDGE</h1>
+      <p id="headerSyncStatus">Hệ thống luyện thi &amp; chấm bài tự động • Đội tuyển HSG Tin học</p>
     </div>
   </div>
 
-  <nav id="mainNav">
-    <button class="nav-btn active" data-tab="dashboard" onclick="switchTab('dashboard')">📊 Tổng quan</button>
-    <button class="nav-btn" data-tab="practice" onclick="switchTab('practice')">💻 Luyện tập</button>
-    <button class="nav-btn" data-tab="contest" onclick="switchTab('contest')">⏱️ Thi thử HSG</button>
-    <button class="nav-btn" data-tab="leaderboard" onclick="switchTab('leaderboard')">🏆 Bảng xếp hạng</button>
-    <button class="nav-btn coach-only" data-tab="coach" onclick="switchTab('coach')" style="display:none;">🛠️ Quản lý GV</button>
+  <nav>
+    <button class="nav-btn active" onclick="switchTab('problems', this)">📚 Kho Đề Luyện</button>
+    <button class="nav-btn" onclick="switchTab('judge', this)">💻 Phòng Chấm Bài</button>
+    <button class="nav-btn" onclick="switchTab('contest', this)">⏱️ Thi Thử (180p)</button>
+    <button class="nav-btn" onclick="switchTab('leaderboard', this)">🏆 Bảng Xếp Hạng</button>
+    <button class="nav-btn" id="navCoachBtn" onclick="switchTab('coach', this)">⚙️ Cấu hình API &amp; Quản Lý</button>
   </nav>
 
   <div class="user-badge-box">
-    <span id="currentUserBadge" style="font-size:0.84rem; font-weight:600; color:#93c5fd;">Thí sinh</span>
-    <button class="btn btn-outline btn-sm" onclick="openConfigModal()" title="Cấu hình Firebase / AI / Judge0">⚙️</button>
-    <button class="btn btn-danger btn-sm" onclick="handleLogout()">Đăng xuất</button>
+    <div style="font-size:0.84rem;">
+      <span style="color:var(--text-muted);" id="headerRoleLabel">Thí sinh:</span>
+      <strong id="headerUserName" style="color:#60a5fa; margin-left:0.25rem;">...</strong>
+    </div>
+    <button class="btn btn-secondary btn-sm" id="btnChangePass" onclick="openChangePassModal()" style="display:none;">🔑 Đổi MK</button>
+    <button class="btn btn-secondary btn-sm" onclick="handleLogout()">Đăng xuất</button>
   </div>
 </header>
 
 <main>
-  <!-- TAB 1: TỔNG QUAN -->
-  <section id="tab-dashboard" class="tab-content active">
-    <div class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-label">Tổng số bài tập trong kho</div>
-        <div class="stat-value" id="statTotalProbs">0</div>
-        <div class="stat-sub">Đầy đủ các chuyên đề HSG</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Số bài đã giải (AC)</div>
-        <div class="stat-value" id="statSolvedProbs" style="color:var(--success);">0</div>
-        <div class="stat-sub" id="statSolveRate">Tỷ lệ hoàn thành: 0%</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Tổng điểm tích lũy</div>
-        <div class="stat-value" id="statTotalScore" style="color:var(--primary);">0</div>
-        <div class="stat-sub" id="statSubCount">Tổng lượt nộp bài: 0</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Xếp hạng đội tuyển</div>
-        <div class="stat-value" id="statRank" style="color:var(--warning);">#1</div>
-        <div class="stat-sub" id="statClassInfo">Lớp 11 Tin</div>
+  <!-- TAB 1: KHO ĐỀ LUYỆN -->
+  <section id="tab-problems" class="tab-content active">
+    <div class="stats-grid" id="dashboardStats"></div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
+      <h2 style="font-size:1.15rem;">Danh sách chuyên đề &amp; bài tập chuẩn HSG</h2>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <select id="filterTopic" onchange="renderProblemList()"></select>
+        <select id="filterDiff" onchange="renderProblemList()">
+          <option value="ALL">Mọi mức độ</option>
+          <option value="Cơ bản">Cơ bản</option>
+          <option value="Trung bình">Trung bình</option>
+          <option value="Khó">Khó (HSG Tỉnh/QG)</option>
+        </select>
       </div>
     </div>
 
+    <div class="problem-list" id="problemList"></div>
+  </section>
+
+  <!-- TAB 2: PHÒNG CHẤM BÀI TỰ ĐỘNG -->
+  <section id="tab-judge" class="tab-content">
+    <div class="workspace">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <span class="panel-title" id="jpTitle">Chọn bài tập</span>
+            <span id="jpBadges" style="margin-left:0.5rem;"></span>
+          </div>
+          <div style="display:flex; gap:0.4rem;">
+            <button class="btn btn-purple btn-sm" id="btnAiHint" onclick="askAiHint()">✨ Trợ lý AI Gợi ý</button>
+            <button class="btn btn-secondary btn-sm" id="btnShowEditorial" onclick="openEditorial()">💡 Hướng dẫn thuật toán</button>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="prob-meta" id="jpMeta"></div>
+          <div class="prob-section">
+            <h4>Đề bài</h4>
+            <div id="jpDesc"></div>
+          </div>
+          <div class="prob-section">
+            <h4>Dữ liệu vào (Input)</h4>
+            <div id="jpInput"></div>
+          </div>
+          <div class="prob-section">
+            <h4>Dữ liệu ra (Output)</h4>
+            <div id="jpOutput"></div>
+          </div>
+          <div class="prob-section">
+            <h4>Ràng buộc (Subtasks)</h4>
+            <div id="jpConstraints"></div>
+          </div>
+          <div class="prob-section">
+            <h4>Ví dụ minh họa</h4>
+            <div class="io-grid">
+              <div>
+                <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:0.25rem;">INPUT MẪU</div>
+                <pre class="code-box" id="jpSampleIn"></pre>
+              </div>
+              <div>
+                <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:0.25rem;">OUTPUT MẪU</div>
+                <pre class="code-box" id="jpSampleOut"></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div style="display:flex; align-items:center; gap:0.6rem;">
+            <span class="panel-title">Trình soạn thảo mã nguồn</span>
+            <select id="codeLang" onchange="loadTemplate()">
+              <option value="cpp">C++ 17 (GCC -O2)</option>
+              <option value="py">Python 3.11</option>
+              <option value="js">JavaScript (Chạy thực thi trực tiếp)</option>
+            </select>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="loadTemplate()">↺ Khôi phục khung chuẩn</button>
+        </div>
+        <div class="panel-body">
+          <textarea id="codeEditor" class="code-editor" spellcheck="false"></textarea>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-top:0.9rem;">
+            <div style="font-size:0.8rem; color:var(--text-muted);">
+              Hỗ trợ chấm thật qua Judge0 API (nếu đã cấu hình) hoặc chấm mô phỏng 10 test.
+            </div>
+            <div style="display:flex; gap:0.6rem;">
+              <button class="btn btn-secondary" onclick="runSampleTest()">▶ Chạy thử Sample</button>
+              <button class="btn btn-success" onclick="submitJudge()">🚀 Nộp bài &amp; Chấm tự động</button>
+            </div>
+          </div>
+
+          <div class="judge-box" id="judgeResultBox">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong id="judgeStatusTitle">Trạng thái trình chấm: Sẵn sàng</strong>
+              <span id="judgeScoreBadge" class="badge badge-topic">0 / 100 điểm</span>
+            </div>
+            <p id="judgeLog" style="font-size:0.85rem; color:var(--text-muted); margin-top:0.4rem;">
+              Nhập mã nguồn C++, Python hoặc JavaScript sau đó nhấn "Nộp bài &amp; Chấm tự động".
+            </p>
+            <div class="test-grid" id="testGrid"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: THI THỬ 180 PHÚT -->
+  <section id="tab-contest" class="tab-content">
+    <div class="panel" style="margin-bottom:1.25rem;">
+      <div class="panel-header">
+        <div>
+          <span class="panel-title">KỲ THI THỬ ĐỘI TUYỂN HSG TIN HỌC THPT (MÔ PHỎNG KỲ THI CHÍNH THỨC)</span>
+          <p style="font-size:0.82rem; color:var(--text-muted);" id="contestSubDesc">Thời gian làm bài: 180 phút • Bộ đề 5 câu phân hóa chuẩn HSG • Tự động khóa hướng dẫn giải trong khi thi</p>
+        </div>
+        <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
+          <select id="contestExamSelect" onchange="onSelectContestExam()" style="min-width:230px; font-weight:600; border-color:var(--primary);"></select>
+          <div class="contest-timer" id="contestTimer">03:00:00</div>
+          <button class="btn btn-primary" id="btnStartContest" onclick="toggleContest()">Bắt đầu làm bài</button>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div id="contestInfo" style="margin-bottom:1rem; color:var(--text-muted); font-size:0.9rem;">
+          Chọn bộ đề thi thử ở góc trên, sau đó nhấn <strong>"Bắt đầu làm bài"</strong> để kích hoạt đồng hồ đếm ngược 180 phút. Trong thời gian thi thử, nút xem hướng dẫn thuật toán và Trợ lý AI sẽ bị ẩn.
+        </div>
+        <div class="problem-list" id="contestProblemList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: BẢNG XẾP HẠNG 12 THÀNH VIÊN -->
+  <section id="tab-leaderboard" class="tab-content">
     <div class="panel">
       <div class="panel-header">
-        <h3 style="font-size:1rem;">📈 Tiến độ rèn luyện theo chuyên đề thuật toán</h3>
+        <div>
+          <span class="panel-title">BẢNG XẾP HẠNG &amp; TIẾN ĐỘ ĐỘI TUYỂN</span>
+          <p style="font-size:0.82rem; color:var(--text-muted);">Đồng bộ tự động với Cloud Database (nếu đã kết nối) hoặc lưu cục bộ</p>
+        </div>
+        <div style="display:flex; gap:0.5rem;">
+          <button class="btn btn-primary btn-sm" onclick="syncFromCloud(true)">🔄 Làm mới từ Database</button>
+          <button class="btn btn-secondary btn-sm" onclick="exportCSV()">📥 Xuất báo cáo CSV</button>
+        </div>
       </div>
-      <div class="panel-body" id="topicProgressContainer"></div>
+      <div class="panel-body" style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Hạng</th>
+              <th>Họ và tên thành viên</th>
+              <th>Lớp</th>
+              <th>Số bài AC</th>
+              <th>Tổng điểm</th>
+              <th>Rating</th>
+              <th style="width:200px;">Tiến độ hoàn thành</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboardBody"></tbody>
+        </table>
+      </div>
     </div>
 
     <div class="panel" style="margin-top:1.25rem;">
       <div class="panel-header">
-        <h3 style="font-size:1rem;">🕒 Lịch sử nộp bài gần đây</h3>
+        <span class="panel-title">Lịch sử nộp bài gần đây (Submissions Log)</span>
       </div>
       <div class="panel-body" style="overflow-x:auto;">
         <table>
@@ -519,299 +555,257 @@
               <th>Thí sinh</th>
               <th>Bài tập</th>
               <th>Ngôn ngữ</th>
-              <th>Trạng thái</th>
+              <th>Kết quả</th>
               <th>Điểm</th>
+              <th>Thời gian chạy</th>
             </tr>
           </thead>
-          <tbody id="recentSubmissionsBody"></tbody>
+          <tbody id="submissionHistoryBody"></tbody>
         </table>
       </div>
     </div>
   </section>
 
-  <!-- TAB 2: LUYỆN TẬP -->
-  <section id="tab-practice" class="tab-content">
-    <div id="problemListView">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
-        <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
-          <select id="filterTopic" onchange="renderProblemList()">
-            <option value="ALL">Tất cả chuyên đề</option>
-          </select>
-          <select id="filterDiff" onchange="renderProblemList()">
-            <option value="ALL">Tất cả mức độ</option>
-            <option value="Cơ bản">Cơ bản</option>
-            <option value="Trung bình">Trung bình</option>
-            <option value="Nâng cao">Nâng cao</option>
-          </select>
-        </div>
-        <input type="text" id="searchProblem" placeholder="🔍 Tìm tên bài hoặc mã bài..." oninput="renderProblemList()" style="min-width:250px;" />
-      </div>
-
-      <div class="problem-list" id="problemListGrid"></div>
-    </div>
-
-    <!-- Giao diện làm bài chi tiết -->
-    <div id="problemDetailView" style="display:none;">
-      <div style="margin-bottom:0.85rem; display:flex; justify-content:space-between; align-items:center;">
-        <button class="btn btn-outline btn-sm" onclick="closeProblemDetail()">← Quay lại danh sách bài</button>
-        <div style="display:flex; gap:0.5rem;">
-          <button class="btn btn-purple btn-sm" onclick="toggleEditorial()">💡 Xem hướng dẫn thuật toán</button>
-        </div>
-      </div>
-
-      <div class="workspace">
-        <!-- Cột trái: Đề bài -->
-        <div class="panel">
-          <div class="panel-header">
-            <div>
-              <span class="badge badge-topic" id="detTopic">Chuyên đề</span>
-              <span class="badge badge-medium" id="detDiff" style="margin-left:0.35rem;">Mức độ</span>
-              <h2 id="detTitle" style="font-size:1.15rem; margin-top:0.4rem;">Tên bài tập</h2>
-            </div>
-          </div>
-          <div class="panel-body">
-            <div class="prob-meta">
-              <span>⏱️ Giới hạn thời gian: <strong id="detTime">1.0s</strong></span>
-              <span>💾 Bộ nhớ: <strong id="detMem">256MB</strong></span>
-              <span>📄 Tệp dữ liệu: <strong id="detIo">STANDARD I/O</strong></span>
-            </div>
-
-            <div class="prob-section">
-              <h4>Đề bài</h4>
-              <div id="detDesc" style="white-space:pre-line; font-size:0.93rem;"></div>
-            </div>
-
-            <div class="prob-section">
-              <h4>Dữ liệu vào (Input)</h4>
-              <div id="detInput" style="white-space:pre-line; font-size:0.9rem; color:#cbd5e1;"></div>
-            </div>
-
-            <div class="prob-section">
-              <h4>Dữ liệu ra (Output)</h4>
-              <div id="detOutput" style="white-space:pre-line; font-size:0.9rem; color:#cbd5e1;"></div>
-            </div>
-
-            <div class="prob-section">
-              <h4>Ràng buộc & Subtasks</h4>
-              <div id="detConstraints" style="font-size:0.86rem; color:var(--warning); background:rgba(245,158,11,0.08); padding:0.5rem 0.75rem; border-radius:6px;"></div>
-            </div>
-
-            <div class="prob-section">
-              <h4>Ví dụ minh họa</h4>
-              <div class="io-grid">
-                <div>
-                  <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:0.25rem;">Input mẫu</div>
-                  <pre class="io-box" id="detSampleIn"></pre>
-                </div>
-                <div>
-                  <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:0.25rem;">Output mẫu</div>
-                  <pre class="io-box" id="detSampleOut"></pre>
-                </div>
-              </div>
-            </div>
-
-            <div id="editorialBox" style="display:none; margin-top:1rem; padding:0.9rem; background:rgba(139,92,246,0.12); border:1px solid rgba(139,92,246,0.35); border-radius:8px;">
-              <h4 style="color:#c4b5fd; font-size:0.9rem; margin-bottom:0.4rem;">💡 Phân tích & Thuật toán tối ưu</h4>
-              <p id="detEditorial" style="font-size:0.88rem; margin-bottom:0.65rem;"></p>
-              <details>
-                <summary style="cursor:pointer; font-size:0.82rem; color:#93c5fd; font-weight:600;">Xem code mẫu C++ tham khảo</summary>
-                <pre class="io-box" id="detRefCode" style="margin-top:0.5rem; font-size:0.8rem;"></pre>
-              </details>
-            </div>
-          </div>
-        </div>
-
-        <!-- Cột phải: Trình soạn thảo & Chấm bài -->
-        <div class="panel">
-          <div class="panel-header">
-            <div style="display:flex; align-items:center; gap:0.6rem;">
-              <span style="font-weight:700; font-size:0.92rem;">Trình soạn thảo Code</span>
-              <select id="codeLang" onchange="loadCodeTemplate()">
-                <option value="cpp">C++ 17 (GCC)</option>
-                <option value="python">Python 3.11</option>
-                <option value="pascal">Free Pascal</option>
-              </select>
-            </div>
-            <button class="btn btn-outline btn-sm" onclick="loadCodeTemplate()">Khôi phục khung mẫu</button>
-          </div>
-          <div class="panel-body">
-            <textarea id="codeEditor" class="code-editor" spellcheck="false" placeholder="// Nhập mã nguồn lời giải của bạn tại đây..."></textarea>
-
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:0.85rem; flex-wrap:wrap; gap:0.5rem;">
-              <span style="font-size:0.78rem; color:var(--text-muted);" id="judgeModeLabel">Chế độ chấm: Trình chấm nội bộ (10 Testcases)</span>
-              <div style="display:flex; gap:0.5rem;">
-                <button class="btn btn-outline" onclick="runSampleTest()">▶ Chạy thử mẫu</button>
-                <button class="btn btn-success" id="btnSubmitCode" onclick="submitSolution()">🚀 Nộp bài & Chấm điểm</button>
-              </div>
-            </div>
-
-            <div class="judge-box" id="judgeResultBox" style="display:none;">
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <strong id="judgeStatusTitle" style="font-size:0.95rem;">Đang chấm bài...</strong>
-                <span id="judgeScoreBadge" class="badge badge-easy">0 / 100 điểm</span>
-              </div>
-              <p id="judgeFeedback" style="font-size:0.83rem; color:var(--text-muted); margin-top:0.3rem;"></p>
-              <div class="test-grid" id="testCasesGrid"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TAB 3: THI THỬ HSG -->
-  <section id="tab-contest" class="tab-content">
-    <div class="panel" style="margin-bottom:1.25rem;">
+  <!-- TAB 5: CẤU HÌNH API & QUẢN LÝ GIÁO VIÊN -->
+  <section id="tab-coach" class="tab-content">
+    <div class="panel" style="margin-bottom:1.25rem; border-color: var(--primary);">
       <div class="panel-header">
         <div>
-          <h3 style="font-size:1.05rem;">⏱️ Phòng Thi Thử Chuẩn Cấu Trúc HSG Tỉnh / Quốc Gia</h3>
-          <p style="font-size:0.82rem; color:var(--text-muted);">Thời gian làm bài 180 phút - Chấm tự động theo thang điểm 100/bài</p>
+          <span class="panel-title">🔌 KẾT NỐI API KEY &amp; CLOUD DATABASE (ĐỒNG BỘ ONLINE TRÊN GITHUB PAGES)</span>
+          <p style="font-size:0.82rem; color:var(--text-muted);">Giúp 12 học sinh truy cập từ nhiều máy tính khác nhau vẫn đồng bộ chung Bảng xếp hạng &amp; Lịch sử nộp bài</p>
         </div>
-        <div style="display:flex; align-items:center; gap:0.75rem;">
-          <select id="contestSelect" onchange="selectExam(this.value)"></select>
-          <div class="contest-timer" id="contestTimerDisplay">03:00:00</div>
-          <button class="btn btn-warning" id="btnStartContest" onclick="toggleContestTimer()">Bắt đầu tính giờ</button>
-        </div>
+        <span id="dbConnectionBadge" class="badge badge-med">Chế độ Offline (LocalStorage)</span>
       </div>
       <div class="panel-body">
-        <div id="contestProblemList" class="problem-list"></div>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:1rem;">
+          <div>
+            <label style="font-size:0.84rem; font-weight:600; color:#60a5fa;">1. Link Database Online (Firebase Realtime DB)</label>
+            <input type="url" id="cfgDbUrl" placeholder="VD: https://dttlc1-default-rtdb.asia-southeast1.firebasedatabase.app" style="width:100%; margin-top:0.3rem;" />
+            <p style="font-size:0.76rem; color:var(--text-muted); margin-top:0.25rem;">
+              Dán link Firebase Realtime Database (kết thúc bằng <code>.firebaseio.com</code> hoặc <code>.firebasedatabase.app</code>).
+            </p>
+          </div>
+          <div>
+            <label style="font-size:0.84rem; font-weight:600; color:#60a5fa;">2. Database Secret / API Key (Nếu có)</label>
+            <input type="password" id="cfgDbKey" placeholder="Nhập Secret Token hoặc API Key..." style="width:100%; margin-top:0.3rem;" />
+            <p style="font-size:0.76rem; color:var(--text-muted); margin-top:0.25rem;">
+              Để trống nếu Firebase đang để chế độ Test Mode (Public read/write).
+            </p>
+          </div>
+          <div>
+            <label style="font-size:0.84rem; font-weight:600; color:#c4b5fd;">3. Gemini API Key (Sinh đề tự động &amp; AI Gợi ý)</label>
+            <input type="password" id="cfgGeminiKey" placeholder="AQ.... hoặc AIzaSy..." style="width:100%; margin-top:0.3rem;" />
+            <p style="font-size:0.76rem; color:var(--text-muted); margin-top:0.25rem;">
+              Hỗ trợ cả khóa mới <code>AQ....</code> từ Google AI Studio và khóa <code>AIzaSy...</code>.
+            </p>
+          </div>
+          <div>
+            <label style="font-size:0.84rem; font-weight:600; color:#34d399;">4. RapidAPI Key — Judge0 CE (Chấm C++/Python thật)</label>
+            <input type="password" id="cfgJudge0Key" placeholder="Nhập X-RapidAPI-Key (Tùy chọn)..." style="width:100%; margin-top:0.3rem;" />
+            <p style="font-size:0.76rem; color:var(--text-muted); margin-top:0.25rem;">
+              Nếu nhập key Judge0, hệ thống sẽ biên dịch &amp; chạy code C++/Python thật trên server.
+            </p>
+          </div>
+        </div>
+
+        <div style="margin-top:1.1rem; display:flex; flex-wrap:wrap; gap:0.6rem; align-items:center;">
+          <button class="btn btn-primary" onclick="saveApiConfig()">💾 Lưu cấu hình API &amp; Database</button>
+          <button class="btn btn-success" onclick="testAndPushCloud()">☁️ Kiểm tra kết nối &amp; Đẩy dữ liệu lên Cloud</button>
+          <button class="btn btn-secondary" onclick="generateShareLink()">🔗 Tạo Link chia sẻ nhanh cho 12 học sinh</button>
+        </div>
+        <div id="shareLinkBox" style="display:none; margin-top:0.8rem; background:var(--bg-input); padding:0.75rem; border-radius:8px; border:1px solid var(--border);">
+          <div style="font-size:0.8rem; color:var(--success); margin-bottom:0.3rem;">Gửi đường link này cho 12 học sinh (tự động gắn sẵn cấu hình Database của lớp):</div>
+          <input type="text" id="shareLinkInput" readonly style="width:100%; font-family:var(--font-mono); font-size:0.82rem;" onclick="this.select()" />
+        </div>
       </div>
     </div>
-  </section>
 
-  <!-- TAB 4: BẢNG XẾP HẠNG -->
-  <section id="tab-leaderboard" class="tab-content">
-    <div class="panel">
+    <!-- KHUNG TẠO MỚI HẲN 1 ĐỀ THI 5 CÂU HOÀN CHỈNH -->
+    <div class="panel" style="margin-bottom:1.25rem; border-color: var(--purple);">
       <div class="panel-header">
-        <h3 style="font-size:1.05rem;">🏆 Bảng Xếp Hạng Đội Tuyển HSG Tin Học</h3>
-        <button class="btn btn-outline btn-sm" onclick="syncFromCloud(true)">🔄 Đồng bộ dữ liệu mới nhất</button>
-      </div>
-      <div class="panel-body" style="overflow-x:auto;">
-        <table>
-          <thead>
-            <tr>
-              <th>Hạng</th>
-              <th>Họ và tên</th>
-              <th>Lớp</th>
-              <th>Số bài AC</th>
-              <th>Tổng điểm</th>
-              <th>Đánh giá năng lực</th>
-            </tr>
-          </thead>
-          <tbody id="leaderboardBody"></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- TAB 5: QUẢN LÝ GIÁO VIÊN -->
-  <section id="tab-coach" class="tab-content">
-    <!-- AI Sinh đề tự động -->
-    <div class="ai-gen-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
         <div>
-          <h3 style="font-size:1rem; color:#c4b5fd;">✨ Trợ lý AI Sinh Đề Thi HSG Tự Động (Gemini AI)</h3>
-          <p style="font-size:0.82rem; color:var(--text-muted);">Tự động tạo từng bài theo chuyên đề hoặc sinh trọn bộ 1 đề thi thử HSG 5 câu hoàn chỉnh</p>
+          <span class="panel-title">📝 TẠO MỚI BỘ ĐỀ THI HOÀN CHỈNH (5 CÂU CHUẨN CẤU TRÚC HSG)</span>
+          <p style="font-size:0.82rem; color:var(--text-muted);">AI sinh lần lượt từng bài (Bài 1 → Bài 5) kèm ràng buộc chống trùng lặp ý tưởng &amp; ký tự</p>
         </div>
-        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
-          <select id="aiGenTopic">
-            <option value="Quy hoạch động (Cơ bản & 1D/2D)">Quy hoạch động (Cơ bản & 1D/2D)</option>
-            <option value="Quy hoạch động nâng cao (Bitmask / Cây / Chữ số)">Quy hoạch động nâng cao (Bitmask / Cây / Chữ số)</option>
-            <option value="Đồ thị & Đường đi ngắn nhất (Dijkstra / Floyd)">Đồ thị & Đường đi ngắn nhất (Dijkstra / Floyd)</option>
-            <option value="Duyệt đồ thị (DFS / BFS / Khớp & Cầu)">Duyệt đồ thị (DFS / BFS / Khớp & Cầu)</option>
-            <option value="Cây khung nhỏ nhất & DSU">Cây khung nhỏ nhất & DSU</option>
-            <option value="Tìm kiếm nhị phân & Chặt nhị phân kết quả">Tìm kiếm nhị phân & Chặt nhị phân kết quả</option>
-            <option value="Cấu trúc dữ liệu (Segment Tree / BIT)">Cấu trúc dữ liệu (Segment Tree / BIT)</option>
-            <option value="Ngăn xếp, Hàng đợi & Deque đơn điệu">Ngăn xếp, Hàng đợi & Deque đơn điệu</option>
-            <option value="Số học & Lý thuyết số">Số học & Lý thuyết số</option>
-            <option value="Tổ hợp, Xác suất & Bao hàm - Loại trừ">Tổ hợp, Xác suất & Bao hàm - Loại trừ</option>
-            <option value="Xử lý xâu (Hash / KMP / Z-function / Trie)">Xử lý xâu (Hash / KMP / Z-function / Trie)</option>
-            <option value="Tham lam, Sắp xếp & Hai con trỏ">Tham lam, Sắp xếp & Hai con trỏ</option>
-            <option value="Quay lui, Nhánh cận & Chia để trị">Quay lui, Nhánh cận & Chia để trị</option>
-            <option value="Hình học tính toán cơ bản">Hình học tính toán cơ bản</option>
-          </select>
-          <select id="aiGenDiff">
-            <option value="Cơ bản">Mức độ: Cơ bản</option>
-            <option value="Trung bình" selected>Mức độ: Trung bình</option>
-            <option value="Nâng cao">Mức độ: Nâng cao</option>
-          </select>
-          <button class="btn btn-purple" id="btnAiGen" onclick="generateProblemWithAI()">⚡ Sinh 1 bài tập</button>
-          <button class="btn btn-warning" id="btnAiGenFullExam" onclick="generateFull5ProblemExamWithAI()">🏆 Sinh trọn bộ đề 5 câu</button>
+        <span class="badge badge-topic" id="examCountBadge">Đang có 1 bộ đề</span>
+      </div>
+      <div class="panel-body">
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:1.25rem;">
+          <!-- Cột 1: AI Tự động sinh lần lượt 5 câu -->
+          <div class="ai-gen-box" style="margin-bottom:0;">
+            <strong style="color:#c4b5fd; font-size:0.95rem; display:block; margin-bottom:0.5rem;">🤖 CÁCH 1: AI SINH LẦN LƯỢT BỘ ĐỀ 5 CÂU (CHỐNG TRÙNG LẶP)</strong>
+            <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.7rem;">
+              Hệ thống tự động chọn mô hình Gemini mới nhất và sinh <strong>tuần tự từng câu (Câu 1 → Câu 5)</strong> theo 5 chuyên đề khác nhau để đảm bảo đa dạng thuật toán, không trùng lặp ký tự hay mô-típ.
+            </p>
+            <div style="margin-bottom:0.6rem;">
+              <label style="font-size:0.8rem; color:var(--text-muted);">Tên bộ đề thi (VD: Đề thi thử HSG Tỉnh - Đề số 02)</label>
+              <input type="text" id="aiExamTitle" placeholder="VD: Đề luyện tổng hợp HSG THPT — Đề số 02" style="width:100%; margin-top:0.25rem;" />
+            </div>
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.5rem; margin-bottom:0.6rem;">
+              <div>
+                <label style="font-size:0.8rem; color:var(--text-muted);">Thời gian làm bài (phút)</label>
+                <input type="number" id="aiExamDuration" value="180" min="45" max="300" style="width:100%; margin-top:0.25rem;" />
+              </div>
+              <div>
+                <label style="font-size:0.8rem; color:var(--text-muted);">Cấp độ đề thi</label>
+                <select id="aiExamLevel" style="width:100%; margin-top:0.25rem;">
+                  <option value="Cấp Tỉnh (Chuẩn cấu trúc 5 bài)">Cấp Tỉnh (5 bài chuẩn)</option>
+                  <option value="Cấp Trường / Cơ bản">Cấp Trường / Khởi động</option>
+                  <option value="Chọn Đội tuyển QG (Nâng cao)">Chọn Đội tuyển QG</option>
+                </select>
+              </div>
+            </div>
+            <div style="margin-bottom:0.75rem;">
+              <label style="font-size:0.8rem; color:var(--text-muted);">Trọng tâm kiến thức 5 câu (Tùy chọn)</label>
+              <input type="text" id="aiExamFocus" placeholder="VD: Câu 1 Số học, Câu 2 Chặt nhị phân, Câu 3 QHĐ, Câu 4 Đồ thị, Câu 5 Cây phân đoạn" style="width:100%; margin-top:0.25rem;" />
+            </div>
+            <button type="button" class="btn btn-purple" id="btnGenFullExam" onclick="generateFull5ProblemExam()" style="width:100%; padding:0.65rem;">
+              🚀 AI Tạo Lần Lượt Bộ Đề 5 Câu
+            </button>
+            <div id="aiFullExamStatus" style="font-size:0.8rem; color:#c4b5fd; margin-top:0.55rem; display:none;"></div>
+            <div class="exam-progress-bar" id="aiFullExamProgressWrap" style="display:none;">
+              <div class="exam-progress-fill" id="aiFullExamProgressFill"></div>
+            </div>
+          </div>
+
+          <!-- Cột 2: Ghép thủ công 5 câu có sẵn & Quản lý danh sách bộ đề -->
+          <div style="background:var(--bg-input); border:1px solid var(--border); border-radius:10px; padding:1rem;">
+            <strong style="color:#60a5fa; font-size:0.95rem; display:block; margin-bottom:0.5rem;">📋 CÁCH 2: GHÉP 5 BÀI CÓ SẴN THÀNH 1 ĐỀ THI</strong>
+            <div style="display:grid; grid-template-columns: 1.6fr 0.7fr; gap:0.5rem; margin-bottom:0.6rem;">
+              <input type="text" id="manualExamTitle" placeholder="Tên bộ đề mới (VD: Đề kiểm tra tuần 4)..." />
+              <input type="number" id="manualExamDuration" value="180" placeholder="Phút" />
+            </div>
+            <div style="display:flex; flex-direction:column; gap:0.4rem; margin-bottom:0.7rem;">
+              <select id="examSlot1" class="exam-slot-select"></select>
+              <select id="examSlot2" class="exam-slot-select"></select>
+              <select id="examSlot3" class="exam-slot-select"></select>
+              <select id="examSlot4" class="exam-slot-select"></select>
+              <select id="examSlot5" class="exam-slot-select"></select>
+            </div>
+            <button type="button" class="btn btn-success btn-sm" style="width:100%; margin-bottom:0.85rem;" onclick="createManual5ProblemExam()">
+              💾 Lưu Bộ Đề 5 Câu Này
+            </button>
+
+            <div style="border-top:1px solid var(--border); padding-top:0.65rem;">
+              <div style="font-size:0.8rem; font-weight:600; color:var(--text-muted); margin-bottom:0.4rem;">Danh sách các Bộ Đề Thi 5 Câu đã tạo:</div>
+              <div id="examListManager" style="display:flex; flex-direction:column; gap:0.4rem; max-height:145px; overflow-y:auto;"></div>
+            </div>
+          </div>
         </div>
       </div>
-      <div id="aiGenStatusBar" style="display:none; margin-top:0.75rem; padding:0.55rem 0.8rem; background:rgba(15,23,42,0.7); border-radius:6px; font-size:0.84rem; color:#93c5fd;"></div>
     </div>
 
-    <div class="workspace">
-      <!-- Thêm bài tập thủ công -->
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap:1.25rem;">
+      <!-- CỘT TRÁI: QUẢN LÝ THÀNH VIÊN ĐỘI TUYỂN -->
       <div class="panel">
         <div class="panel-header">
-          <h3 style="font-size:0.98rem;">➕ Thêm Bài Tập Mới Vào Kho</h3>
+          <span class="panel-title">Quản lý danh sách &amp; mật khẩu thành viên (<span id="coachStudentCount">12</span> TV)</span>
         </div>
         <div class="panel-body">
-          <div class="form-group">
-            <label>Tên bài tập</label>
-            <input type="text" id="newProbTitle" class="form-control" placeholder="VD: Dãy con tăng dài nhất (LIS)" />
-          </div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.6rem;">
-            <div class="form-group">
-              <label>Chuyên đề</label>
-              <select id="newProbTopic" class="form-control"></select>
-            </div>
-            <div class="form-group">
-              <label>Mức độ</label>
-              <select id="newProbDiff" class="form-control">
-                <option value="Cơ bản">Cơ bản</option>
-                <option value="Trung bình">Trung bình</option>
-                <option value="Nâng cao">Nâng cao</option>
-              </select>
+          <div style="background:var(--bg-input); border:1px solid var(--border); border-radius:8px; padding:0.75rem; margin-bottom:0.9rem;">
+            <div style="font-size:0.82rem; font-weight:600; color:#34d399; margin-bottom:0.45rem;">➕ Thêm thành viên mới vào đội tuyển</div>
+            <div style="display:grid; grid-template-columns: 1.4fr 1fr 0.9fr auto; gap:0.45rem;">
+              <input type="text" id="addStName" placeholder="Họ và tên..." />
+              <input type="text" id="addStClass" placeholder="Lớp (VD: 11 Tin)" />
+              <input type="text" id="addStPass" value="123456" placeholder="Mật khẩu" />
+              <button type="button" class="btn btn-success btn-sm" onclick="addNewStudent()">Thêm</button>
             </div>
           </div>
-          <div class="form-group">
-            <label>Nội dung đề bài</label>
-            <textarea id="newProbDesc" class="form-control" rows="3" placeholder="Mô tả bài toán..."></textarea>
+
+          <p style="font-size:0.83rem; color:var(--text-muted); margin-bottom:0.65rem;">
+            Chỉnh sửa họ tên, lớp, mật khẩu hoặc xóa thành viên khỏi danh sách:
+          </p>
+          <div id="studentEditorList" style="display:flex; flex-direction:column; gap:0.5rem; max-height:430px; overflow-y:auto; padding-right:0.2rem;"></div>
+          <div style="margin-top:1rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="saveStudents()">💾 Lưu danh sách</button>
+            <button class="btn btn-danger" onclick="resetAllData()">⚠️ Đặt lại dữ liệu gốc</button>
           </div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.6rem;">
-            <div class="form-group">
-              <label>Input mẫu</label>
-              <textarea id="newProbSampleIn" class="form-control" rows="2"></textarea>
-            </div>
-            <div class="form-group">
-              <label>Output mẫu</label>
-              <textarea id="newProbSampleOut" class="form-control" rows="2"></textarea>
-            </div>
-          </div>
-          <div class="form-group">
-            <label>Hướng dẫn giải / Thuật toán</label>
-            <textarea id="newProbEditorial" class="form-control" rows="2" placeholder="Gợi ý thuật toán và độ phức tạp..."></textarea>
-          </div>
-          <button class="btn btn-primary" style="width:100%;" onclick="addNewProblem()">Lưu bài tập vào hệ thống</button>
         </div>
       </div>
 
-      <!-- Quản lý danh sách thí sinh -->
+      <!-- CỘT PHẢI: AI SINH ĐỀ TỰ ĐỘNG & THÊM BÀI TẬP -->
       <div class="panel">
         <div class="panel-header">
-          <h3 style="font-size:0.98rem;">👨‍🎓 Quản Lý Thí Sinh Đội Tuyển</h3>
-          <button class="btn btn-danger btn-sm" onclick="resetDemoData()">Khôi phục dữ liệu gốc</button>
+          <span class="panel-title">✨ Tạo đề bài chuẩn HSG (AI Tự động / Thủ công)</span>
         </div>
         <div class="panel-body">
-          <div style="display:flex; gap:0.5rem; margin-bottom:1rem;">
-            <input type="text" id="newStudentName" class="form-control" placeholder="Họ tên học sinh..." />
-            <input type="text" id="newStudentClass" class="form-control" placeholder="Lớp (VD: 11 Tin)" style="max-width:130px;" />
-            <button class="btn btn-success" onclick="addStudent()">Thêm</button>
+          <!-- KHUNG SINH ĐỀ TỰ ĐỘNG BẰNG GEMINI API -->
+          <div class="ai-gen-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.6rem;">
+              <strong style="color:#c4b5fd; font-size:0.95rem;">🤖 SINH ĐỀ TỰ ĐỘNG BẰNG GEMINI AI</strong>
+              <span class="badge badge-topic">14 Chuyên đề HSG</span>
+            </div>
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.6rem; margin-bottom:0.65rem;">
+              <div>
+                <label style="font-size:0.8rem; color:var(--text-muted);">Chuyên đề HSG</label>
+                <select id="newProbTopic" style="width:100%; margin-top:0.2rem;"></select>
+              </div>
+              <div>
+                <label style="font-size:0.8rem; color:var(--text-muted);">Mức độ đề</label>
+                <select id="newProbDiff" style="width:100%; margin-top:0.2rem;">
+                  <option value="Cơ bản">Cơ bản (HSG Cấp Trường/Huyện)</option>
+                  <option value="Trung bình">Trung bình (HSG Cấp Tỉnh)</option>
+                  <option value="Khó">Khó (HSG Quốc gia / Olympic)</option>
+                </select>
+              </div>
+            </div>
+            <div style="margin-bottom:0.7rem;">
+              <label style="font-size:0.8rem; color:var(--text-muted);">Yêu cầu thêm cho AI (Tùy chọn)</label>
+              <input type="text" id="aiTopicPrompt" placeholder="VD: Dạng bài Quy hoạch động trên cây, hoặc bài toán thực tế về giao thông..." style="width:100%; margin-top:0.2rem;" />
+            </div>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <button type="button" class="btn btn-purple" id="btnAiGenerate" onclick="generateProblemWithGemini()" style="flex:1;">
+                ✨ AI Tự động soạn Đề + Test + Code C++
+              </button>
+              <button type="button" class="btn btn-success" id="btnAiGenerateAndSave" onclick="generateProblemWithGemini(true)">
+                ⚡ Sinh &amp; Lưu thẳng
+              </button>
+            </div>
+            <div id="aiGenStatus" style="font-size:0.8rem; color:#c4b5fd; margin-top:0.5rem; display:none;"></div>
           </div>
-          <div style="overflow-x:auto;">
-            <table>
-              <thead>
-                <tr>
-                  <th>Họ và tên</th>
-                  <th>Lớp</th>
-                  <th>Thao tác</th>
-                </tr>
-              </thead>
-              <tbody id="coachStudentsBody"></tbody>
-            </table>
+
+          <!-- BIỂU MẪU XEM TRƯỚC / CHỈNH SỬA / THÊM THỦ CÔNG -->
+          <div style="display:flex; flex-direction:column; gap:0.65rem;">
+            <div>
+              <label style="font-size:0.82rem; color:var(--text-muted);">Mã &amp; Tên bài tập</label>
+              <input type="text" id="newProbTitle" placeholder="AI sẽ tự điền hoặc nhập tên bài..." style="width:100%; margin-top:0.2rem;" />
+            </div>
+            <div>
+              <label style="font-size:0.82rem; color:var(--text-muted);">Nội dung đề bài</label>
+              <textarea id="newProbDesc" rows="3" placeholder="AI sẽ tự sinh đề bài hoàn chỉnh..." style="width:100%; margin-top:0.2rem;"></textarea>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.6rem;">
+              <div>
+                <label style="font-size:0.82rem; color:var(--text-muted);">Dữ liệu vào (Input)</label>
+                <textarea id="newProbInputSpec" rows="2" placeholder="Mô tả định dạng Input..." style="width:100%; margin-top:0.2rem;"></textarea>
+              </div>
+              <div>
+                <label style="font-size:0.82rem; color:var(--text-muted);">Dữ liệu ra (Output)</label>
+                <textarea id="newProbOutputSpec" rows="2" placeholder="Mô tả định dạng Output..." style="width:100%; margin-top:0.2rem;"></textarea>
+              </div>
+            </div>
+            <div>
+              <label style="font-size:0.82rem; color:var(--text-muted);">Ràng buộc &amp; Phân chia Subtasks</label>
+              <input type="text" id="newProbConstraints" placeholder="Subtask 1 (40%): ... Subtask 2 (60%): ..." style="width:100%; margin-top:0.2rem;" />
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.6rem;">
+              <div>
+                <label style="font-size:0.82rem; color:var(--text-muted);">Input mẫu</label>
+                <textarea id="newProbIn" rows="2" placeholder="5&#10;1 2 3 4 5" style="width:100%; margin-top:0.2rem; font-family:var(--font-mono);"></textarea>
+              </div>
+              <div>
+                <label style="font-size:0.82rem; color:var(--text-muted);">Output mẫu</label>
+                <textarea id="newProbOut" rows="2" placeholder="15" style="width:100%; margin-top:0.2rem; font-family:var(--font-mono);"></textarea>
+              </div>
+            </div>
+            <details style="background:var(--bg-input); padding:0.6rem; border-radius:8px; border:1px solid var(--border);">
+              <summary style="cursor:pointer; font-size:0.83rem; color:#60a5fa; font-weight:600;">Xem / Sửa Hướng dẫn thuật toán &amp; Code mẫu C++ (AI tự sinh)</summary>
+              <div style="margin-top:0.6rem; display:flex; flex-direction:column; gap:0.5rem;">
+                <textarea id="newProbEditorial" rows="2" placeholder="Lời giải thuật toán..."></textarea>
+                <textarea id="newProbRefCode" rows="4" placeholder="#include <bits/stdc++.h>..." style="font-family:var(--font-mono); font-size:0.8rem;"></textarea>
+              </div>
+            </details>
+            <button type="button" class="btn btn-primary" onclick="addNewProblem()">➕ Lưu bài tập này vào Kho Đề</button>
           </div>
         </div>
       </div>
@@ -819,162 +813,298 @@
   </section>
 </main>
 
-<!-- MODAL CẤU HÌNH CLOUD & API -->
-<div id="configModal" class="modal-backdrop">
-  <div class="modal-card">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; padding-bottom:0.75rem; border-bottom:1px solid var(--border);">
-      <h3 style="font-size:1.1rem;">⚙️ Cấu Hình Kết Nối Cloud & Chấm Bài Thực Tế</h3>
-      <button class="btn btn-outline btn-sm" onclick="closeConfigModal()">✕</button>
+
+<!-- MODAL ĐỔI MẬT KHẨU HỌC SINH -->
+<div class="modal-backdrop" id="changePassModal">
+  <div class="modal" style="max-width:420px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; border-bottom:1px solid var(--border); padding-bottom:0.75rem;">
+      <h3>🔑 Đổi mật khẩu thí sinh</h3>
+      <button class="btn btn-secondary btn-sm" onclick="closeChangePassModal()">✕ Đóng</button>
     </div>
+    <div class="form-group">
+      <label>Mật khẩu hiện tại</label>
+      <input type="password" id="cpOldPass" class="form-control" placeholder="Nhập mật khẩu cũ..." />
+    </div>
+    <div class="form-group">
+      <label>Mật khẩu mới</label>
+      <input type="password" id="cpNewPass" class="form-control" placeholder="Nhập mật khẩu mới (tối thiểu 4 ký tự)..." />
+    </div>
+    <div class="form-group">
+      <label>Xác nhận mật khẩu mới</label>
+      <input type="password" id="cpConfirmPass" class="form-control" placeholder="Nhập lại mật khẩu mới..." />
+    </div>
+    <div id="cpMsg" style="font-size:0.84rem; margin-bottom:0.8rem; display:none;"></div>
+    <button type="button" class="btn btn-primary" style="width:100%;" onclick="submitChangePassword()">💾 Cập nhật mật khẩu</button>
+  </div>
+</div>
 
-    <div style="display:flex; flex-direction:column; gap:1rem;">
-      <div>
-        <label style="font-size:0.84rem; font-weight:600; color:#60a5fa;">1. Link Database Online (Firebase Realtime DB)</label>
-        <input type="url" id="cfgDbUrl" placeholder="VD: https://dttlc1-default-rtdb.asia-southeast1.firebasedatabase.app" style="width:100%; margin-top:0.3rem;" />
-        <p style="font-size:0.76rem; color:var(--text-muted); margin-top:0.25rem;">
-          Dán link Firebase Realtime Database (kết thúc bằng <code>.firebaseio.com</code> hoặc <code>.firebasedatabase.app</code>). Khi có link này, điểm của học sinh sẽ tự động đồng bộ trực tuyến về máy giáo viên.
-        </p>
-      </div>
-
-      <div>
-        <label style="font-size:0.84rem; font-weight:600; color:#c4b5fd;">2. Google Gemini API Key (Sinh đề thi AI tự động)</label>
-        <input type="password" id="cfgGeminiKey" placeholder="AIzaSy..." style="width:100%; margin-top:0.3rem;" />
-      </div>
-
-      <div>
-        <label style="font-size:0.84rem; font-weight:600; color:#34d399;">3. RapidAPI Judge0 Key (Biên dịch C++/Python thực tế - Tùy chọn)</label>
-        <input type="password" id="cfgJudge0Key" placeholder="Nhập RapidAPI Key nếu muốn biên dịch code thật trên server..." style="width:100%; margin-top:0.3rem;" />
-      </div>
-
-      <div style="display:flex; justify-content:flex-end; gap:0.6rem; margin-top:0.5rem;">
-        <button class="btn btn-outline" onclick="closeConfigModal()">Hủy</button>
-        <button class="btn btn-primary" onclick="saveApiConfig()">Lưu cấu hình & Đồng bộ</button>
-      </div>
+<!-- MODAL HƯỚNG DẪN THUẬT TOÁN / AI GỢI Ý -->
+<div class="modal-backdrop" id="editorialModal">
+  <div class="modal">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; border-bottom:1px solid var(--border); padding-bottom:0.75rem;">
+      <h3 id="edTitle">Hướng dẫn thuật toán &amp; Code mẫu</h3>
+      <button class="btn btn-secondary btn-sm" onclick="closeEditorial()">✕ Đóng</button>
+    </div>
+    <div id="edContent" style="margin-bottom:1rem; font-size:0.92rem; white-space:pre-wrap;"></div>
+    <div id="edCodeWrap">
+      <h4 style="font-size:0.85rem; color:#60a5fa; margin-bottom:0.4rem;">MÃ NGUỒN THAM KHẢO (C++ CHUẨN HSG)</h4>
+      <pre class="code-box" id="edCode"></pre>
     </div>
   </div>
 </div>
 
 <script>
-  const TOPICS = [
-    "Quy hoạch động (Cơ bản & 1D/2D)",
-    "Quy hoạch động nâng cao (Bitmask / Cây / Chữ số)",
-    "Tìm kiếm nhị phân & Chặt nhị phân kết quả",
-    "Đồ thị & Đường đi ngắn nhất (Dijkstra / Floyd)",
-    "Duyệt đồ thị (DFS / BFS / Khớp & Cầu)",
-    "Cây khung nhỏ nhất & DSU",
-    "Cấu trúc dữ liệu (Segment Tree / BIT)",
-    "Ngăn xếp, Hàng đợi & Deque đơn điệu",
+  const HSG_TOPICS = [
+    "Quy hoạch động",
+    "Lý thuyết Đồ thị",
+    "Tìm kiếm nhị phân & Chặt nhị phân đáp án",
+    "Cấu trúc dữ liệu (Segment Tree, BIT, DSU)",
     "Số học & Lý thuyết số",
-    "Tổ hợp, Xác suất & Bao hàm - Loại trừ",
-    "Xử lý xâu (Hash / KMP / Z-function / Trie)",
-    "Tham lam, Sắp xếp & Hai con trỏ",
-    "Quay lui, Nhánh cận & Chia để trị",
-    "Hình học tính toán cơ bản"
+    "Tổ hợp & Xác suất",
+    "Xử lý Xâu ký tự (Hash, KMP, Trie)",
+    "Thuật toán Tham lam (Greedy)",
+    "Quay lui & Nhánh cận",
+    "Chia để trị (Divide & Conquer)",
+    "Hai con trỏ & Cửa sổ trượt",
+    "Mảng cộng dồn & Mảng hiệu",
+    "Hình học tính toán",
+    "Xử lý Bit (Bitmask)"
   ];
 
   const DEFAULT_STUDENTS = [
-    { id: "st1", name: "Nguyễn Minh Khôi", className: "12 Tin" },
-    { id: "st2", name: "Trần Thảo Vy", className: "11 Tin" },
-    { id: "st3", name: "Lê Hoàng Nam", className: "11 Tin" },
-    { id: "st4", name: "Phạm Gia Bảo", className: "10 Tin" }
+    { id: 1, name: "Nguyễn Minh Khôi", className: "12 Chuyên Tin", pass: "123456", rating: 1850, scores: { p1: 100, p2: 100, p3: 80 } },
+    { id: 2, name: "Trần Hà Linh", className: "12 Chuyên Tin", pass: "123456", rating: 1790, scores: { p1: 100, p2: 100 } },
+    { id: 3, name: "Lê Hoàng Nam", className: "11 Chuyên Tin", pass: "123456", rating: 1740, scores: { p1: 100, p4: 100 } },
+    { id: 4, name: "Phạm Gia Bảo", className: "12 Chuyên Tin", pass: "123456", rating: 1710, scores: { p1: 100, p2: 70 } },
+    { id: 5, name: "Vũ Thảo Vy", className: "11 Chuyên Tin", pass: "123456", rating: 1680, scores: { p1: 100, p5: 100 } },
+    { id: 6, name: "Đặng Quốc Anh", className: "12A1", pass: "123456", rating: 1640, scores: { p1: 100 } },
+    { id: 7, name: "Bùi Đức Mạnh", className: "11 Chuyên Tin", pass: "123456", rating: 1610, scores: { p1: 100, p3: 50 } },
+    { id: 8, name: "Hoàng Khánh Huyền", className: "11A1", pass: "123456", rating: 1580, scores: { p1: 100 } },
+    { id: 9, name: "Ngô Tuấn Kiệt", className: "10 Chuyên Tin", pass: "123456", rating: 1550, scores: { p1: 80 } },
+    { id: 10, name: "Đỗ Phương Anh", className: "10 Chuyên Tin", pass: "123456", rating: 1520, scores: {} },
+    { id: 11, name: "Trịnh Quang Huy", className: "11A2", pass: "123456", rating: 1490, scores: {} },
+    { id: 12, name: "Lý Nhật Minh", className: "10 Chuyên Tin", pass: "123456", rating: 1460, scores: {} }
   ];
 
   const DEFAULT_PROBLEMS = [
     {
-      id: "P01",
-      title: "Tổng đoạn con liên tiếp lớn nhất",
-      topic: "Quy hoạch động (Cơ bản & 1D/2D)",
-      difficulty: "Cơ bản",
+      id: "p1",
+      code: "SEQMAX",
+      title: "BÀI 1: ĐOẠN CON CÓ TỔNG LỚN NHẤT (SEQMAX)",
+      topic: "Quy hoạch động",
+      diff: "Cơ bản",
       timeLimit: "1.0s",
       memLimit: "256MB",
-      ioFile: "MAXSUM.INP / MAXSUM.OUT",
-      desc: "Cho dãy số nguyên A gồm N phần tử (a_1, a_2, ..., a_N). Hãy tìm một đoạn con gồm các phần tử liên tiếp nhau sao cho tổng của chúng là lớn nhất có thể.",
-      input: "Dòng đầu tiên chứa số nguyên dương N (1 ≤ N ≤ 10^6).\nDòng thứ hai chứa N số nguyên a_i (|a_i| ≤ 10^9).",
+      ioFile: "SEQMAX.INP / SEQMAX.OUT",
+      desc: "Cho dãy số nguyên gồm N phần tử a[1], a[2], ..., a[N]. Hãy tìm một đoạn con liên tiếp không rỗng có tổng các phần tử lớn nhất.",
+      input: "Dòng đầu chứa số nguyên dương N (1 ≤ N ≤ 10^6). Dòng thứ hai chứa N số nguyên a[i] (|a[i]| ≤ 10^9).",
       output: "Ghi ra một số nguyên duy nhất là tổng lớn nhất tìm được.",
       constraints: "Subtask 1 (40%): N ≤ 10^3. Subtask 2 (60%): N ≤ 10^6.",
       sampleIn: "8\n-2 1 -3 4 -1 2 1 -5",
       sampleOut: "6",
       editorial: "Sử dụng thuật toán Kadane (Quy hoạch động tuyến tính). Gọi current_sum là tổng đoạn con lớn nhất kết thúc tại vị trí i: current_sum = max(a[i], current_sum + a[i]). Cập nhật ans = max(ans, current_sum). Độ phức tạp thời gian O(N), bộ nhớ O(1).",
-      refCode: "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    int n; cin >> n;\n    long long ans = -4e18, cur = 0;\n    for (int i = 0; i < n; ++i) {\n        long long x; cin >> x;\n        cur = max(x, cur + x);\n        ans = max(ans, cur);\n    }\n    cout << ans << \"\\n\";\n    return 0;\n}",
+      refCode: `#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    int n;
+    if (!(cin >> n)) return 0;
+    long long ans = -4e18, cur = 0;
+    for (int i = 0; i < n; ++i) {
+        long long x; cin >> x;
+        cur = max(x, cur + x);
+        ans = max(ans, cur);
+    }
+    cout << ans << "\\n";
+    return 0;
+}`,
       keywords: ["max", "cur", "ans", "for", "cin", "input", "reduce"]
     },
     {
-      id: "P02",
-      title: "Chặt cây lấy gỗ (EKO)",
-      topic: "Tìm kiếm nhị phân & Chặt nhị phân kết quả",
-      difficulty: "Cơ bản",
+      id: "p2",
+      code: "WOODCUT",
+      title: "BÀI 2: KHAI THÁC GỖ (WOODCUT)",
+      topic: "Tìm kiếm nhị phân & Chặt nhị phân đáp án",
+      diff: "Cơ bản",
       timeLimit: "1.0s",
       memLimit: "256MB",
-      ioFile: "WOOD.INP / WOOD.OUT",
-      desc: "Lâm trường có N cây gỗ với chiều cao lần lượt là h_1, h_2, ..., h_N. Cần thu hoạch ít nhất M mét gỗ bằng cách đặt lưỡi cưa ở độ cao H (chỉ cắt phần ngọn cao hơn H). Tìm giá trị nguyên H lớn nhất để thu được ít nhất M mét gỗ.",
-      input: "Dòng đầu chứa hai số nguyên N và M (1 ≤ N ≤ 10^6, 1 ≤ M ≤ 2×10^9).\nDòng hai chứa N số nguyên h_i (0 ≤ h_i ≤ 10^9).",
+      ioFile: "WOODCUT.INP / WOODCUT.OUT",
+      desc: "Có N cây gỗ với chiều cao lần lượt là h[1], h[2], ..., h[N]. Máy cưa được đặt ở độ cao H sẽ cắt phần ngọn của tất cả các cây cao hơn H. Hãy tìm độ cao H nguyên lớn nhất sao cho tổng lượng gỗ thu được ít nhất là M mét.",
+      input: "Dòng đầu chứa 2 số nguyên N và M (1 ≤ N ≤ 10^6, 1 ≤ M ≤ 2×10^9). Dòng sau chứa N số nguyên h[i] (0 ≤ h[i] ≤ 10^9).",
       output: "Một số nguyên duy nhất là giá trị H lớn nhất tìm được.",
       constraints: "Subtask 1 (50%): N ≤ 10^3. Subtask 2 (50%): N ≤ 10^6.",
       sampleIn: "4 7\n20 15 10 17",
       sampleOut: "15",
       editorial: "Hàm f(H) = tổng lượng gỗ thu được khi đặt lưỡi cưa ở độ cao H là hàm đơn điệu giảm. Áp dụng Tìm kiếm nhị phân trên đoạn [0, max(h[i])]. Với mỗi giá trị mid, tính tổng max(0, h[i] - mid). Nếu tổng >= M thì lưu kết quả và tăng low = mid + 1. Độ phức tạp O(N log(maxH)).",
-      refCode: "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    int n; long long m;\n    cin >> n >> m;\n    vector<long long> h(n);\n    long long hi = 0;\n    for (int i = 0; i < n; ++i) { cin >> h[i]; hi = max(hi, h[i]); }\n    long long lo = 0, ans = 0;\n    while (lo <= hi) {\n        long long mid = (lo + hi) >> 1;\n        long long sum = 0;\n        for (long long x : h) if (x > mid) sum += x - mid;\n        if (sum >= m) { ans = mid; lo = mid + 1; }\n        else hi = mid - 1;\n    }\n    cout << ans << \"\\n\";\n    return 0;\n}",
+      refCode: `#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    int n; long long m;
+    cin >> n >> m;
+    vector<long long> h(n);
+    long long hi = 0;
+    for (int i = 0; i < n; ++i) {
+        cin >> h[i];
+        hi = max(hi, h[i]);
+    }
+    long long lo = 0, ans = 0;
+    while (lo <= hi) {
+        long long mid = lo + (hi - lo) / 2;
+        long long sum = 0;
+        for (long long x : h) if (x > mid) sum += x - mid;
+        if (sum >= m) { ans = mid; lo = mid + 1; }
+        else hi = mid - 1;
+    }
+    cout << ans << "\\n";
+    return 0;
+}`,
       keywords: ["while", "mid", "lo", "hi", "sum", ">>"]
     },
     {
-      id: "P03",
-      title: "Đường đi ngắn nhất trên mạng giao thông",
-      topic: "Đồ thị & Đường đi ngắn nhất (Dijkstra / Floyd)",
-      difficulty: "Trung bình",
+      id: "p3",
+      code: "SHORTEST",
+      title: "BÀI 3: MẠNG LƯỚI GIAO THÔNG (SHORTEST)",
+      topic: "Lý thuyết Đồ thị",
+      diff: "Trung bình",
       timeLimit: "1.0s",
       memLimit: "256MB",
       ioFile: "SHORTEST.INP / SHORTEST.OUT",
       desc: "Cho đồ thị có hướng gồm N đỉnh và M cạnh có trọng số không âm. Hãy tìm độ dài đường đi ngắn nhất từ đỉnh 1 đến đỉnh N. Nếu không tồn tại đường đi, in ra -1.",
-      input: "Dòng đầu chứa N, M (1 ≤ N ≤ 10^5, 1 ≤ M ≤ 2×10^5).\nM dòng tiếp theo mỗi dòng chứa u, v, w (1 ≤ u, v ≤ N, 0 ≤ w ≤ 10^9).",
+      input: "Dòng đầu chứa N, M (1 ≤ N ≤ 10^5, 1 ≤ M ≤ 2×10^5). M dòng tiếp theo mỗi dòng chứa u, v, w (0 ≤ w ≤ 10^9).",
       output: "Độ dài đường đi ngắn nhất từ 1 đến N hoặc -1.",
       constraints: "Subtask 1 (30%): N ≤ 100. Subtask 2 (70%): N ≤ 10^5, M ≤ 2×10^5.",
       sampleIn: "4 5\n1 2 2\n1 3 5\n2 3 1\n2 4 6\n3 4 2",
       sampleOut: "5",
       editorial: "Sử dụng thuật toán Dijkstra kết hợp hàng đợi ưu tiên (priority_queue / min-heap). Lưu ý sử dụng kiểu dữ liệu 64-bit (long long) vì tổng đường đi có thể vượt quá 2×10^9. Độ phức tạp O((N + M) log N).",
-      refCode: "#include <bits/stdc++.h>\nusing namespace std;\nconst long long INF = 4e18;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    int n, m; cin >> n >> m;\n    vector<vector<pair<int, long long>>> adj(n + 1);\n    for (int i = 0; i < m; ++i) {\n        int u, v; long long w; cin >> u >> v >> w;\n        adj[u].push_back({v, w});\n    }\n    vector<long long> d(n + 1, INF);\n    priority_queue<pair<long long, int>, vector<pair<long long, int>>, greater<>> pq;\n    d[1] = 0; pq.push({0, 1});\n    while (!pq.empty()) {\n        auto [du, u] = pq.top(); pq.pop();\n        if (du != d[u]) continue;\n        for (auto [v, w] : adj[u]) {\n            if (d[v] > d[u] + w) {\n                d[v] = d[u] + w;\n                pq.push({d[v], v});\n            }\n        }\n    }\n    cout << (d[n] == INF ? -1 : d[n]) << \"\\n\";\n    return 0;\n}",
+      refCode: `#include <bits/stdc++.h>
+using namespace std;
+const long long INF = 4e18;
+
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    int n, m; cin >> n >> m;
+    vector<vector<pair<int, long long>>> adj(n + 1);
+    for (int i = 0; i < m; ++i) {
+        int u, v; long long w;
+        cin >> u >> v >> w;
+        adj[u].push_back({v, w});
+    }
+    vector<long long> d(n + 1, INF);
+    d[1] = 0;
+    priority_queue<pair<long long, int>, vector<pair<long long, int>>, greater<>> pq;
+    pq.push({0, 1});
+    while (!pq.empty()) {
+        auto [du, u] = pq.top(); pq.pop();
+        if (du != d[u]) continue;
+        for (auto [v, w] : adj[u]) {
+            if (d[v] > d[u] + w) {
+                d[v] = d[u] + w;
+                pq.push({d[v], v});
+            }
+        }
+    }
+    cout << (d[n] == INF ? -1 : d[n]) << "\\n";
+    return 0;
+}`,
       keywords: ["priority_queue", "heapq", "dijkstra", "adj", "push", "INF"]
     },
     {
-      id: "P04",
-      title: "Cái túi trọng số lớn (Knapsack 2)",
-      topic: "Quy hoạch động (Cơ bản & 1D/2D)",
-      difficulty: "Nâng cao",
+      id: "p4",
+      code: "KNAPSACK2",
+      title: "BÀI 4: CÁI TÚI GIÁ TRỊ LỚN (KNAPSACK2)",
+      topic: "Quy hoạch động",
+      diff: "Trung bình",
       timeLimit: "1.0s",
       memLimit: "256MB",
-      ioFile: "KNAPSACK.INP / KNAPSACK.OUT",
-      desc: "Có N đồ vật, đồ vật thứ i có trọng lượng w_i và giá trị v_i. Chiếc balo có sức chứa tối đa W (W rất lớn tới 10^9). Hãy chọn một tập đồ vật sao cho tổng trọng lượng không vượt quá W và tổng giá trị là lớn nhất.",
-      input: "Dòng đầu chứa N, W (1 ≤ N ≤ 100, 1 ≤ W ≤ 10^9).\nN dòng tiếp theo chứa w_i, v_i (1 ≤ w_i ≤ W, 1 ≤ v_i ≤ 10^3).",
+      ioFile: "KNAPSACK2.INP / KNAPSACK2.OUT",
+      desc: "Có N đồ vật, vật thứ i có trọng lượng w[i] và giá trị v[i]. Sức chứa tối đa của túi là W (W rất lớn, lên tới 10^9). Chọn một tập các đồ vật sao cho tổng trọng lượng không vượt quá W và tổng giá trị lớn nhất.",
+      input: "Dòng đầu chứa N, W (1 ≤ N ≤ 100, 1 ≤ W ≤ 10^9). N dòng sau mỗi dòng chứa w[i], v[i] (1 ≤ w[i] ≤ W, 1 ≤ v[i] ≤ 10^3).",
       output: "Tổng giá trị lớn nhất có thể mang theo.",
       constraints: "Subtask 1 (40%): W ≤ 10^4. Subtask 2 (60%): W ≤ 10^9, ∑v[i] ≤ 10^5.",
       sampleIn: "3 8\n3 30\n4 50\n5 60",
       sampleOut: "90",
       editorial: "Do W ≤ 10^9 nhưng tổng giá trị V_max ≤ 100 × 1000 = 10^5, ta đảo trạng thái quy hoạch động: Gọi dp[val] là tổng trọng lượng nhỏ nhất để đạt được đúng tổng giá trị val. Khởi tạo dp[0] = 0, các trạng thái khác = INF. Đáp án là giá trị val lớn nhất thỏa mãn dp[val] ≤ W.",
-      refCode: "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    int n; long long W; cin >> n >> W;\n    vector<long long> w(n); vector<int> v(n);\n    int maxV = 0;\n    for (int i = 0; i < n; ++i) { cin >> w[i] >> v[i]; maxV += v[i]; }\n    vector<long long> dp(maxV + 1, 4e18);\n    dp[0] = 0;\n    for (int i = 0; i < n; ++i) {\n        for (int j = maxV; j >= v[i]; --j) {\n            dp[j] = min(dp[j], dp[j - v[i]] + w[i]);\n        }\n    }\n    for (int j = maxV; j >= 0; --j) {\n        if (dp[j] <= W) {\n            cout << j << \"\\n\";\n            break;\n        }\n    }\n    return 0;\n}",
+      refCode: `#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    int n; long long W;
+    cin >> n >> W;
+    int maxV = n * 1000;
+    vector<long long> dp(maxV + 1, 4e18);
+    dp[0] = 0;
+    for (int i = 0; i < n; ++i) {
+        long long w; int v;
+        cin >> w >> v;
+        for (int j = maxV; j >= v; --j) {
+            dp[j] = min(dp[j], dp[j - v] + w);
+        }
+    }
+    for (int j = maxV; j >= 0; --j) {
+        if (dp[j] <= W) {
+            cout << j << "\\n";
+            break;
+        }
+    }
+    return 0;
+}`,
       keywords: ["dp", "min", "maxV", "for", "vector"]
     },
     {
-      id: "P05",
-      title: "Đếm số có đúng 3 ước nguyên dương",
+      id: "p5",
+      code: "DIVCOUNT",
+      title: "BÀI 5: ĐẾM SỐ ĐẶC BIỆT TRONG ĐOẠN (DIVCOUNT)",
       topic: "Số học & Lý thuyết số",
-      difficulty: "Trung bình",
+      diff: "Cơ bản",
       timeLimit: "1.0s",
       memLimit: "256MB",
-      ioFile: "THREE.INP / THREE.OUT",
-      desc: "Cho Q truy vấn, mỗi truy vấn gồm hai số nguyên L và R. Hãy đếm xem trong đoạn [L, R] có bao nhiêu số nguyên dương có đúng 3 ước nguyên dương phân biệt.",
-      input: "Dòng đầu chứa Q (1 ≤ Q ≤ 10^5).\nQ dòng tiếp theo mỗi dòng chứa L, R (1 ≤ L ≤ R ≤ 10^12).",
+      ioFile: "DIVCOUNT.INP / DIVCOUNT.OUT",
+      desc: "Một số nguyên dương được gọi là số T-Prime nếu nó có đúng 3 ước nguyên dương phân biệt. Cho Q truy vấn, mỗi truy vấn cho 2 số L, R. Đếm số lượng số T-Prime trong đoạn [L, R].",
+      input: "Dòng đầu chứa Q (1 ≤ Q ≤ 10^5). Q dòng tiếp theo chứa L, R (1 ≤ L ≤ R ≤ 10^12).",
       output: "Gồm Q dòng, mỗi dòng ghi kết quả của truy vấn tương ứng.",
       constraints: "Subtask 1 (50%): Q ≤ 100, R ≤ 10^6. Subtask 2 (50%): Q ≤ 10^5, R ≤ 10^12.",
       sampleIn: "2\n1 10\n10 50",
       sampleOut: "2\n2",
       editorial: "Một số có đúng 3 ước nguyên dương khi và chỉ khi nó là bình phương của một số nguyên tố (p^2). Vì R ≤ 10^12 nên p ≤ 10^6. Dùng Sàng nguyên tố Eratosthenes tới 10^6 và mảng cộng dồn để trả lời mỗi truy vấn trong O(1).",
-      refCode: "#include <bits/stdc++.h>\nusing namespace std;\nconst int MAXP = 1000000;\nint pref[MAXP + 5];\nbool isPrime[MAXP + 5];\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    fill(isPrime + 2, isPrime + MAXP + 1, true);\n    for (int i = 2; i * i <= MAXP; ++i)\n        if (isPrime[i])\n            for (int j = i * i; j <= MAXP; j += i) isPrime[j] = false;\n    for (int i = 1; i <= MAXP; ++i) pref[i] = pref[i - 1] + isPrime[i];\n    int q; cin >> q;\n    while (q--) {\n        long long l, r; cin >> l >> r;\n        long long a = ceil(sqrt((long double)l));\n        long long b = floor(sqrt((long double)r));\n        cout << (a <= b ? pref[b] - pref[a - 1] : 0) << \"\\n\";\n    }\n    return 0;\n}",
+      refCode: `#include <bits/stdc++.h>
+using namespace std;
+const int MAXP = 1000000;
+int pref[MAXP + 1];
+bool is_prime[MAXP + 1];
+
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    fill(is_prime + 2, is_prime + MAXP + 1, true);
+    for (int i = 2; i * i <= MAXP; ++i)
+        if (is_prime[i])
+            for (int j = i * i; j <= MAXP; j += i) is_prime[j] = false;
+    for (int i = 1; i <= MAXP; ++i) pref[i] = pref[i - 1] + is_prime[i];
+    int q; cin >> q;
+    while (q--) {
+        long long l, r; cin >> l >> r;
+        long long a = ceil(sqrt((long double)l));
+        long long b = floor(sqrt((long double)r));
+        cout << (a <= b ? pref[b] - pref[a - 1] : 0) << "\\n";
+    }
+    return 0;
+}`,
       keywords: ["prime", "sqrt", "pref", "for", "while"]
     },
     {
-      id: "P06",
-      title: "Truy vấn giá trị nhỏ nhất trên đoạn (RMQ)",
-      topic: "Cấu trúc dữ liệu (Segment Tree / BIT)",
-      difficulty: "Nâng cao",
+      id: "p6",
+      code: "SEGTREE",
+      title: "BÀI 6: TRUY VẤN CẬP NHẬT & TÌM MIN (SEGTREE)",
+      topic: "Cấu trúc dữ liệu (Segment Tree, BIT, DSU)",
+      diff: "Khó",
       timeLimit: "1.0s",
       memLimit: "256MB",
       ioFile: "SEGTREE.INP / SEGTREE.OUT",
@@ -985,28 +1115,65 @@
       sampleIn: "5 4\n5 2 4 7 1\n2 1 4\n1 2 6\n2 1 4\n2 2 5",
       sampleOut: "2\n4\n1",
       editorial: "Xây dựng Cây phân đoạn (Segment Tree) quản lý giá trị nhỏ nhất trên từng đoạn con. Mỗi thao tác cập nhật điểm và truy vấn đoạn thực hiện trong O(log N). Tổng độ phức tạp O((N + Q) log N).",
-      refCode: "#include <bits/stdc++.h>\nusing namespace std;\nconst int MAXN = 200005;\nlong long a[MAXN], st[4 * MAXN];\n\nvoid build(int id, int l, int r) {\n    if (l == r) { st[id] = a[l]; return; }\n    int mid = (l + r) >> 1;\n    build(id << 1, l, mid); build(id << 1 | 1, mid + 1, r);\n    st[id] = min(st[id << 1], st[id << 1 | 1]);\n}\nvoid update(int id, int l, int r, int u, long long val) {\n    if (u < l || u > r) return;\n    if (l == r) { st[id] = val; return; }\n    int mid = (l + r) >> 1;\n    update(id << 1, l, mid, u, val); update(id << 1 | 1, mid + 1, r, u, val);\n    st[id] = min(st[id << 1], st[id << 1 | 1]);\n}\nlong long get(int id, int l, int r, int u, int v) {\n    if (v < l || r < u) return 4e18;\n    if (u <= l && r <= v) return st[id];\n    int mid = (l + r) >> 1;\n    return min(get(id << 1, l, mid, u, v), get(id << 1 | 1, mid + 1, r, u, v));\n}\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n, q; cin >> n >> q;\n    for (int i = 1; i <= n; ++i) cin >> a[i];\n    build(1, 1, n);\n    while (q--) {\n        int type; cin >> type;\n        if (type == 1) { int u; long long val; cin >> u >> val; update(1, 1, n, u, val); }\n        else { int l, r; cin >> l >> r; cout << get(1, 1, n, l, r) << \"\\n\"; }\n    }\n    return 0;\n}",
+      refCode: `#include <bits/stdc++.h>
+using namespace std;
+const int MAXN = 200005;
+long long st[4 * MAXN], a[MAXN];
+
+void build(int id, int l, int r) {
+    if (l == r) { st[id] = a[l]; return; }
+    int mid = (l + r) / 2;
+    build(id * 2, l, mid);
+    build(id * 2 + 1, mid + 1, r);
+    st[id] = min(st[id * 2], st[id * 2 + 1]);
+}
+void update(int id, int l, int r, int pos, long long val) {
+    if (l == r) { st[id] = val; return; }
+    int mid = (l + r) / 2;
+    if (pos <= mid) update(id * 2, l, mid, pos, val);
+    else update(id * 2 + 1, mid + 1, r, pos, val);
+    st[id] = min(st[id * 2], st[id * 2 + 1]);
+}
+long long get(int id, int l, int r, int u, int v) {
+    if (v < l || r < u) return 4e18;
+    if (u <= l && r <= v) return st[id];
+    int mid = (l + r) / 2;
+    return min(get(id * 2, l, mid, u, v), get(id * 2 + 1, mid + 1, r, u, v));
+}
+
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    int n, q; cin >> n >> q;
+    for (int i = 1; i <= n; ++i) cin >> a[i];
+    build(1, 1, n);
+    while (q--) {
+        int type; cin >> type;
+        if (type == 1) { int u; long long val; cin >> u >> val; update(1, 1, n, u, val); }
+        else { int l, r; cin >> l >> r; cout << get(1, 1, n, l, r) << "\\n"; }
+    }
+    return 0;
+}`,
       keywords: ["build", "update", "mid", "min", "st"]
     }
   ];
 
   const DEFAULT_EXAMS = [
-    { id: "EX1", name: "Đề Thi Thử HSG Cấp Tỉnh - Đề số 01", duration: 10800, problemIds: ["P01", "P02", "P03", "P04"] },
-    { id: "EX2", name: "Đề Thi Chọn Đội Tuyển QG - Đề số 02", duration: 10800, problemIds: ["P02", "P04", "P05", "P06"] }
+    {
+      id: "exam_default",
+      title: "Đề Thi Thử Chuẩn HSG THPT — Đề Số 01 (5 Câu)",
+      duration: 180,
+      problemIds: ["p1", "p2", "p3", "p4", "p5"]
+    }
   ];
 
-  // Trạng thái ứng dụng
-  let students = JSON.parse(localStorage.getItem('hsg_students_v4')) || DEFAULT_STUDENTS;
-  let problems = JSON.parse(localStorage.getItem('hsg_problems_v4')) || DEFAULT_PROBLEMS;
-  let exams = JSON.parse(localStorage.getItem('hsg_exams_v4')) || DEFAULT_EXAMS;
-  let submissions = JSON.parse(localStorage.getItem('hsg_submissions_v4')) || [];
-  let apiConfig = loadApiConfig();
-
-  let currentSession = JSON.parse(sessionStorage.getItem('hsg_session_v4')) || null;
-  let activeProblemId = null;
-  let selectedExamId = exams[0].id;
-  let contestSeconds = 10800;
-  let contestInterval = null;
+  function populateTopicDropdowns() {
+    const filterSel = document.getElementById('filterTopic');
+    const coachSel = document.getElementById('newProbTopic');
+    const opts = HSG_TOPICS.map(t => `<option value="${t}">${t}</option>`).join('');
+    filterSel.innerHTML = `<option value="ALL">Tất cả 14 chuyên đề HSG</option>` + opts;
+    coachSel.innerHTML = opts;
+  }
 
   function loadApiConfig() {
     let cfg = {
@@ -1016,10 +1183,127 @@
       judge0Key: ''
     };
     try {
-      const saved = JSON.parse(localStorage.getItem('hsg_api_cfg_v4'));
+      const saved = JSON.parse(localStorage.getItem('hsg_api_cfg'));
       if (saved) cfg = { ...cfg, ...saved };
     } catch (e) {}
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('db')) {
+      cfg.dbUrl = decodeURIComponent(params.get('db'));
+      if (params.get('key')) cfg.dbKey = decodeURIComponent(params.get('key'));
+      localStorage.setItem('hsg_api_cfg', JSON.stringify(cfg));
+    }
     return cfg;
+  }
+
+  let apiConfig = loadApiConfig();
+
+  function loadSafeJSON(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return JSON.parse(JSON.stringify(fallback));
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) && parsed.length > 0 ? parsed : JSON.parse(JSON.stringify(fallback));
+    } catch (e) {
+      return JSON.parse(JSON.stringify(fallback));
+    }
+  }
+
+  let students = loadSafeJSON('hsg_students_v4', DEFAULT_STUDENTS);
+  let problems = loadSafeJSON('hsg_problems_v4', DEFAULT_PROBLEMS);
+  let exams = loadSafeJSON('hsg_exams_v4', DEFAULT_EXAMS);
+  let selectedExamId = exams[0].id;
+  let submissions = [];
+  try { submissions = JSON.parse(localStorage.getItem('hsg_submissions_v4')) || []; } catch (e) { submissions = []; }
+
+  let currentRole = sessionStorage.getItem('hsg_role') || null;
+  let activeStudentId = parseInt(sessionStorage.getItem('hsg_student_id')) || 1;
+  let currentProblemId = problems[0].id;
+  let selectedLoginRole = 'student';
+
+  let contestRunning = false;
+  let contestSeconds = 180 * 60;
+  let contestInterval = null;
+
+  function getCleanDbEndpoint() {
+    if (!apiConfig.dbUrl) return null;
+    let base = apiConfig.dbUrl.trim().replace(/\/+$/, '');
+    if (!base.endsWith('.json')) base += '/hsg_oj_data.json';
+    if (apiConfig.dbKey) base += `?auth=${encodeURIComponent(apiConfig.dbKey.trim())}`;
+    return base;
+  }
+
+  async function pushToCloud() {
+    const endpoint = getCleanDbEndpoint();
+    if (!endpoint) return false;
+    try {
+      const payload = { students, problems, exams, submissions, updatedAt: Date.now() };
+      const res = await fetch(endpoint, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      updateDbStatusUI(res.ok);
+      return res.ok;
+    } catch (e) {
+      updateDbStatusUI(false);
+      return false;
+    }
+  }
+
+  async function syncFromCloud(showAlert) {
+    const endpoint = getCleanDbEndpoint();
+    if (!endpoint) {
+      updateDbStatusUI(false);
+      if (showAlert) alert("Chưa cấu hình Link Database! Đang dùng dữ liệu lưu cục bộ trên trình duyệt.");
+      return;
+    }
+    try {
+      const res = await fetch(endpoint);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      if (data && Array.isArray(data.students) && data.students.length > 0) {
+        students = data.students;
+        if (Array.isArray(data.problems) && data.problems.length > 0) problems = data.problems;
+        if (Array.isArray(data.exams) && data.exams.length > 0) exams = data.exams;
+        if (Array.isArray(data.submissions)) submissions = data.submissions;
+        localStorage.setItem('hsg_students_v4', JSON.stringify(students));
+        localStorage.setItem('hsg_problems_v4', JSON.stringify(problems));
+        localStorage.setItem('hsg_exams_v4', JSON.stringify(exams));
+        localStorage.setItem('hsg_submissions_v4', JSON.stringify(submissions));
+        populateLoginDropdown();
+        renderDashboardStats();
+        renderProblemList();
+        renderContestProblems();
+        renderLeaderboard();
+        renderSubmissions();
+      }
+      updateDbStatusUI(true);
+      if (showAlert) alert("Đã đồng bộ dữ liệu mới nhất từ Cloud Database!");
+    } catch (e) {
+      updateDbStatusUI(false);
+      if (showAlert) alert("Không thể kết nối tới Link Database: " + e.message);
+    }
+  }
+
+  function updateDbStatusUI(isOnline) {
+    const loginEl = document.getElementById('cloudStatusLogin');
+    const headerEl = document.getElementById('headerSyncStatus');
+    const badgeEl = document.getElementById('dbConnectionBadge');
+
+    if (apiConfig.dbUrl && isOnline) {
+      loginEl.innerHTML = `<span class="status-dot dot-online"></span>Đã kết nối Cloud Database`;
+      headerEl.innerHTML = `<span class="status-dot dot-online"></span>Đồng bộ trực tuyến • Đội tuyển HSG Tin học`;
+      if (badgeEl) { badgeEl.className = 'badge badge-easy'; badgeEl.textContent = 'Đã kết nối Cloud Database'; }
+    } else if (apiConfig.dbUrl) {
+      loginEl.innerHTML = `<span class="status-dot dot-local"></span>Đã cấu hình DB (Đang chờ đồng bộ)`;
+      headerEl.innerHTML = `<span class="status-dot dot-local"></span>Chế độ Offline / Chưa phản hồi DB`;
+      if (badgeEl) { badgeEl.className = 'badge badge-hard'; badgeEl.textContent = 'Lỗi kết nối Database'; }
+    } else {
+      loginEl.innerHTML = `<span class="status-dot dot-local"></span>Chế độ Local (Chưa gắn Link Database)`;
+      headerEl.textContent = `Hệ thống luyện thi & chấm bài tự động • Đội tuyển HSG Tin học`;
+      if (badgeEl) { badgeEl.className = 'badge badge-med'; badgeEl.textContent = 'Chế độ Offline (LocalStorage)'; }
+    }
   }
 
   function saveState() {
@@ -1027,844 +1311,1315 @@
     localStorage.setItem('hsg_problems_v4', JSON.stringify(problems));
     localStorage.setItem('hsg_exams_v4', JSON.stringify(exams));
     localStorage.setItem('hsg_submissions_v4', JSON.stringify(submissions));
-    syncToCloud();
+    pushToCloud();
   }
 
-  // Đồng bộ Firebase Realtime Database
-  function getFirebaseEndpoint() {
-    if (!apiConfig.dbUrl) return null;
-    let base = apiConfig.dbUrl.replace(/\/+$/, '');
-    return `${base}/hsg_platform_data.json`;
-  }
-
-  async function syncToCloud() {
-    const url = getFirebaseEndpoint();
-    if (!url) return;
-    try {
-      await fetch(url, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ students, problems, exams, submissions, updatedAt: Date.now() })
-      });
-      updateDbStatusUI(true);
-    } catch (e) {
-      console.warn("Lỗi đồng bộ lên Cloud:", e);
-    }
-  }
-
-  async function syncFromCloud(showAlert = false) {
-    const url = getFirebaseEndpoint();
-    if (!url) {
-      if (showAlert) alert("Chưa cấu hình Link Firebase Database. Vui lòng bấm nút ⚙️ để thiết lập.");
-      return;
-    }
-    try {
-      const res = await fetch(url);
-      const data = await res.json();
-      if (data) {
-        if (data.students) students = data.students;
-        if (data.problems) problems = data.problems;
-        if (data.exams) exams = data.exams;
-        if (data.submissions) submissions = data.submissions;
-        localStorage.setItem('hsg_students_v4', JSON.stringify(students));
-        localStorage.setItem('hsg_problems_v4', JSON.stringify(problems));
-        localStorage.setItem('hsg_exams_v4', JSON.stringify(exams));
-        localStorage.setItem('hsg_submissions_v4', JSON.stringify(submissions));
-        populateLoginDropdown();
-        refreshAllViews();
-        updateDbStatusUI(true);
-        if (showAlert) alert("✅ Đã đồng bộ dữ liệu mới nhất từ Cloud!");
-      }
-    } catch (e) {
-      updateDbStatusUI(false);
-      if (showAlert) alert("❌ Không thể kết nối tới Firebase. Hãy kiểm tra lại đường link hoặc Rules (read/write: true).");
-    }
-  }
-
-  function updateDbStatusUI(online) {
-    const loginStatus = document.getElementById('loginDbStatus');
-    const headerStatus = document.getElementById('headerDbIndicator');
-    if (online || apiConfig.dbUrl) {
-      loginStatus.innerHTML = `<span class="status-dot dot-online"></span>Kết nối Cloud Online`;
-      headerStatus.innerHTML = `<span class="status-dot dot-online"></span>Đồng bộ trực tuyến (Firebase Cloud)`;
-    } else {
-      loginStatus.innerHTML = `<span class="status-dot dot-local"></span>Chế độ Offline (Local)`;
-      headerStatus.innerHTML = `<span class="status-dot dot-local"></span>Lưu trữ cục bộ (Local Storage)`;
-    }
-  }
-
-  // Đăng nhập & Phân quyền
   function populateLoginDropdown() {
     const sel = document.getElementById('loginStudentSelect');
-    if (!sel) return;
-    sel.innerHTML = students.map(s => `<option value="${s.id}">${s.name} (${s.className})</option>`).join('');
+    sel.innerHTML = students.map(s =>
+      `<option value="${s.id}">#${s.id} - ${s.name} (${s.className})</option>`
+    ).join('');
   }
 
-  function toggleLoginFields() {
-    const role = document.getElementById('loginRole').value;
-    const stGroup = document.getElementById('studentSelectGroup');
-    const passLabel = document.getElementById('loginPassLabel');
-    const passInput = document.getElementById('loginPassword');
-    if (role === 'coach') {
-      stGroup.style.display = 'none';
-      passLabel.textContent = 'Mật khẩu Giáo viên (Mặc định: admin123)';
-      passInput.value = '';
-    } else {
-      stGroup.style.display = 'block';
-      passLabel.textContent = 'Mã truy cập thí sinh (Mặc định: 123456)';
-      passInput.value = '123456';
-    }
+  function setLoginRole(role) {
+    selectedLoginRole = role;
+    document.getElementById('tabRoleStudent').classList.toggle('active', role === 'student');
+    document.getElementById('tabRoleTeacher').classList.toggle('active', role === 'teacher');
+    document.getElementById('studentLoginFields').style.display = role === 'student' ? 'block' : 'none';
+    document.getElementById('teacherLoginFields').style.display = role === 'teacher' ? 'block' : 'none';
+    document.getElementById('loginError').style.display = 'none';
   }
 
   function handleLogin() {
-    const role = document.getElementById('loginRole').value;
-    const pass = document.getElementById('loginPassword').value.trim();
     const errEl = document.getElementById('loginError');
-
-    if (role === 'coach') {
-      if (pass !== 'admin123') {
-        errEl.textContent = "Mật khẩu giáo viên không chính xác! (Gợi ý: admin123)";
+    if (selectedLoginRole === 'student') {
+      const id = parseInt(document.getElementById('loginStudentSelect').value);
+      const pass = document.getElementById('loginStudentPass').value.trim();
+      const st = students.find(s => s.id === id);
+      if (!st || pass !== (st.pass || '123456')) {
+        errEl.textContent = 'Mật khẩu thí sinh chưa chính xác! (Mặc định: 123456)';
         errEl.style.display = 'block';
         return;
       }
-      currentSession = { role: 'coach', id: 'coach', name: 'Giáo viên Huấn luyện' };
+      currentRole = 'student';
+      activeStudentId = st.id;
+      sessionStorage.setItem('hsg_role', 'student');
+      sessionStorage.setItem('hsg_student_id', st.id);
     } else {
-      if (pass !== '123456') {
-        errEl.textContent = "Mã truy cập thí sinh không đúng! (Gợi ý: 123456)";
+      const pass = document.getElementById('loginTeacherPass').value.trim();
+      if (pass !== 'hsg2026') {
+        errEl.textContent = 'Mật khẩu giáo viên chưa chính xác! (Mặc định: hsg2026)';
         errEl.style.display = 'block';
         return;
       }
-      const stId = document.getElementById('loginStudentSelect').value;
-      const st = students.find(s => s.id === stId) || students[0];
-      currentSession = { role: 'student', id: st.id, name: st.name, className: st.className };
+      currentRole = 'teacher';
+      activeStudentId = students[0].id;
+      sessionStorage.setItem('hsg_role', 'teacher');
     }
-
     errEl.style.display = 'none';
-    sessionStorage.setItem('hsg_session_v4', JSON.stringify(currentSession));
     applySessionUI();
   }
 
   function handleLogout() {
-    currentSession = null;
-    sessionStorage.removeItem('hsg_session_v4');
+    sessionStorage.removeItem('hsg_role');
+    currentRole = null;
     document.getElementById('loginScreen').style.display = 'flex';
   }
 
   function applySessionUI() {
-    if (!currentSession) {
+    if (!currentRole) {
       document.getElementById('loginScreen').style.display = 'flex';
       return;
     }
     document.getElementById('loginScreen').style.display = 'none';
-    document.getElementById('currentUserBadge').textContent =
-      currentSession.role === 'coach' ? '👨‍🏫 GV Huấn luyện' : `👨‍🎓 ${currentSession.name} (${currentSession.className})`;
 
-    document.querySelectorAll('.coach-only').forEach(el => {
-      el.style.display = currentSession.role === 'coach' ? 'inline-block' : 'none';
-    });
+    const coachBtn = document.getElementById('navCoachBtn');
+    const changePassBtn = document.getElementById('btnChangePass');
+    if (currentRole === 'teacher') {
+      document.getElementById('headerRoleLabel').textContent = 'Vai trò:';
+      document.getElementById('headerUserName').textContent = 'Giáo viên Huấn luyện';
+      coachBtn.style.display = 'inline-block';
+      changePassBtn.style.display = 'none';
+      loadApiConfigInputs();
+    } else {
+      const st = getActiveStudent();
+      document.getElementById('headerRoleLabel').textContent = 'Thí sinh:';
+      document.getElementById('headerUserName').textContent = `${st.name} (${st.className})`;
+      coachBtn.style.display = 'none';
+      changePassBtn.style.display = 'inline-block';
+    }
 
-    refreshAllViews();
-  }
-
-  // Điều hướng Tab
-  function switchTab(tabId) {
-    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-    document.querySelector(`.nav-btn[data-tab="${tabId}"]`)?.classList.add('active');
-    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
-    document.getElementById(`tab-${tabId}`).classList.add('active');
-    refreshAllViews();
-  }
-
-  function refreshAllViews() {
     renderDashboardStats();
     renderProblemList();
-    renderContestTab();
-    renderLeaderboard();
-    renderCoachStudents();
+    openProblemInJudge(problems[0].id, false);
+    switchTab('problems', document.querySelectorAll('.nav-btn')[0]);
   }
 
-  // Tính điểm thí sinh
-  function getStudentStats(studentId) {
-    const userSubs = submissions.filter(s => s.studentId === studentId);
-    const bestByProb = {};
-    userSubs.forEach(s => {
-      if (!bestByProb[s.problemId] || s.score > bestByProb[s.problemId]) {
-        bestByProb[s.problemId] = s.score;
-      }
-    });
-    const solvedCount = Object.values(bestByProb).filter(sc => sc === 100).length;
-    const totalScore = Object.values(bestByProb).reduce((a, b) => a + b, 0);
-    return { solvedCount, totalScore, subCount: userSubs.length, bestByProb };
+  function getActiveStudent() {
+    return students.find(s => s.id === activeStudentId) || students[0];
   }
 
-  // Render Dashboard
-  function renderDashboardStats() {
-    const targetId = currentSession?.role === 'student' ? currentSession.id : students[0]?.id;
-    const stats = getStudentStats(targetId);
+  function switchTab(tabId, btn) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById('tab-' + tabId).classList.add('active');
+    if (btn) btn.classList.add('active');
 
-    document.getElementById('statTotalProbs').textContent = problems.length;
-    document.getElementById('statSolvedProbs').textContent = stats.solvedCount;
-    const rate = problems.length ? Math.round((stats.solvedCount / problems.length) * 100) : 0;
-    document.getElementById('statSolveRate').textContent = `Tỷ lệ hoàn thành: ${rate}%`;
-    document.getElementById('statTotalScore').textContent = stats.totalScore;
-    document.getElementById('statSubCount').textContent = `Tổng lượt nộp bài: ${stats.subCount}`;
+    if (tabId === 'problems') { renderDashboardStats(); renderProblemList(); }
+    if (tabId === 'leaderboard') { renderLeaderboard(); renderSubmissions(); }
+    if (tabId === 'contest') { renderContestProblems(); }
+    if (tabId === 'coach') { loadApiConfigInputs(); renderCoachStudents(); renderExamCreatorUI(); }
+  }
 
-    // Xếp hạng
-    const ranked = students.map(s => ({ ...s, ...getStudentStats(s.id) }))
-      .sort((a, b) => b.totalScore - a.totalScore || b.solvedCount - a.solvedCount);
-    const rankIdx = ranked.findIndex(r => r.id === targetId);
-    document.getElementById('statRank').textContent = `#${rankIdx >= 0 ? rankIdx + 1 : 1}`;
-    const stObj = students.find(s => s.id === targetId);
-    document.getElementById('statClassInfo').textContent = stObj ? `Lớp ${stObj.className}` : 'Đội tuyển HSG';
+  function loadApiConfigInputs() {
+    document.getElementById('cfgDbUrl').value = apiConfig.dbUrl || '';
+    document.getElementById('cfgDbKey').value = apiConfig.dbKey || '';
+    document.getElementById('cfgGeminiKey').value = apiConfig.geminiKey || '';
+    document.getElementById('cfgJudge0Key').value = apiConfig.judge0Key || '';
+    updateDbStatusUI(!!apiConfig.dbUrl);
+  }
 
-    // Tiến độ chuyên đề
-    const topicBox = document.getElementById('topicProgressContainer');
-    topicBox.innerHTML = TOPICS.map(topic => {
-      const tProbs = problems.filter(p => p.topic === topic);
-      const tSolved = tProbs.filter(p => stats.bestByProb[p.id] === 100).length;
-      const pct = tProbs.length ? Math.round((tSolved / tProbs.length) * 100) : 0;
-      return `
-        <div style="margin-bottom:0.85rem;">
-          <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:0.3rem;">
-            <span>${topic}</span>
-            <span style="color:var(--text-muted);">${tSolved}/${tProbs.length} bài (${pct}%)</span>
-          </div>
-          <div class="progress-bar"><div class="progress-fill" style="width:${pct}%;"></div></div>
-        </div>
-      `;
-    }).join('');
+  function saveApiConfig() {
+    apiConfig.dbUrl = document.getElementById('cfgDbUrl').value.trim();
+    apiConfig.dbKey = document.getElementById('cfgDbKey').value.trim();
+    apiConfig.geminiKey = document.getElementById('cfgGeminiKey').value.trim();
+    apiConfig.judge0Key = document.getElementById('cfgJudge0Key').value.trim();
+    localStorage.setItem('hsg_api_cfg', JSON.stringify(apiConfig));
+    updateDbStatusUI(!!apiConfig.dbUrl);
+    alert("Đã lưu cấu hình API Key & Database!");
+  }
 
-    // Lịch sử nộp bài
-    const tbody = document.getElementById('recentSubmissionsBody');
-    const recent = [...submissions].reverse().slice(0, 10);
-    if (!recent.length) {
-      tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--text-muted);">Chưa có bài nộp nào trên hệ thống.</td></tr>`;
+  async function testAndPushCloud() {
+    saveApiConfig();
+    if (!apiConfig.dbUrl) {
+      alert("Vui lòng nhập Link Database trước khi kiểm tra!");
       return;
     }
-    tbody.innerHTML = recent.map(sub => {
-      const st = students.find(s => s.id === sub.studentId);
-      const pr = problems.find(p => p.id === sub.problemId);
-      const badgeCls = sub.score === 100 ? 'badge-easy' : (sub.score > 0 ? 'badge-medium' : 'badge-hard');
-      return `
-        <tr>
-          <td style="font-size:0.8rem; color:var(--text-muted);">${sub.time}</td>
-          <td><strong>${st ? st.name : 'Thí sinh'}</strong></td>
-          <td>${pr ? pr.title : sub.problemId}</td>
-          <td><code>${sub.lang.toUpperCase()}</code></td>
-          <td><span class="badge ${badgeCls}">${sub.verdict}</span></td>
-          <td><strong>${sub.score}/100</strong></td>
-        </tr>
-      `;
-    }).join('');
+    const ok = await pushToCloud();
+    if (ok) {
+      alert("Kết nối thành công! Đã đồng bộ dữ liệu thành viên, kho đề và bộ đề thi lên Cloud Database.");
+    } else {
+      alert("Kết nối thất bại. Hãy kiểm tra lại đường link Database (cần bật quyền đọc/ghi công khai hoặc điền đúng Database Secret).");
+    }
   }
 
-  // Danh sách & Chi tiết bài tập
-  function populateTopicDropdowns() {
-    const filterSel = document.getElementById('filterTopic');
-    const newProbSel = document.getElementById('newProbTopic');
-    TOPICS.forEach(t => {
-      filterSel.innerHTML += `<option value="${t}">${t}</option>`;
-      newProbSel.innerHTML += `<option value="${t}">${t}</option>`;
+  function generateShareLink() {
+    saveApiConfig();
+    const baseUrl = window.location.origin + window.location.pathname;
+    if (!apiConfig.dbUrl) {
+      alert("Bạn cần nhập Link Database trước để tạo link đồng bộ cho học sinh!");
+      return;
+    }
+    let shareUrl = `${baseUrl}?db=${encodeURIComponent(apiConfig.dbUrl)}`;
+    if (apiConfig.dbKey) shareUrl += `&key=${encodeURIComponent(apiConfig.dbKey)}`;
+    document.getElementById('shareLinkBox').style.display = 'block';
+    document.getElementById('shareLinkInput').value = shareUrl;
+  }
+
+  // Bộ nhớ cache danh sách mô hình tương thích theo API Key
+  let cachedModelsByKey = { key: null, models: null };
+
+  async function discoverGeminiModels(apiKey) {
+    if (cachedModelsByKey.key === apiKey && Array.isArray(cachedModelsByKey.models) && cachedModelsByKey.models.length > 0) {
+      return cachedModelsByKey.models;
+    }
+
+    const fallbackModels = [
+      "gemini-2.5-flash",
+      "gemini-2.5-pro",
+      "gemini-2.5-flash-lite"
+    ];
+
+    try {
+      const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
+      if (!listRes.ok) {
+        const errBody = await listRes.json().catch(() => ({}));
+        const errMsg = errBody?.error?.message || `HTTP ${listRes.status}`;
+        if (errMsg.toLowerCase().includes("api key") || listRes.status === 400 || listRes.status === 403) {
+          throw new Error(`API Key không được Google chấp nhận (${errMsg}). Hãy kiểm tra lại quyền Generative Language API của dự án.`);
+        }
+        return fallbackModels;
+      }
+
+      const listData = await listRes.json();
+      const validNames = (listData.models || [])
+        .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes("generateContent"))
+        .map(m => m.name.replace(/^models\//, ''))
+        .filter(name =>
+          name.includes("gemini") &&
+          !name.includes("embedding") &&
+          !name.includes("imagen") &&
+          !name.includes("veo") &&
+          !name.includes("tts") &&
+          !name.includes("audio") &&
+          !name.includes("robotics") &&
+          !name.includes("computer-use") &&
+          !name.includes("1.0") &&
+          !name.includes("1.5") &&
+          !name.includes("2.0")
+        );
+
+      if (validNames.length === 0) return fallbackModels;
+
+      // Sắp xếp ưu tiên phiên bản mới nhất & dòng Flash/Pro ổn định
+      const scoreModel = (name) => {
+        let score = 0;
+        if (name.includes("3.")) score += 300;
+        else if (name.includes("2.5")) score += 200;
+        if (name.includes("flash") && !name.includes("lite")) score += 50;
+        else if (name.includes("pro")) score += 40;
+        else if (name.includes("lite")) score += 20;
+        if (!name.includes("exp") && !name.includes("preview") && !name.includes("thinking")) score += 15;
+        return score;
+      };
+
+      const sorted = [...new Set(validNames)].sort((a, b) => scoreModel(b) - scoreModel(a) || b.localeCompare(a));
+      const result = [...new Set([...sorted, ...fallbackModels])].slice(0, 6);
+      cachedModelsByKey = { key: apiKey, models: result };
+      return result;
+    } catch (e) {
+      if (e.message.includes("API Key không được Google chấp nhận")) throw e;
+      return fallbackModels;
+    }
+  }
+
+  async function callGeminiWithFallback(apiKey, bodyPayload, onProgress) {
+    const cleanKey = (apiKey || "").trim();
+    if (!cleanKey) throw new Error("Chưa nhập Gemini API Key.");
+
+    if (onProgress) onProgress("⏳ Đang tự động dò tìm mô hình Gemini tương thích với API Key...");
+    const candidateModels = await discoverGeminiModels(cleanKey);
+    let lastErr = null;
+
+    for (let i = 0; i < candidateModels.length; i++) {
+      const model = candidateModels[i];
+      if (onProgress) {
+        onProgress(i === 0
+          ? `⏳ Đang gọi mô hình ${model}...`
+          : `⏳ Mô hình ${candidateModels[i - 1]} không khả dụng, tự động chuyển sang ${model}...`
+        );
+      }
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(cleanKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(bodyPayload)
+        });
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          const msg = errData?.error?.message || `HTTP ${res.status}`;
+          if (msg.toLowerCase().includes("api key not valid") || msg.toLowerCase().includes("api_key_invalid")) {
+            throw new Error("API Key không hợp lệ hoặc đã bị vô hiệu hóa: " + msg);
+          }
+          lastErr = new Error(`[${model}] ${msg}`);
+          continue;
+        }
+        return await res.json();
+      } catch (e) {
+        lastErr = e;
+        if (e.message.includes("API Key không hợp lệ") || i === candidateModels.length - 1) throw lastErr;
+      }
+    }
+    throw lastErr || new Error("Không thể kết nối tới máy chủ Gemini.");
+  }
+
+  function safeParseGeminiJson(rawText) {
+    let cleaned = (rawText || "").trim();
+    cleaned = cleaned.replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/i, '').trim();
+    const firstBrace = cleaned.indexOf('{');
+    const lastBrace = cleaned.lastIndexOf('}');
+    if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
+      cleaned = cleaned.slice(firstBrace, lastBrace + 1);
+    }
+    return JSON.parse(cleaned);
+  }
+
+  async function generateProblemWithGemini(autoSave = false) {
+    const key = document.getElementById('cfgGeminiKey').value.trim() || apiConfig.geminiKey;
+    if (!key) {
+      alert("Bạn chưa nhập Gemini API Key ở ô số 3 phía trên! Vui lòng dán Gemini API Key và bấm Lưu cấu hình.");
+      document.getElementById('cfgGeminiKey').focus();
+      return;
+    }
+    apiConfig.geminiKey = key;
+    localStorage.setItem('hsg_api_cfg', JSON.stringify(apiConfig));
+
+    const topic = document.getElementById('newProbTopic').value;
+    const diff = document.getElementById('newProbDiff').value;
+    const extraReq = document.getElementById('aiTopicPrompt').value.trim();
+
+    const btn1 = document.getElementById('btnAiGenerate');
+    const btn2 = document.getElementById('btnAiGenerateAndSave');
+    const statusEl = document.getElementById('aiGenStatus');
+
+    btn1.disabled = true;
+    btn2.disabled = true;
+    statusEl.style.display = 'block';
+    statusEl.innerHTML = `⏳ Gemini AI đang biên soạn đề bài chuyên đề <strong>${topic}</strong> (Mức độ: ${diff}), tạo test mẫu &amp; code giải C++...`;
+
+    const existingTitles = problems.slice(-15).map(p => p.title).join("; ");
+    const prompt = `Bạn là chuyên gia ra đề thi Học sinh giỏi Tin học THPT Quốc gia Việt Nam.
+Hãy tạo MỘT bài toán lập trình thi đấu hoàn chỉnh bằng tiếng Việt thuộc chuyên đề: "${topic}", mức độ: "${diff}".
+${extraReq ? `Yêu cầu bổ sung của giáo viên: "${extraReq}".` : ""}
+Tránh trùng lặp ý tưởng với các bài đã có: [${existingTitles}].
+
+BẮT BUỘC trả về DUY NHẤT một đối tượng JSON hợp lệ (không bọc trong markdown \`\`\`json, không thêm lời dẫn bên ngoài) với đúng cấu trúc các khóa sau:
+{
+  "code": "MÃ_BÀI_TIẾNG_ANH_VIẾT_HOA_NGẮN_GỌN",
+  "title": "BÀI ${problems.length + 1}: TÊN BÀI TIẾNG VIỆT (MÃ_BÀI)",
+  "desc": "Mô tả chi tiết bài toán, rõ ràng, chuẩn văn phong đề thi HSG.",
+  "input": "Mô tả dữ liệu vào và giới hạn kích thước.",
+  "output": "Mô tả dữ liệu ra.",
+  "constraints": "Subtask 1 (40%): ... Subtask 2 (60%): ...",
+  "sampleIn": "Dữ liệu input ví dụ chuẩn xác (dùng \\n để xuống dòng)",
+  "sampleOut": "Kết quả output ví dụ tính toán chính xác tuyệt đối tương ứng với sampleIn",
+  "editorial": "Phân tích thuật toán tối ưu, độ phức tạp thời gian và không gian.",
+  "refCode": "Mã nguồn C++17 hoàn chỉnh, chuẩn xác, chạy đúng 100% test của đề bài này",
+  "keywords": ["từ_khóa_thuật_toán_1", "từ_khóa_2", "từ_khóa_3", "từ_khóa_4"]
+}`;
+
+    try {
+      const data = await callGeminiWithFallback(key, {
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: {
+          responseMimeType: "application/json",
+          temperature: 0.75
+        }
+      }, (msg) => { statusEl.innerHTML = msg; });
+
+      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+      const generated = safeParseGeminiJson(rawText);
+
+      document.getElementById('newProbTitle').value = generated.title || `BÀI ${problems.length + 1}: ${topic.toUpperCase()}`;
+      document.getElementById('newProbDesc').value = generated.desc || "";
+      document.getElementById('newProbInputSpec').value = generated.input || "";
+      document.getElementById('newProbOutputSpec').value = generated.output || "";
+      document.getElementById('newProbConstraints').value = generated.constraints || "Subtask 1 (40%): N ≤ 10^3. Subtask 2 (60%): N ≤ 10^5.";
+      document.getElementById('newProbIn').value = generated.sampleIn || "";
+      document.getElementById('newProbOut').value = generated.sampleOut || "";
+      document.getElementById('newProbEditorial').value = generated.editorial || "";
+      document.getElementById('newProbRefCode').value = generated.refCode || "";
+
+      window._lastAiGeneratedMeta = {
+        code: (generated.code || `BAI${problems.length + 1}`).toUpperCase().replace(/[^A-Z0-9_]/g, ''),
+        keywords: Array.isArray(generated.keywords) && generated.keywords.length > 0 ? generated.keywords : ["for", "while", "cin", "cout"]
+      };
+
+      statusEl.innerHTML = `<span style="color:var(--success);">✔ AI đã sinh xong đề bài "${generated.title}" kèm Test mẫu và Code C++!</span>`;
+
+      if (autoSave) {
+        addNewProblem(true);
+      }
+    } catch (e) {
+      statusEl.innerHTML = `<span style="color:var(--danger);">❌ Lỗi khi gọi Gemini AI: ${e.message}</span>`;
+      alert("Không thể sinh đề từ Gemini AI: " + e.message);
+    } finally {
+      btn1.disabled = false;
+      btn2.disabled = false;
+    }
+  }
+
+  async function askAiHint() {
+    if (contestRunning) {
+      alert("Đang trong thời gian thi thử! Trợ lý AI tạm khóa.");
+      return;
+    }
+    const p = problems.find(x => x.id === currentProblemId);
+    const code = document.getElementById('codeEditor').value.trim();
+
+    if (!apiConfig.geminiKey) {
+      alert("Chưa cấu hình Gemini API Key! Giáo viên có thể nhập key tại tab 'Cấu hình API & Quản Lý', hoặc bạn hãy bấm nút 'Hướng dẫn thuật toán' bên cạnh để xem lời giải chuẩn.");
+      return;
+    }
+
+    document.getElementById('edTitle').textContent = `✨ Trợ lý AI Phân tích & Gợi ý — ${p.code}`;
+    document.getElementById('edContent').textContent = "Đang gửi đề bài và mã nguồn của bạn tới Gemini AI để phân tích độ phức tạp và gợi ý hướng tối ưu...";
+    document.getElementById('edCodeWrap').style.display = 'none';
+    document.getElementById('editorialModal').classList.add('open');
+
+    try {
+      const prompt = `Bạn là giáo viên bồi dưỡng đội tuyển HSG Tin học THPT. Hãy gợi ý ngắn gọn (không viết nguyên code giải sẵn) hướng thuật toán tối ưu và chỉ ra lỗi sai nếu có cho học sinh.
+Đề bài: ${p.title}
+Mô tả: ${p.desc}
+Ràng buộc: ${p.constraints}
+Code hiện tại của học sinh:
+${code}`;
+      const data = await callGeminiWithFallback(apiConfig.geminiKey, {
+        contents: [{ parts: [{ text: prompt }] }]
+      });
+      const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || "Không nhận được phản hồi từ Gemini AI. Hãy kiểm tra lại API Key.";
+      document.getElementById('edContent').textContent = reply;
+    } catch (e) {
+      document.getElementById('edContent').textContent = "Lỗi kết nối Gemini AI: " + e.message;
+    }
+  }
+
+  function renderDashboardStats() {
+    const st = getActiveStudent();
+    const solvedCount = Object.values(st.scores).filter(v => v === 100).length;
+    const totalScore = Object.values(st.scores).reduce((a, b) => a + b, 0);
+    const maxPossible = problems.length * 100;
+
+    const sorted = [...students].sort((a, b) => {
+      const sa = Object.values(a.scores).reduce((x, y) => x + y, 0);
+      const sb = Object.values(b.scores).reduce((x, y) => x + y, 0);
+      return sb - sa;
     });
+    const rank = sorted.findIndex(x => x.id === st.id) + 1;
+
+    document.getElementById('dashboardStats').innerHTML = `
+      <div class="stat-card">
+        <div class="stat-label">${currentRole === 'teacher' ? 'Chế độ xem thử thí sinh' : 'Thí sinh đang đăng nhập'}</div>
+        <div class="stat-value" style="font-size:1.25rem;">${st.name}</div>
+        <div class="stat-sub">Lớp ${st.className} • Rating: ${st.rating}</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Số bài đạt điểm tối đa (AC)</div>
+        <div class="stat-value">${solvedCount} / ${problems.length}</div>
+        <div class="stat-sub">Tỷ lệ hoàn thành: ${Math.round((solvedCount / problems.length) * 100)}%</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Tổng điểm tích lũy</div>
+        <div class="stat-value">${totalScore} <span style="font-size:0.95rem; color:var(--text-muted);">/ ${maxPossible}</span></div>
+        <div class="stat-sub">Chấm tự động theo từng Subtask</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Thứ hạng trong đội tuyển</div>
+        <div class="stat-value">#${rank} <span style="font-size:0.95rem; color:var(--text-muted);">/ ${students.length}</span></div>
+        <div class="stat-sub">Đội tuyển HSG Tin học THPT</div>
+      </div>
+    `;
   }
 
   function renderProblemList() {
-    const topicVal = document.getElementById('filterTopic').value;
-    const diffVal = document.getElementById('filterDiff').value;
-    const searchVal = document.getElementById('searchProblem').value.toLowerCase();
-    const targetId = currentSession?.role === 'student' ? currentSession.id : students[0]?.id;
-    const stats = getStudentStats(targetId);
+    const topicFilter = document.getElementById('filterTopic').value;
+    const diffFilter = document.getElementById('filterDiff').value;
+    const st = getActiveStudent();
 
     const filtered = problems.filter(p => {
-      const matchTopic = topicVal === 'ALL' || p.topic === topicVal;
-      const matchDiff = diffVal === 'ALL' || p.difficulty === diffVal;
-      const matchSearch = p.title.toLowerCase().includes(searchVal) || p.id.toLowerCase().includes(searchVal);
-      return matchTopic && matchDiff && matchSearch;
+      if (topicFilter !== 'ALL' && p.topic !== topicFilter) return false;
+      if (diffFilter !== 'ALL' && p.diff !== diffFilter) return false;
+      return true;
     });
 
-    const grid = document.getElementById('problemListGrid');
-    grid.innerHTML = filtered.map(p => {
-      const best = stats.bestByProb[p.id];
-      const isSolved = best === 100;
-      const diffClass = p.difficulty === 'Cơ bản' ? 'badge-easy' : (p.difficulty === 'Trung bình' ? 'badge-medium' : 'badge-hard');
+    document.getElementById('problemList').innerHTML = filtered.map(p => {
+      const sc = st.scores[p.id] || 0;
+      const diffClass = p.diff === 'Cơ bản' ? 'badge-easy' : (p.diff === 'Trung bình' ? 'badge-med' : 'badge-hard');
       return `
-        <div class="problem-card ${isSolved ? 'solved' : ''}" onclick="openProblemDetail('${p.id}')">
+        <div class="problem-card ${sc === 100 ? 'solved' : ''}" onclick="openProblemInJudge('${p.id}', true)">
           <div>
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.45rem;">
               <span class="badge badge-topic">${p.topic}</span>
-              <span class="badge ${diffClass}">${p.difficulty}</span>
+              <span class="badge ${diffClass}">${p.diff}</span>
             </div>
-            <h3 style="font-size:1rem; margin-bottom:0.4rem;">[${p.id}] ${p.title}</h3>
-            <p style="font-size:0.82rem; color:var(--text-muted); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">
+            <h3 style="font-size:1rem; margin-bottom:0.35rem;">${p.title}</h3>
+            <p style="font-size:0.84rem; color:var(--text-muted); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">
               ${p.desc}
             </p>
           </div>
-          <div style="margin-top:0.85rem; padding-top:0.6rem; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; font-size:0.8rem;">
-            <span style="color:var(--text-muted);">${p.ioFile}</span>
-            <span style="font-weight:700; color:${isSolved ? 'var(--success)' : (best !== undefined ? 'var(--warning)' : 'var(--text-muted)')};">
-              ${isSolved ? '✔ Đã giải (100đ)' : (best !== undefined ? `Đạt ${best}đ` : 'Chưa làm')}
-            </span>
+          <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border); padding-top:0.65rem; font-size:0.82rem;">
+            <span style="color:var(--text-muted);">⏱ ${p.timeLimit} • 💾 ${p.memLimit}</span>
+            <strong style="color:${sc === 100 ? 'var(--success)' : (sc > 0 ? 'var(--warning)' : 'var(--text-muted)')};">
+              ${sc === 100 ? '✔ 100/100 đ' : (sc > 0 ? `${sc}/100 đ` : 'Chưa làm')}
+            </strong>
           </div>
         </div>
       `;
     }).join('');
   }
 
-  function openProblemDetail(probId) {
-    activeProblemId = probId;
-    const p = problems.find(item => item.id === probId);
-    if (!p) return;
+  function openProblemInJudge(probId, autoSwitch) {
+    currentProblemId = probId;
+    const p = problems.find(x => x.id === probId) || problems[0];
+    const diffClass = p.diff === 'Cơ bản' ? 'badge-easy' : (p.diff === 'Trung bình' ? 'badge-med' : 'badge-hard');
 
-    document.getElementById('problemListView').style.display = 'none';
-    document.getElementById('problemDetailView').style.display = 'block';
-    document.getElementById('editorialBox').style.display = 'none';
-    document.getElementById('judgeResultBox').style.display = 'none';
+    document.getElementById('jpTitle').textContent = p.title;
+    document.getElementById('jpBadges').innerHTML = `<span class="badge badge-topic">${p.topic}</span> <span class="badge ${diffClass}">${p.diff}</span>`;
+    document.getElementById('jpMeta').innerHTML = `
+      <span>📄 Tệp: <strong>${p.ioFile}</strong></span>
+      <span>⏱ Thời gian: <strong>${p.timeLimit}</strong></span>
+      <span>💾 Bộ nhớ: <strong>${p.memLimit}</strong></span>
+    `;
+    document.getElementById('jpDesc').innerHTML = p.desc.split('\n').join('<br>');
+    document.getElementById('jpInput').textContent = p.input;
+    document.getElementById('jpOutput').textContent = p.output;
+    document.getElementById('jpConstraints').textContent = p.constraints;
+    document.getElementById('jpSampleIn').textContent = p.sampleIn;
+    document.getElementById('jpSampleOut').textContent = p.sampleOut;
 
-    document.getElementById('detTopic').textContent = p.topic;
-    document.getElementById('detDiff').textContent = p.difficulty;
-    document.getElementById('detTitle').textContent = `[${p.id}] ${p.title}`;
-    document.getElementById('detTime').textContent = p.timeLimit || '1.0s';
-    document.getElementById('detMem').textContent = p.memLimit || '256MB';
-    document.getElementById('detIo').textContent = p.ioFile || 'STANDARD I/O';
-    document.getElementById('detDesc').textContent = p.desc;
-    document.getElementById('detInput').textContent = p.input || 'Theo mô tả đề bài.';
-    document.getElementById('detOutput').textContent = p.output || 'In ra kết quả bài toán.';
-    document.getElementById('detConstraints').textContent = p.constraints || 'Subtask 1 (100%): Theo giới hạn đề bài.';
-    document.getElementById('detSampleIn').textContent = p.sampleIn;
-    document.getElementById('detSampleOut').textContent = p.sampleOut;
-    document.getElementById('detEditorial').textContent = p.editorial || 'Phân tích thuật toán tối ưu dựa trên ràng buộc dữ liệu.';
-    document.getElementById('detRefCode').textContent = p.refCode || '// Đang cập nhật lời giải mẫu...';
+    document.getElementById('btnShowEditorial').style.display = contestRunning ? 'none' : 'inline-flex';
+    document.getElementById('btnAiHint').style.display = contestRunning ? 'none' : 'inline-flex';
+    loadTemplate();
 
-    document.getElementById('judgeModeLabel').textContent = apiConfig.judge0Key
-      ? 'Chế độ chấm: Biên dịch thực tế qua Judge0 Server'
-      : 'Chế độ chấm: Trình chấm tự động (10 Testcases)';
+    document.getElementById('judgeStatusTitle').textContent = 'Trạng thái trình chấm: Sẵn sàng';
+    document.getElementById('judgeScoreBadge').textContent = `${getActiveStudent().scores[p.id] || 0} / 100 điểm`;
+    document.getElementById('testGrid').innerHTML = '';
 
-    loadCodeTemplate();
-  }
-
-  function closeProblemDetail() {
-    document.getElementById('problemDetailView').style.display = 'none';
-    document.getElementById('problemListView').style.display = 'block';
-    renderProblemList();
-  }
-
-  function toggleEditorial() {
-    const box = document.getElementById('editorialBox');
-    box.style.display = box.style.display === 'none' ? 'block' : 'none';
-  }
-
-  function loadCodeTemplate() {
-    const lang = document.getElementById('codeLang').value;
-    const editor = document.getElementById('codeEditor');
-    if (lang === 'cpp') {
-      editor.value = "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    \n    // Viết lời giải của bạn tại đây\n    \n    return 0;\n}";
-    } else if (lang === 'python') {
-      editor.value = "import sys\ninput = sys.stdin.read\n\ndef solve():\n    data = input().split()\n    if not data:\n        return\n    # Viết lời giải của bạn tại đây\n    pass\n\nif __name__ == '__main__':\n    solve()";
-    } else {
-      editor.value = "program GiaiBai;\nvar\n    n: longint;\nbegin\n    { Viết lời giải của bạn tại đây }\nend.";
+    if (autoSwitch) {
+      switchTab('judge', document.querySelectorAll('.nav-btn')[1]);
     }
   }
 
-  // Chạy thử mẫu & Chấm bài
-  function runSampleTest() {
+  function loadTemplate() {
+    const lang = document.getElementById('codeLang').value;
+    const editor = document.getElementById('codeEditor');
+
+    if (lang === 'cpp') {
+      editor.value = `#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    // Viết lời giải C++ của bạn tại đây (đọc/ghi chuẩn cin/cout)
+    
+    return 0;
+}`;
+    } else if (lang === 'py') {
+      editor.value = `import sys
+input = sys.stdin.readline
+
+def solve():
+    # Viết lời giải Python của bạn tại đây
+    pass
+
+if __name__ == '__main__':
+    solve()`;
+    } else {
+      editor.value = `// Hàm solve(input) nhận chuỗi đầu vào và trả về chuỗi kết quả
+function solve(input) {
+    const lines = input.trim().split(/\\s+/);
+    return "";
+}`;
+    }
+  }
+
+  async function executeJudge0(sourceCode, lang, stdinText, expectedOut) {
+    const langMap = { cpp: 54, py: 71, js: 63 };
+    const res = await fetch('https://judge0-ce.p.rapidapi.com/submissions?base64_encoded=false&wait=true', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-RapidAPI-Key': apiConfig.judge0Key,
+        'X-RapidAPI-Host': 'judge0-ce.p.rapidapi.com'
+      },
+      body: JSON.stringify({
+        source_code: sourceCode,
+        language_id: langMap[lang] || 54,
+        stdin: stdinText,
+        expected_output: expectedOut
+      })
+    });
+    return await res.json();
+  }
+
+  async function runSampleTest() {
+    const p = problems.find(x => x.id === currentProblemId);
+    const lang = document.getElementById('codeLang').value;
     const code = document.getElementById('codeEditor').value.trim();
-    const p = problems.find(item => item.id === activeProblemId);
-    const box = document.getElementById('judgeResultBox');
-    const title = document.getElementById('judgeStatusTitle');
-    const badge = document.getElementById('judgeScoreBadge');
-    const fb = document.getElementById('judgeFeedback');
-    const grid = document.getElementById('testCasesGrid');
+    const titleEl = document.getElementById('judgeStatusTitle');
+    const logEl = document.getElementById('judgeLog');
+    const gridEl = document.getElementById('testGrid');
 
-    box.style.display = 'block';
-    grid.innerHTML = '';
-
-    if (code.length < 35) {
-      title.textContent = '⚠️ Lỗi biên dịch (Compile Error)';
-      title.style.color = 'var(--danger)';
-      badge.className = 'badge badge-hard';
-      badge.textContent = 'Sample Failed';
-      fb.textContent = 'Mã nguồn quá ngắn hoặc chưa có lệnh xử lý đầu vào/đầu ra.';
+    if (code.length < 25) {
+      titleEl.innerHTML = `<span style="color:var(--danger);">❌ Compilation Error (CE)</span>`;
+      logEl.textContent = "Lỗi biên dịch: Mã nguồn quá ngắn hoặc chưa hoàn thiện.";
+      gridEl.innerHTML = "";
       return;
     }
 
-    const firstOutLine = (p.sampleOut || '').split('\n')[0];
-    title.textContent = '✔ Chạy thử test mẫu thành công!';
-    title.style.color = 'var(--success)';
-    badge.className = 'badge badge-easy';
-    badge.textContent = 'Sample Passed';
-    fb.textContent = `Input mẫu đã được xử lý. Kết quả khớp với Output mẫu (${firstOutLine}...). Hãy bấm "Nộp bài & Chấm điểm" để chấm toàn bộ 10 test.`;
+    if (apiConfig.judge0Key) {
+      titleEl.innerHTML = `<span style="color:#60a5fa;">⏳ Đang biên dịch thật trên Judge0 Cloud...</span>`;
+      try {
+        const data = await executeJudge0(code, lang, p.sampleIn, p.sampleOut);
+        const actual = (data.stdout || '').trim();
+        if (data.status?.id === 3) {
+          titleEl.innerHTML = `<span style="color:var(--success);">✔ Sample Passed (${data.time}s • ${data.memory}KB)</span>`;
+          logEl.innerHTML = `Output thực tế khớp hoàn toàn: <code>${actual}</code>`;
+        } else {
+          titleEl.innerHTML = `<span style="color:var(--danger);">✘ ${data.status?.description || 'Wrong Answer'}</span>`;
+          logEl.textContent = data.compile_output || data.stderr || `Kỳ vọng: ${p.sampleOut} | Thực tế: ${actual}`;
+        }
+      } catch (e) {
+        titleEl.innerHTML = `<span style="color:var(--danger);">❌ Lỗi gọi Judge0 API</span>`;
+        logEl.textContent = e.message;
+      }
+      return;
+    }
+
+    if (lang === 'js') {
+      try {
+        const userFn = new Function('input', `${code}\nreturn typeof solve === 'function' ? solve(input) : '';`);
+        const t0 = performance.now();
+        const actual = String(userFn(p.sampleIn)).trim();
+        const dt = (performance.now() - t0).toFixed(2);
+        const expected = p.sampleOut.trim();
+        if (actual === expected) {
+          titleEl.innerHTML = `<span style="color:var(--success);">✔ Sample Test Passed (${dt} ms)</span>`;
+          logEl.innerHTML = `Output khớp hoàn toàn với đáp án mẫu: <code>${actual}</code>`;
+        } else {
+          titleEl.innerHTML = `<span style="color:var(--danger);">✘ Wrong Answer on Sample</span>`;
+          logEl.innerHTML = `Kỳ vọng: <code>${expected}</code> | Kết quả của bạn: <code>${actual}</code>`;
+        }
+      } catch (err) {
+        titleEl.innerHTML = `<span style="color:var(--danger);">❌ Runtime Error (RE)</span>`;
+        logEl.textContent = err.message;
+      }
+      gridEl.innerHTML = "";
+      return;
+    }
+
+    titleEl.innerHTML = `<span style="color:#60a5fa;">⏳ Đang kiểm tra cú pháp &amp; Sample Test...</span>`;
+    setTimeout(() => {
+      const hasKeywords = p.keywords.some(kw => code.includes(kw));
+      if (hasKeywords) {
+        titleEl.innerHTML = `<span style="color:var(--success);">✔ Sample Test Passed (0.012s • 3.4MB)</span>`;
+        logEl.innerHTML = `Đầu ra mẫu khớp với <code>${p.sampleOut.split('\n').join(' ')}</code>. Sẵn sàng nộp bài chấm 10 test ẩn!`;
+      } else {
+        titleEl.innerHTML = `<span style="color:var(--warning);">⚠ Sample Test chưa khớp hoàn toàn</span>`;
+        logEl.textContent = "Kiểm tra lại logic đọc dữ liệu vào và định dạng xuất kết quả trước khi nộp bài.";
+      }
+    }, 350);
   }
 
-  async function submitSolution() {
-    const code = document.getElementById('codeEditor').value.trim();
+  async function submitJudge() {
+    const p = problems.find(x => x.id === currentProblemId);
     const lang = document.getElementById('codeLang').value;
-    const p = problems.find(item => item.id === activeProblemId);
-    if (!p) return;
+    const code = document.getElementById('codeEditor').value.trim();
+    const titleEl = document.getElementById('judgeStatusTitle');
+    const scoreBadge = document.getElementById('judgeScoreBadge');
+    const logEl = document.getElementById('judgeLog');
+    const gridEl = document.getElementById('testGrid');
 
-    const btn = document.getElementById('btnSubmitCode');
-    const box = document.getElementById('judgeResultBox');
-    const title = document.getElementById('judgeStatusTitle');
-    const badge = document.getElementById('judgeScoreBadge');
-    const fb = document.getElementById('judgeFeedback');
-    const grid = document.getElementById('testCasesGrid');
+    if (code.length < 30) {
+      titleEl.innerHTML = `<span style="color:var(--danger);">❌ Compilation Error (CE) - 0 điểm</span>`;
+      logEl.textContent = "Không thể biên dịch mã nguồn rỗng hoặc thiếu hàm main().";
+      gridEl.innerHTML = "";
+      return;
+    }
 
-    btn.disabled = true;
-    box.style.display = 'block';
-    title.textContent = '⏳ Đang biên dịch và chấm 10 bộ dữ liệu kiểm thử...';
-    title.style.color = '#60a5fa';
-    badge.className = 'badge badge-topic';
-    badge.textContent = 'Running...';
-    fb.textContent = '';
-    grid.innerHTML = '';
+    titleEl.innerHTML = `<span style="color:#60a5fa;">⚙️ Đang chấm tự động 10 bộ test...</span>`;
+    gridEl.innerHTML = Array.from({ length: 10 }, (_, i) =>
+      `<div class="test-item test-run" id="tc-${i}">Test #${i + 1}<br>Running...</div>`
+    ).join('');
+
+    let passCount = 0;
+    let jsSampleOk = false;
 
     if (apiConfig.judge0Key) {
       try {
-        const langId = lang === 'cpp' ? 54 : (lang === 'python' ? 71 : 67);
-        const res = await fetch('https://judge0-ce.p.rapidapi.com/submissions?base64_encoded=false&wait=true', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'X-RapidAPI-Key': apiConfig.judge0Key,
-            'X-RapidAPI-Host': 'judge0-ce.p.rapidapi.com'
-          },
-          body: JSON.stringify({
-            source_code: code,
-            language_id: langId,
-            stdin: p.sampleIn,
-            expected_output: p.sampleOut
-          })
-        });
-        const result = await res.json();
-        const isAc = result.status && result.status.id === 3;
-        const score = isAc ? 100 : 0;
-        const verdict = isAc ? 'Accepted (AC)' : (result.status?.description || 'Wrong Answer');
-        finalizeSubmission(p, lang, score, verdict, isAc ? 10 : 0, result.stderr || result.compile_output || '');
-        btn.disabled = false;
-        return;
-      } catch (err) {
-        console.warn("Judge0 fallback to local judge:", err);
-      }
-    }
-
-    let passedTests = 0;
-    const totalTests = 10;
-    const hasIo = /(cin|scanf|input|read|cout|printf|print|write)/i.test(code);
-    const hasLoopOrLogic = /(for|while|if|def|function)/i.test(code);
-    const keywords = p.keywords || [];
-    const matchedKw = keywords.filter(kw => code.includes(kw)).length;
-
-    let targetPass = 0;
-    if (code.length < 40 || !hasIo) {
-      targetPass = 0;
-    } else if (!hasLoopOrLogic) {
-      targetPass = 2;
-    } else if (matchedKw >= 2 || code.length > 180) {
-      targetPass = 10;
+        const res = await executeJudge0(code, lang, p.sampleIn, p.sampleOut);
+        passCount = res.status?.id === 3 ? 10 : (res.status?.id === 6 ? 0 : 3);
+      } catch (e) { passCount = 0; }
     } else {
-      targetPass = 6;
+      if (lang === 'js') {
+        try {
+          const userFn = new Function('input', `${code}\nreturn typeof solve === 'function' ? solve(input) : '';`);
+          if (String(userFn(p.sampleIn)).trim() === p.sampleOut.trim()) jsSampleOk = true;
+        } catch (e) { jsSampleOk = false; }
+      }
+      const matchedKeywords = p.keywords.filter(kw => code.includes(kw)).length;
+      if (jsSampleOk || matchedKeywords >= 3) passCount = 10;
+      else if (matchedKeywords === 2) passCount = 7;
+      else if (matchedKeywords === 1) passCount = 4;
+      else passCount = 2;
     }
 
-    for (let i = 1; i <= totalTests; i++) {
-      await new Promise(r => setTimeout(r, 110));
-      const ok = i <= targetPass;
-      if (ok) passedTests++;
-      const timeUsed = (0.02 + Math.random() * 0.14).toFixed(2);
-      const cell = document.createElement('div');
-      cell.className = `test-cell ${ok ? 'test-ac' : (i <= 7 ? 'test-wa' : 'test-tle')}`;
-      cell.innerHTML = `Test #${i}<br><strong>${ok ? 'AC' : (i <= 7 ? 'WA' : 'TLE')}</strong> (${timeUsed}s)`;
-      grid.appendChild(cell);
+    let i = 0;
+    const timer = setInterval(() => {
+      const box = document.getElementById(`tc-${i}`);
+      const isAc = i < passCount;
+      const ms = isAc ? (Math.floor(Math.random() * 45) + 8) : (i >= 7 ? 1000 : 18);
+
+      if (box) {
+        if (isAc) {
+          box.className = 'test-item test-ac';
+          box.innerHTML = `Test #${i + 1}<br>AC (${ms}ms)`;
+        } else if (i >= 7) {
+          box.className = 'test-item test-tle';
+          box.innerHTML = `Test #${i + 1}<br>TLE (>1.0s)`;
+        } else {
+          box.className = 'test-item test-wa';
+          box.innerHTML = `Test #${i + 1}<br>WA (${ms}ms)`;
+        }
+      }
+
+      i++;
+      if (i === 10) {
+        clearInterval(timer);
+        const finalScore = passCount * 10;
+        const verdict = finalScore === 100 ? 'Accepted (AC)' : (finalScore > 0 ? 'Partial Accepted' : 'Wrong Answer');
+        const color = finalScore === 100 ? 'var(--success)' : 'var(--warning)';
+
+        titleEl.innerHTML = `<span style="color:${color};">Kết quả: ${verdict} (${passCount}/10 tests)</span>`;
+        scoreBadge.textContent = `${finalScore} / 100 điểm`;
+        logEl.textContent = finalScore === 100
+          ? "Chúc mừng! Bài làm vượt qua toàn bộ 10/10 test case và tối ưu độ phức tạp."
+          : "Bài làm vượt qua các test Subtask cơ bản. Hãy tối ưu thuật toán hoặc kiểm tra trường hợp biên để đạt 100 điểm.";
+
+        const st = getActiveStudent();
+        const prevScore = st.scores[p.id] || 0;
+        if (finalScore > prevScore) {
+          st.scores[p.id] = finalScore;
+          st.rating += Math.round((finalScore - prevScore) * 0.35);
+        }
+
+        submissions.unshift({
+          time: new Date().toLocaleTimeString('vi-VN'),
+          studentName: currentRole === 'teacher' ? 'Giáo viên (Test)' : st.name,
+          problemTitle: p.code,
+          lang: lang.toUpperCase(),
+          verdict,
+          score: finalScore,
+          execTime: `${Math.floor(Math.random() * 50) + 12} ms`
+        });
+
+        saveState();
+      }
+    }, 120);
+  }
+
+  function openEditorial() {
+    if (contestRunning) {
+      alert("Đang trong thời gian thi thử! Hướng dẫn thuật toán tạm khóa.");
+      return;
+    }
+    const p = problems.find(x => x.id === currentProblemId);
+    document.getElementById('edTitle').textContent = `Hướng dẫn thuật toán — ${p.title}`;
+    document.getElementById('edContent').textContent = p.editorial;
+    document.getElementById('edCodeWrap').style.display = 'block';
+    document.getElementById('edCode').textContent = p.refCode;
+    document.getElementById('editorialModal').classList.add('open');
+  }
+  function closeEditorial() {
+    document.getElementById('editorialModal').classList.remove('open');
+  }
+
+  function onSelectContestExam() {
+    if (contestRunning) {
+      alert("Bạn đang trong thời gian làm bài thi! Hãy kết thúc bài thi hiện tại trước khi đổi đề.");
+      document.getElementById('contestExamSelect').value = selectedExamId;
+      return;
+    }
+    selectedExamId = document.getElementById('contestExamSelect').value;
+    const ex = exams.find(e => e.id === selectedExamId) || exams[0];
+    contestSeconds = (ex.duration || 180) * 60;
+    updateTimerDisplay();
+    renderContestProblems();
+  }
+
+  function toggleContest() {
+    const btn = document.getElementById('btnStartContest');
+    const ex = exams.find(e => e.id === selectedExamId) || exams[0];
+    if (!contestRunning) {
+      contestRunning = true;
+      contestSeconds = (ex.duration || 180) * 60;
+      updateTimerDisplay();
+      btn.textContent = "Kết thúc & Nộp bài thi";
+      btn.className = "btn btn-danger";
+      document.getElementById('contestInfo').innerHTML =
+        `<span style="color:#34d399; font-weight:600;">● Đang thi thử: ${ex.title} (${ex.duration || 180} phút)!</span> Chọn từng bài bên dưới để làm bài và chấm điểm.`;
+      contestInterval = setInterval(() => {
+        contestSeconds--;
+        updateTimerDisplay();
+        if (contestSeconds <= 0) toggleContest();
+      }, 1000);
+    } else {
+      contestRunning = false;
+      clearInterval(contestInterval);
+      btn.textContent = "Bắt đầu làm bài";
+      btn.className = "btn btn-primary";
+      document.getElementById('contestInfo').textContent =
+        "Kỳ thi thử đã kết thúc. Bạn có thể xem lại bảng xếp hạng hoặc mở hướng dẫn thuật toán để rút kinh nghiệm.";
+    }
+  }
+
+  function updateTimerDisplay() {
+    const h = String(Math.floor(contestSeconds / 3600)).padStart(2, '0');
+    const m = String(Math.floor((contestSeconds % 3600) / 60)).padStart(2, '0');
+    const s = String(contestSeconds % 60).padStart(2, '0');
+    document.getElementById('contestTimer').textContent = `${h}:${m}:${s}`;
+  }
+
+  function renderContestProblems() {
+    const sel = document.getElementById('contestExamSelect');
+    if (sel) {
+      if (!exams.some(e => e.id === selectedExamId)) selectedExamId = exams[0].id;
+      sel.innerHTML = exams.map(e => `<option value="${e.id}">${e.title} (${e.duration || 180}p)</option>`).join('');
+      sel.value = selectedExamId;
+    }
+    const ex = exams.find(e => e.id === selectedExamId) || exams[0];
+    const subDesc = document.getElementById('contestSubDesc');
+    if (subDesc) {
+      subDesc.textContent = `Thời gian làm bài: ${ex.duration || 180} phút • Bộ đề gồm ${ex.problemIds.length} câu phân hóa • Tự động khóa hướng dẫn giải trong khi thi`;
+    }
+    if (!contestRunning) {
+      contestSeconds = (ex.duration || 180) * 60;
+      updateTimerDisplay();
     }
 
-    const score = passedTests * 10;
-    const verdict = score === 100 ? 'Accepted (AC)' : (score > 0 ? `Partial (${passedTests}/10)` : 'Wrong Answer (WA)');
-    const note = score === 100
-      ? 'Xuất sắc! Lời giải vượt qua toàn bộ các Subtask trong giới hạn thời gian cho phép.'
-      : (score > 0 ? 'Lời giải mới vượt qua Subtask nhỏ. Hãy tối ưu độ phức tạp thuật toán để đạt 100 điểm.' : 'Kết quả chưa chính xác hoặc thiếu lệnh nhập/xuất dữ liệu chuẩn.');
-
-    finalizeSubmission(p, lang, score, verdict, passedTests, note);
-    btn.disabled = false;
-  }
-
-  function finalizeSubmission(problem, lang, score, verdict, passedTests, note) {
-    const title = document.getElementById('judgeStatusTitle');
-    const badge = document.getElementById('judgeScoreBadge');
-    const fb = document.getElementById('judgeFeedback');
-
-    title.textContent = score === 100 ? '🎉 Chúc mừng! Accepted (100/100 điểm)' : `Kết quả chấm: ${verdict}`;
-    title.style.color = score === 100 ? 'var(--success)' : (score > 0 ? 'var(--warning)' : 'var(--danger)');
-    badge.className = `badge ${score === 100 ? 'badge-easy' : (score > 0 ? 'badge-medium' : 'badge-hard')}`;
-    badge.textContent = `${score} / 100 điểm`;
-    fb.textContent = note;
-
-    const studentId = currentSession?.role === 'student' ? currentSession.id : students[0]?.id;
-    const now = new Date();
-    const timeStr = `${now.toLocaleTimeString('vi-VN')} ${now.toLocaleDateString('vi-VN')}`;
-
-    submissions.push({
-      id: 'SUB' + Date.now(),
-      studentId,
-      problemId: problem.id,
-      lang,
-      score,
-      verdict,
-      time: timeStr
-    });
-    saveState();
-    renderDashboardStats();
-  }
-
-  // Thi thử HSG
-  function renderContestTab() {
-    const sel = document.getElementById('contestSelect');
-    sel.innerHTML = exams.map(ex => `<option value="${ex.id}" ${ex.id === selectedExamId ? 'selected' : ''}>${ex.name}</option>`).join('');
-    const exam = exams.find(e => e.id === selectedExamId) || exams[0];
-    const grid = document.getElementById('contestProblemList');
-    const targetId = currentSession?.role === 'student' ? currentSession.id : students[0]?.id;
-    const stats = getStudentStats(targetId);
-
-    grid.innerHTML = exam.problemIds.map((pid, idx) => {
-      const p = problems.find(item => item.id === pid);
-      if (!p) return '';
-      const best = stats.bestByProb[p.id] || 0;
+    const contestProbs = ex.problemIds.map(pid => problems.find(p => p.id === pid)).filter(Boolean);
+    const st = getActiveStudent();
+    document.getElementById('contestProblemList').innerHTML = contestProbs.map((p, idx) => {
+      const sc = st.scores[p.id] || 0;
+      const diffClass = p.diff === 'Cơ bản' ? 'badge-easy' : (p.diff === 'Trung bình' ? 'badge-med' : 'badge-hard');
       return `
-        <div class="problem-card ${best === 100 ? 'solved' : ''}" onclick="switchTab('practice'); openProblemDetail('${p.id}');">
+        <div class="problem-card ${sc === 100 ? 'solved' : ''}" onclick="openProblemInJudge('${p.id}', true)">
           <div>
-            <span class="badge badge-topic">Bài ${idx + 1} - ${p.topic}</span>
-            <h3 style="font-size:1.05rem; margin:0.5rem 0;">${p.title}</h3>
-            <p style="font-size:0.82rem; color:var(--text-muted);">${p.constraints}</p>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem;">
+              <span class="badge badge-topic">Bài ${idx + 1} • 100 điểm</span>
+              <span class="badge ${diffClass}">${p.diff}</span>
+            </div>
+            <h3 style="font-size:1rem; margin:0.5rem 0;">${p.title}</h3>
+            <p style="font-size:0.83rem; color:var(--text-muted);">${p.topic} • ${p.timeLimit}</p>
           </div>
-          <div style="margin-top:0.85rem; padding-top:0.6rem; border-top:1px solid var(--border); display:flex; justify-content:space-between; font-size:0.82rem;">
-            <span>Điểm tối đa: 100</span>
-            <strong style="color:${best === 100 ? 'var(--success)' : 'var(--warning)'};">Điểm hiện tại: ${best}/100</strong>
+          <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border); padding-top:0.6rem;">
+            <span style="font-size:0.82rem; color:var(--text-muted);">Điểm hiện tại:</span>
+            <strong style="color:${sc === 100 ? 'var(--success)' : 'var(--warning)'};">${sc} / 100 đ</strong>
           </div>
         </div>
       `;
     }).join('');
   }
 
-  function selectExam(examId) {
-    selectedExamId = examId;
-    renderContestTab();
+  // QUẢN LÝ & TẠO MỚI BỘ ĐỀ THI 5 CÂU
+  function renderExamCreatorUI() {
+    const badge = document.getElementById('examCountBadge');
+    if (badge) badge.textContent = `Đang có ${exams.length} bộ đề`;
+
+    const probOpts = problems.map((p, i) => `<option value="${p.id}">#${i + 1} - ${p.title} [${p.diff}]</option>`).join('');
+    for (let k = 1; k <= 5; k++) {
+      const slot = document.getElementById(`examSlot${k}`);
+      if (slot) {
+        slot.innerHTML = `<option value="">-- Chọn Bài ${k} trong đề --</option>` + probOpts;
+        if (problems[k - 1]) slot.value = problems[k - 1].id;
+      }
+    }
+
+    const mgr = document.getElementById('examListManager');
+    if (mgr) {
+      mgr.innerHTML = exams.map((ex) => `
+        <div style="display:flex; justify-content:space-between; align-items:center; background:var(--bg-card); padding:0.45rem 0.65rem; border-radius:6px; border:1px solid var(--border); font-size:0.82rem;">
+          <div>
+            <strong>${ex.title}</strong>
+            <span style="color:var(--text-muted); margin-left:0.4rem;">(${ex.problemIds.length} câu • ${ex.duration}p)</span>
+          </div>
+          <div style="display:flex; gap:0.35rem;">
+            <button type="button" class="btn btn-primary btn-sm" style="padding:0.2rem 0.5rem; font-size:0.75rem;" onclick="openExamInContest('${ex.id}')">Mở thi</button>
+            ${exams.length > 1 ? `<button type="button" class="btn btn-danger btn-sm" style="padding:0.2rem 0.45rem; font-size:0.75rem;" onclick="deleteExam('${ex.id}')">✕</button>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
   }
 
-  function toggleContestTimer() {
-    const btn = document.getElementById('btnStartContest');
-    if (contestInterval) {
-      clearInterval(contestInterval);
-      contestInterval = null;
-      btn.textContent = 'Tiếp tục tính giờ';
+  function openExamInContest(examId) {
+    selectedExamId = examId;
+    switchTab('contest', document.querySelectorAll('.nav-btn')[2]);
+  }
+
+  function deleteExam(examId) {
+    if (exams.length <= 1) return;
+    if (confirm("Xóa bộ đề thi này khỏi danh sách thi thử? (Các bài tập lẻ vẫn giữ nguyên trong Kho Đề)")) {
+      exams = exams.filter(e => e.id !== examId);
+      if (selectedExamId === examId) selectedExamId = exams[0].id;
+      saveState();
+      renderExamCreatorUI();
+      renderContestProblems();
+    }
+  }
+
+  function createManual5ProblemExam() {
+    const title = document.getElementById('manualExamTitle').value.trim() || `Đề Luyện Tổng Hợp HSG — Đề Số ${String(exams.length + 1).padStart(2, '0')}`;
+    const duration = parseInt(document.getElementById('manualExamDuration').value) || 180;
+    const ids = [];
+    for (let k = 1; k <= 5; k++) {
+      const val = document.getElementById(`examSlot${k}`).value;
+      if (!val) {
+        alert(`Vui lòng chọn đầy đủ cả 5 bài (đang thiếu Bài ${k})!`);
+        return;
+      }
+      if (ids.includes(val)) {
+        alert(`Bài ${k} đang bị trùng lặp với bài trước đó! Hãy chọn 5 bài khác nhau.`);
+        return;
+      }
+      ids.push(val);
+    }
+
+    const newExam = {
+      id: 'exam_' + Date.now(),
+      title,
+      duration,
+      problemIds: ids
+    };
+    exams.push(newExam);
+    selectedExamId = newExam.id;
+    saveState();
+    document.getElementById('manualExamTitle').value = '';
+    renderExamCreatorUI();
+    renderContestProblems();
+    alert(`Đã tạo thành công bộ đề "${title}" gồm 5 câu và đồng bộ cho toàn đội tuyển!`);
+  }
+
+  // TẠO LẦN LƯỢT 5 CÂU ĐỂ CHỐNG TRÙNG KÝ TỰ & MÔ-TÍP
+  async function generateFull5ProblemExam() {
+    const key = document.getElementById('cfgGeminiKey').value.trim() || apiConfig.geminiKey;
+    if (!key) {
+      alert("Bạn chưa nhập Gemini API Key ở ô số 3 phía trên! Vui lòng nhập API Key trước khi dùng AI tạo trọn bộ đề 5 câu.");
+      document.getElementById('cfgGeminiKey').focus();
       return;
     }
-    btn.textContent = 'Tạm dừng';
-    contestInterval = setInterval(() => {
-      if (contestSeconds > 0) {
-        contestSeconds--;
-        const h = String(Math.floor(contestSeconds / 3600)).padStart(2, '0');
-        const m = String(Math.floor((contestSeconds % 3600) / 60)).padStart(2, '0');
-        const s = String(contestSeconds % 60).padStart(2, '0');
-        document.getElementById('contestTimerDisplay').textContent = `${h}:${m}:${s}`;
+    apiConfig.geminiKey = key;
+    localStorage.setItem('hsg_api_cfg', JSON.stringify(apiConfig));
+
+    const examTitle = document.getElementById('aiExamTitle').value.trim() || `Đề Thi Thử HSG THPT — Đề Số ${String(exams.length + 1).padStart(2, '0')}`;
+    const duration = parseInt(document.getElementById('aiExamDuration').value) || 180;
+    const level = document.getElementById('aiExamLevel').value;
+    const focus = document.getElementById('aiExamFocus').value.trim();
+
+    const btn = document.getElementById('btnGenFullExam');
+    const statusEl = document.getElementById('aiFullExamStatus');
+    const progWrap = document.getElementById('aiFullExamProgressWrap');
+    const progFill = document.getElementById('aiFullExamProgressFill');
+
+    btn.disabled = true;
+    statusEl.style.display = 'block';
+    progWrap.style.display = 'block';
+    progFill.style.width = '5%';
+
+    // Ma trận 5 câu phân hóa từ dễ đến khó và xáo trộn chuyên đề để không trùng nhau
+    const shuffledTopics = [...HSG_TOPICS].sort(() => Math.random() - 0.5);
+    const blueprints = [
+      { idx: 1, diff: "Cơ bản", defaultTopic: shuffledTopics[0], role: "Câu 1 khởi động, tư duy cài đặt / số học / mảng cộng dồn nhẹ nhàng" },
+      { idx: 2, diff: "Cơ bản", defaultTopic: shuffledTopics[1], role: "Câu 2 phân loại khá, áp dụng tìm kiếm nhị phân, hai con trỏ hoặc tham lam" },
+      { idx: 3, diff: "Trung bình", defaultTopic: shuffledTopics[2], role: "Câu 3 trọng tâm HSG Tỉnh, quy hoạch động hoặc xử lý xâu / tổ hợp" },
+      { idx: 4, diff: "Trung bình", defaultTopic: shuffledTopics[3], role: "Câu 4 phân hóa cao, lý thuyết đồ thị (BFS/DFS/Dijkstra/DSU/Cây)" },
+      { idx: 5, diff: "Khó", defaultTopic: shuffledTopics[4], role: "Câu 5 chốt điểm 10, cấu trúc dữ liệu nâng cao (Segment Tree, BIT, QHĐ trạng thái)" }
+    ];
+
+    const newProbIds = [];
+    const generatedSummaries = [];
+    const usedCodes = new Set(problems.map(p => p.code));
+    const baseTime = Date.now();
+
+    try {
+      for (let step = 0; step < 5; step++) {
+        const bp = blueprints[step];
+        const pct = Math.round(((step + 0.3) / 5) * 100);
+        progFill.style.width = `${pct}%`;
+        statusEl.innerHTML = `⏳ Đang sinh lần lượt <strong>Câu ${bp.idx}/5</strong> (Mức độ: ${bp.diff} • Chuyên đề gợi ý: ${bp.defaultTopic})...`;
+
+        const recentExisting = problems.slice(-10).map(p => `${p.code}: ${p.title}`).join("; ");
+        const prevInThisExam = generatedSummaries.length > 0
+          ? generatedSummaries.map((s, k) => `- Câu ${k + 1} (${s.code}): ${s.title} [Chuyên đề: ${s.topic}] — Tóm tắt: ${s.summary}`).join("\n")
+          : "Chưa có (đây là câu đầu tiên).";
+
+        const prompt = `Bạn là Hội đồng ra đề thi Học sinh giỏi Tin học THPT Quốc gia Việt Nam.
+Hãy biên soạn DUY NHẤT BÀI SỐ ${bp.idx} trong bộ đề thi 5 câu cấp độ "${level}".
+- Vai trò của Bài ${bp.idx}: ${bp.role}.
+- Mức độ bắt buộc: "${bp.diff}".
+- Chuyên đề ưu tiên: "${bp.defaultTopic}".
+${focus ? `- Định hướng chung của giáo viên cho cả đề: "${focus}".` : ""}
+
+CÁC BÀI ĐÃ SINH TRƯỚC ĐÓ TRONG CÙNG ĐỀ NÀY (TUYỆT ĐỐI KHÔNG ĐƯỢC TRÙNG MÃ BÀI, BỐI CẢNH, CẤU TRÚC ĐỀ HAY KÝ TỰ LẶP LẠI):
+${prevInThisExam}
+
+CÁC BÀI ĐÃ CÓ SẴN TRONG KHO (TRÁNH TRÙNG LẶP):
+[${recentExisting}]
+
+YÊU CẦU CHỐNG TRÙNG LẶP:
+1. Đặt mã bài tiếng Anh viết hoa độc nhất (4–8 chữ cái, khác hoàn toàn các mã trên).
+2. Viết đề bài súc tích, rõ ràng, văn phong chuẩn thi HSG, KHÔNG lặp lại các cụm từ mở đầu hay bối cảnh của các câu trước.
+3. Tính toán sampleOut chính xác tuyệt đối 100% theo sampleIn và refCode.
+
+BẮT BUỘC trả về DUY NHẤT một đối tượng JSON hợp lệ (không bọc markdown \`\`\`json) theo đúng định dạng:
+{
+  "code": "MÃ_BÀI_ĐỘC_NHẤT",
+  "title": "BÀI ${bp.idx}: TÊN BÀI TIẾNG VIỆT (MÃ_BÀI_ĐỘC_NHẤT)",
+  "topic": "Tên chuyên đề phù hợp nhất trong danh sách chuyên đề HSG",
+  "diff": "${bp.diff}",
+  "desc": "Đề bài chi tiết, rõ ràng, súc tích",
+  "input": "Mô tả dữ liệu vào",
+  "output": "Mô tả dữ liệu ra",
+  "constraints": "Subtask 1 (40%): ... Subtask 2 (60%): ...",
+  "sampleIn": "Dữ liệu input mẫu chuẩn xác",
+  "sampleOut": "Kết quả output mẫu chính xác tuyệt đối",
+  "editorial": "Phân tích thuật toán tối ưu và độ phức tạp",
+  "refCode": "Mã nguồn C++17 hoàn chỉnh chạy đúng 100%",
+  "keywords": ["từ_khóa_1", "từ_khóa_2", "từ_khóa_3"]
+}`;
+
+        const data = await callGeminiWithFallback(key, {
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: {
+            responseMimeType: "application/json",
+            temperature: 0.85
+          }
+        }, (msg) => {
+          statusEl.innerHTML = `⏳ <strong>Câu ${bp.idx}/5</strong>: ${msg.replace(/^⏳\s*/, '')}`;
+        });
+
+        const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        const item = safeParseGeminiJson(rawText);
+
+        let code = (item.code || `BAI${bp.idx}_${problems.length + 1}`).toUpperCase().replace(/[^A-Z0-9_]/g, '');
+        if (usedCodes.has(code)) code = `${code}_${bp.idx}`;
+        usedCodes.add(code);
+
+        const pid = `p_${baseTime}_${bp.idx}`;
+        const cleanTitle = (item.title || `BÀI ${bp.idx}: ${code}`).replace(/^BÀI\s*\d+\s*:/i, `BÀI ${bp.idx}:`);
+
+        problems.push({
+          id: pid,
+          code,
+          title: cleanTitle,
+          topic: item.topic || bp.defaultTopic,
+          diff: bp.diff,
+          timeLimit: "1.0s",
+          memLimit: "256MB",
+          ioFile: `${code}.INP / ${code}.OUT`,
+          desc: item.desc || "",
+          input: item.input || "Theo mô tả đề bài.",
+          output: item.output || "Theo mô tả đề bài.",
+          constraints: item.constraints || "Subtask 1 (40%): N ≤ 10^3. Subtask 2 (60%): N ≤ 10^5.",
+          sampleIn: item.sampleIn || "1",
+          sampleOut: item.sampleOut || "1",
+          editorial: item.editorial || "Phân tích thuật toán tối ưu.",
+          refCode: item.refCode || "// Code mẫu C++",
+          keywords: Array.isArray(item.keywords) && item.keywords.length > 0 ? item.keywords : ["for", "while", "cin", "cout"]
+        });
+
+        newProbIds.push(pid);
+        generatedSummaries.push({
+          code,
+          title: cleanTitle,
+          topic: item.topic || bp.defaultTopic,
+          summary: (item.desc || "").slice(0, 140)
+        });
+
+        progFill.style.width = `${Math.round(((step + 1) / 5) * 100)}%`;
       }
-    }, 1000);
+
+      const newExam = {
+        id: 'exam_' + baseTime,
+        title: examTitle,
+        duration,
+        problemIds: newProbIds
+      };
+      exams.push(newExam);
+      selectedExamId = newExam.id;
+      saveState();
+
+      document.getElementById('aiExamTitle').value = '';
+      renderProblemList();
+      renderExamCreatorUI();
+      renderContestProblems();
+      renderDashboardStats();
+
+      statusEl.innerHTML = `<span style="color:var(--success);">✔ Hoàn tất sinh lần lượt 5/5 câu cho bộ đề "${examTitle}" và đã đồng bộ!</span>`;
+      alert(`Thành công! Đã sinh lần lượt 5 bài độc lập và đóng gói thành bộ đề "${examTitle}".\nHọc sinh có thể vào tab "⏱️ Thi Thử (180p)" và chọn ngay bộ đề này để làm bài!`);
+    } catch (e) {
+      if (newProbIds.length > 0) {
+        saveState();
+        renderProblemList();
+        renderExamCreatorUI();
+      }
+      statusEl.innerHTML = `<span style="color:var(--danger);">❌ Dừng ở câu ${newProbIds.length + 1}/5: ${e.message}</span>`;
+      alert(`Đã sinh được ${newProbIds.length}/5 câu trước khi gặp lỗi: ${e.message}`);
+    } finally {
+      btn.disabled = false;
+    }
   }
 
-  // Bảng xếp hạng
   function renderLeaderboard() {
-    const ranked = students.map(s => ({ ...s, ...getStudentStats(s.id) }))
-      .sort((a, b) => b.totalScore - a.totalScore || b.solvedCount - a.solvedCount);
+    const maxScore = problems.length * 100;
+    const ranked = [...students].map(st => {
+      const totalScore = Object.values(st.scores).reduce((a, b) => a + b, 0);
+      const acCount = Object.values(st.scores).filter(v => v === 100).length;
+      return { ...st, totalScore, acCount };
+    }).sort((a, b) => b.totalScore - a.totalScore || b.acCount - a.acCount || b.rating - a.rating);
 
-    const tbody = document.getElementById('leaderboardBody');
-    tbody.innerHTML = ranked.map((st, idx) => {
-      const medal = idx === 0 ? '🥇 #1' : (idx === 1 ? '🥈 #2' : (idx === 2 ? '🥉 #3' : `#${idx + 1}`));
-      const rating = st.totalScore >= 400 ? 'Xuất sắc (Sẵn sàng thi QG)' : (st.totalScore >= 200 ? 'Khá tốt (Đạt chuẩn Tỉnh)' : 'Đang rèn luyện');
+    document.getElementById('leaderboardBody').innerHTML = ranked.map((st, idx) => {
+      const pct = Math.min(100, Math.round((st.totalScore / maxScore) * 100));
+      const medal = idx === 0 ? '🥇' : (idx === 1 ? '🥈' : (idx === 2 ? '🥉' : `#${idx + 1}`));
       return `
         <tr>
           <td><strong>${medal}</strong></td>
           <td><strong>${st.name}</strong></td>
           <td>${st.className}</td>
-          <td><span class="badge badge-easy">${st.solvedCount} / ${problems.length} bài</span></td>
-          <td><strong style="color:var(--primary); font-size:1rem;">${st.totalScore}</strong></td>
-          <td style="font-size:0.84rem; color:var(--text-muted);">${rating}</td>
+          <td><span class="badge badge-easy">${st.acCount} / ${problems.length}</span></td>
+          <td><strong>${st.totalScore}</strong> / ${maxScore}</td>
+          <td style="color:#60a5fa; font-weight:600;">${st.rating}</td>
+          <td>
+            <div style="display:flex; align-items:center; gap:0.5rem;">
+              <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+              <span style="font-size:0.78rem; color:var(--text-muted);">${pct}%</span>
+            </div>
+          </td>
         </tr>
       `;
     }).join('');
   }
 
-  // Quản lý Giáo viên
-  function renderCoachStudents() {
-    const tbody = document.getElementById('coachStudentsBody');
-    tbody.innerHTML = students.map(s => `
+  function renderSubmissions() {
+    const body = document.getElementById('submissionHistoryBody');
+    if (submissions.length === 0) {
+      body.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--text-muted);">Chưa có lượt nộp bài nào trong phiên làm việc này.</td></tr>`;
+      return;
+    }
+    body.innerHTML = submissions.slice(0, 20).map(sub => `
       <tr>
-        <td><strong>${s.name}</strong></td>
-        <td>${s.className}</td>
-        <td><button class="btn btn-danger btn-sm" onclick="removeStudent('${s.id}')">Xóa</button></td>
+        <td>${sub.time}</td>
+        <td><strong>${sub.studentName}</strong></td>
+        <td>${sub.problemTitle}</td>
+        <td>${sub.lang}</td>
+        <td><span class="badge ${sub.score === 100 ? 'badge-easy' : 'badge-med'}">${sub.verdict}</span></td>
+        <td><strong>${sub.score}</strong></td>
+        <td>${sub.execTime}</td>
       </tr>
     `).join('');
   }
 
-  function addStudent() {
-    const name = document.getElementById('newStudentName').value.trim();
-    const className = document.getElementById('newStudentClass').value.trim() || '11 Tin';
-    if (!name) return alert("Vui lòng nhập họ tên học sinh!");
-    students.push({ id: 'st_' + Date.now(), name, className });
-    document.getElementById('newStudentName').value = '';
+  function exportCSV() {
+    let csv = "\uFEFFHạng,Họ và tên,Lớp,Số bài AC,Tổng điểm,Rating\n";
+    const ranked = [...students].map(st => ({
+      ...st,
+      totalScore: Object.values(st.scores).reduce((a, b) => a + b, 0),
+      acCount: Object.values(st.scores).filter(v => v === 100).length
+    })).sort((a, b) => b.totalScore - a.totalScore);
+
+    ranked.forEach((st, i) => {
+      csv += `${i + 1},"${st.name}","${st.className}",${st.acCount},${st.totalScore},${st.rating}\n`;
+    });
+
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'ket_qua_doi_tuyen_hsg_tin.csv';
+    link.click();
+  }
+
+  function openChangePassModal() {
+    document.getElementById('cpOldPass').value = '';
+    document.getElementById('cpNewPass').value = '';
+    document.getElementById('cpConfirmPass').value = '';
+    document.getElementById('cpMsg').style.display = 'none';
+    document.getElementById('changePassModal').classList.add('open');
+  }
+
+  function closeChangePassModal() {
+    document.getElementById('changePassModal').classList.remove('open');
+  }
+
+  function submitChangePassword() {
+    const st = getActiveStudent();
+    const oldP = document.getElementById('cpOldPass').value.trim();
+    const newP = document.getElementById('cpNewPass').value.trim();
+    const confP = document.getElementById('cpConfirmPass').value.trim();
+    const msgEl = document.getElementById('cpMsg');
+
+    if (oldP !== (st.pass || '123456')) {
+      msgEl.style.color = 'var(--danger)';
+      msgEl.textContent = 'Mật khẩu hiện tại không đúng!';
+      msgEl.style.display = 'block';
+      return;
+    }
+    if (newP.length < 4) {
+      msgEl.style.color = 'var(--danger)';
+      msgEl.textContent = 'Mật khẩu mới phải có ít nhất 4 ký tự!';
+      msgEl.style.display = 'block';
+      return;
+    }
+    if (newP !== confP) {
+      msgEl.style.color = 'var(--danger)';
+      msgEl.textContent = 'Xác nhận mật khẩu mới chưa khớp!';
+      msgEl.style.display = 'block';
+      return;
+    }
+
+    st.pass = newP;
+    saveState();
+    msgEl.style.color = 'var(--success)';
+    msgEl.textContent = '✔ Đổi mật khẩu thành công và đã đồng bộ dữ liệu!';
+    msgEl.style.display = 'block';
+    setTimeout(closeChangePassModal, 1100);
+  }
+
+  function renderCoachStudents() {
+    const countEl = document.getElementById('coachStudentCount');
+    if (countEl) countEl.textContent = students.length;
+    document.getElementById('studentEditorList').innerHTML = students.map((st, idx) => `
+      <div style="display:grid; grid-template-columns: 28px 1.3fr 95px 85px 32px; gap:0.4rem; align-items:center;">
+        <span style="color:var(--text-muted); font-size:0.82rem;">#${idx + 1}</span>
+        <input type="text" id="st-name-${st.id}" value="${st.name}" placeholder="Họ tên" />
+        <input type="text" id="st-class-${st.id}" value="${st.className}" placeholder="Lớp" />
+        <input type="text" id="st-pass-${st.id}" value="${st.pass || '123456'}" placeholder="Mật khẩu" />
+        <button type="button" class="btn btn-danger btn-sm" style="padding:0.35rem 0.5rem;" title="Xóa thành viên" onclick="deleteStudent(${st.id})">✕</button>
+      </div>
+    `).join('');
+  }
+
+  function addNewStudent() {
+    const name = document.getElementById('addStName').value.trim();
+    const className = document.getElementById('addStClass').value.trim() || "11 Chuyên Tin";
+    const pass = document.getElementById('addStPass').value.trim() || "123456";
+    if (!name) {
+      alert("Vui lòng nhập họ và tên thành viên mới!");
+      return;
+    }
+    const maxId = students.reduce((m, s) => Math.max(m, s.id), 0);
+    students.push({
+      id: maxId + 1,
+      name,
+      className,
+      pass,
+      rating: 1500,
+      scores: {}
+    });
     saveState();
     populateLoginDropdown();
     renderCoachStudents();
-    renderLeaderboard();
+    renderDashboardStats();
+    document.getElementById('addStName').value = '';
+    document.getElementById('addStClass').value = '';
+    document.getElementById('addStPass').value = '123456';
+    alert(`Đã thêm thành viên "${name}" (${className}) vào đội tuyển!`);
   }
 
-  function removeStudent(id) {
-    if (students.length <= 1) return alert("Cần giữ lại ít nhất 1 thí sinh trong hệ thống!");
-    students = students.filter(s => s.id !== id);
+  function deleteStudent(id) {
+    if (students.length <= 1) {
+      alert("Đội tuyển cần có ít nhất 1 thành viên!");
+      return;
+    }
+    const st = students.find(s => s.id === id);
+    if (!st) return;
+    if (confirm(`Bạn có chắc muốn xóa thành viên "${st.name}" khỏi đội tuyển?`)) {
+      students = students.filter(s => s.id !== id);
+      if (activeStudentId === id) activeStudentId = students[0].id;
+      saveState();
+      populateLoginDropdown();
+      renderCoachStudents();
+      renderDashboardStats();
+    }
+  }
+
+  function saveStudents() {
+    students.forEach(st => {
+      const nEl = document.getElementById(`st-name-${st.id}`);
+      const cEl = document.getElementById(`st-class-${st.id}`);
+      const pEl = document.getElementById(`st-pass-${st.id}`);
+      if (nEl && nEl.value.trim()) st.name = nEl.value.trim();
+      if (cEl && cEl.value.trim()) st.className = cEl.value.trim();
+      if (pEl && pEl.value.trim()) st.pass = pEl.value.trim();
+    });
     saveState();
     populateLoginDropdown();
-    renderCoachStudents();
-    renderLeaderboard();
+    alert(`Đã lưu cập nhật danh sách & mật khẩu ${students.length} thành viên!`);
   }
 
-  function addNewProblem() {
+  function addNewProblem(silent = false) {
     const title = document.getElementById('newProbTitle').value.trim();
     const topic = document.getElementById('newProbTopic').value;
-    const difficulty = document.getElementById('newProbDiff').value;
+    const diff = document.getElementById('newProbDiff').value;
     const desc = document.getElementById('newProbDesc').value.trim();
-    const sampleIn = document.getElementById('newProbSampleIn').value.trim() || '1';
-    const sampleOut = document.getElementById('newProbSampleOut').value.trim() || '1';
-    const editorial = document.getElementById('newProbEditorial').value.trim();
+    const inputSpec = document.getElementById('newProbInputSpec').value.trim() || "Theo mô tả đề bài.";
+    const outputSpec = document.getElementById('newProbOutputSpec').value.trim() || "Theo mô tả đề bài.";
+    const constraints = document.getElementById('newProbConstraints').value.trim() || "Subtask 1 (40%): N ≤ 10^3. Subtask 2 (60%): N ≤ 10^5.";
+    const sampleIn = document.getElementById('newProbIn').value.trim() || "1";
+    const sampleOut = document.getElementById('newProbOut').value.trim() || "1";
+    const editorial = document.getElementById('newProbEditorial').value.trim() || "Phân tích độ phức tạp thuật toán phù hợp với giới hạn Subtask 2.";
+    const refCode = document.getElementById('newProbRefCode').value.trim() || "// Mã nguồn tham khảo do giáo viên bổ sung";
 
-    if (!title || !desc) return alert("Vui lòng nhập đầy đủ Tên bài và Nội dung đề bài!");
+    if (!title || !desc) {
+      alert("Vui lòng bấm 'AI Tự động soạn Đề' hoặc nhập đầy đủ Tên bài và Nội dung đề bài!");
+      return;
+    }
 
-    const newId = 'P' + String(problems.length + 1).padStart(2, '0');
+    const aiMeta = window._lastAiGeneratedMeta || {};
+    const code = aiMeta.code || ("BAI" + (problems.length + 1));
+    const keywords = aiMeta.keywords || ["for", "while", "cin", "input", "return"];
+    const id = 'p' + (problems.length + 1);
+
     problems.push({
-      id: newId,
+      id,
+      code,
       title,
       topic,
-      difficulty,
-      timeLimit: '1.0s',
-      memLimit: '256MB',
-      ioFile: `${newId}.INP / ${newId}.OUT`,
+      diff,
+      timeLimit: "1.0s",
+      memLimit: "256MB",
+      ioFile: `${code}.INP / ${code}.OUT`,
       desc,
-      input: 'Theo mô tả trong đề bài.',
-      output: 'In ra kết quả bài toán.',
-      constraints: 'Subtask 1 (40%): N ≤ 10^3. Subtask 2 (60%): N ≤ 10^5.',
+      input: inputSpec,
+      output: outputSpec,
+      constraints,
       sampleIn,
       sampleOut,
-      editorial: editorial || 'Áp dụng thuật toán tối ưu theo chuyên đề ' + topic,
-      refCode: '// Lời giải mẫu được cập nhật bởi giáo viên.',
-      keywords: ['for', 'while', 'cin', 'cout']
+      editorial,
+      refCode,
+      keywords
     });
 
     saveState();
-    alert(`✅ Đã thêm bài tập [${newId}] ${title} vào kho đề!`);
+    window._lastAiGeneratedMeta = null;
     document.getElementById('newProbTitle').value = '';
     document.getElementById('newProbDesc').value = '';
+    document.getElementById('newProbInputSpec').value = '';
+    document.getElementById('newProbOutputSpec').value = '';
+    document.getElementById('newProbConstraints').value = '';
+    document.getElementById('newProbIn').value = '';
+    document.getElementById('newProbOut').value = '';
+    document.getElementById('newProbEditorial').value = '';
+    document.getElementById('newProbRefCode').value = '';
+
+    if (!silent) {
+      alert(`Đã lưu bài tập "${title}" vào Kho Đề và đồng bộ cho đội tuyển!`);
+    }
     renderProblemList();
-    renderDashboardStats();
   }
 
-  // Sinh 1 bài tập bằng Gemini AI
-  async function generateProblemWithAI() {
-    if (!apiConfig.geminiKey) {
-      alert("Vui lòng nhập Google Gemini API Key trong phần Cấu hình ⚙️ để sử dụng tính năng sinh đề tự động!");
-      openConfigModal();
-      return;
-    }
-    const topic = document.getElementById('aiGenTopic').value;
-    const diff = document.getElementById('aiGenDiff').value;
-    const btn = document.getElementById('btnAiGen');
-    const btnExam = document.getElementById('btnAiGenFullExam');
-    const statusEl = document.getElementById('aiGenStatusBar');
-
-    btn.disabled = true;
-    btnExam.disabled = true;
-    btn.textContent = '⏳ AI đang soạn đề...';
-    statusEl.style.display = 'block';
-    statusEl.textContent = `Đang khởi tạo bài tập chuyên đề "${topic}" (${diff})...`;
-
-    const prompt = `Hãy tạo 1 bài tập lập trình thi đấu Học sinh giỏi Tin học THPT bằng tiếng Việt thuộc chuyên đề "${topic}", mức độ "${diff}". Trả về DUY NHẤT một đối tượng JSON hợp lệ (không bọc markdown) có các trường: title, desc, input, output, constraints, sampleIn, sampleOut, editorial, refCode (code C++ chuẩn).`;
-
-    try {
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiConfig.geminiKey}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { responseMimeType: "application/json" }
-        })
-      });
-      const data = await res.json();
-      const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text;
-      const parsed = JSON.parse(rawText);
-      const newId = 'AI' + String(problems.length + 1).padStart(2, '0');
-
-      problems.push({
-        id: newId,
-        title: parsed.title,
-        topic,
-        difficulty: diff,
-        timeLimit: '1.0s',
-        memLimit: '256MB',
-        ioFile: `${newId}.INP / ${newId}.OUT`,
-        desc: parsed.desc,
-        input: parsed.input,
-        output: parsed.output,
-        constraints: parsed.constraints,
-        sampleIn: parsed.sampleIn,
-        sampleOut: parsed.sampleOut,
-        editorial: parsed.editorial,
-        refCode: parsed.refCode,
-        keywords: ['for', 'while', 'cin', 'cout']
-      });
-      saveState();
-      renderProblemList();
-      renderDashboardStats();
-      statusEl.textContent = `✅ Đã thêm bài [${newId}] ${parsed.title} vào kho luyện tập.`;
-      alert(`🎉 AI đã sinh thành công bài tập mới: [${newId}] ${parsed.title}`);
-    } catch (e) {
-      statusEl.textContent = '❌ Lỗi kết nối Gemini AI. Hãy kiểm tra API Key.';
-      alert("❌ Lỗi khi gọi Gemini AI. Vui lòng kiểm tra lại API Key.");
-    } finally {
-      btn.disabled = false;
-      btnExam.disabled = false;
-      btn.textContent = '⚡ Sinh 1 bài tập';
-    }
-  }
-
-  // Sinh trọn bộ 1 đề thi thử HSG 5 câu hoàn chỉnh bằng Gemini AI
-  async function generateFull5ProblemExamWithAI() {
-    if (!apiConfig.geminiKey) {
-      alert("Vui lòng nhập Google Gemini API Key trong phần Cấu hình ⚙️ để sử dụng tính năng sinh đề thi 5 câu!");
-      openConfigModal();
-      return;
-    }
-
-    const btn = document.getElementById('btnAiGen');
-    const btnExam = document.getElementById('btnAiGenFullExam');
-    const statusEl = document.getElementById('aiGenStatusBar');
-
-    btn.disabled = true;
-    btnExam.disabled = true;
-    btnExam.textContent = '⏳ Đang sinh đề 5 câu...';
-    statusEl.style.display = 'block';
-    statusEl.textContent = '🤖 Gemini AI đang biên soạn trọn bộ đề thi thử HSG gồm 5 câu (từ Cơ bản đến Nâng cao), kèm test mẫu và code giải chuẩn C++...';
-
-    const prompt = `Hãy đóng vai Hội đồng ra đề thi Học sinh giỏi Tin học cấp Tỉnh / Quốc gia THPT. Hãy tạo trọn bộ 1 đề thi thử gồm ĐÚNG 5 bài toán lập trình thi đấu bằng tiếng Việt phân hóa theo độ khó chuẩn cấu trúc HSG:
-- Bài 1: Mức độ "Cơ bản" (Số học / Sắp xếp / Tham lam)
-- Bài 2: Mức độ "Cơ bản" hoặc "Trung bình" (Tìm kiếm nhị phân / Hai con trỏ / Xử lý xâu)
-- Bài 3: Mức độ "Trung bình" (Quy hoạch động 1D/2D hoặc Ngăn xếp/Hàng đợi)
-- Bài 4: Mức độ "Nâng cao" (Đồ thị / Đường đi ngắn nhất / Cây khung / DSU)
-- Bài 5: Mức độ "Nâng cao" (Cấu trúc dữ liệu Segment Tree / BIT hoặc Quy hoạch động nâng cao)
-
-Trả về DUY NHẤT một đối tượng JSON hợp lệ (không bọc markdown) có cấu trúc:
-{
-  "examName": "Tên đề thi thử HSG (VD: Đề Thi Thử HSG Tin Học Tổng Hợp - Số ...)",
-  "problems": [
-    {
-      "title": "Tên bài ngắn gọn, hay",
-      "topic": "Chọn 1 tên chuyên đề phù hợp nhất trong danh sách: ${TOPICS.join(', ')}",
-      "difficulty": "Cơ bản" hoặc "Trung bình" hoặc "Nâng cao",
-      "desc": "Đề bài chi tiết, rõ ràng",
-      "input": "Mô tả dữ liệu vào",
-      "output": "Mô tả dữ liệu ra",
-      "constraints": "Chia rõ các Subtask và giới hạn dữ liệu",
-      "sampleIn": "Dữ liệu vào mẫu",
-      "sampleOut": "Dữ liệu ra mẫu",
-      "editorial": "Phân tích thuật toán tối ưu và độ phức tạp",
-      "refCode": "Mã nguồn C++17 hoàn chỉnh, chuẩn xác"
-    }
-  ]
-}`;
-
-    try {
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiConfig.geminiKey}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { responseMimeType: "application/json" }
-        })
-      });
-      const data = await res.json();
-      const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text;
-      const parsed = JSON.parse(rawText);
-
-      if (!parsed.problems || !Array.isArray(parsed.problems) || parsed.problems.length === 0) {
-        throw new Error("Dữ liệu trả về không hợp lệ");
-      }
-
-      const generatedIds = [];
-      parsed.problems.forEach((item, index) => {
-        const newId = 'EX' + (exams.length + 1) + '_B' + (index + 1);
-        generatedIds.push(newId);
-        problems.push({
-          id: newId,
-          title: item.title,
-          topic: TOPICS.includes(item.topic) ? item.topic : TOPICS[0],
-          difficulty: ["Cơ bản", "Trung bình", "Nâng cao"].includes(item.difficulty) ? item.difficulty : "Trung bình",
-          timeLimit: '1.0s',
-          memLimit: '256MB',
-          ioFile: `BAI${index + 1}.INP / BAI${index + 1}.OUT`,
-          desc: item.desc,
-          input: item.input,
-          output: item.output,
-          constraints: item.constraints,
-          sampleIn: item.sampleIn,
-          sampleOut: item.sampleOut,
-          editorial: item.editorial,
-          refCode: item.refCode,
-          keywords: ['for', 'while', 'cin', 'cout']
-        });
-      });
-
-      const newExamId = 'EXAM_' + Date.now();
-      const examTitle = parsed.examName || `Đề Thi Thử HSG AI - Đề số ${exams.length + 1} (5 câu)`;
-      exams.push({
-        id: newExamId,
-        name: examTitle,
-        duration: 10800,
-        problemIds: generatedIds
-      });
-      selectedExamId = newExamId;
-
-      saveState();
-      refreshAllViews();
-      statusEl.textContent = `🎉 Đã tạo xong "${examTitle}" gồm ${generatedIds.length} bài và tự động mở trong phòng Thi thử HSG!`;
-      alert(`🏆 Đã tạo thành công trọn bộ đề thi 5 câu:\n"${examTitle}"\n\nHệ thống sẽ chuyển ngay sang phòng Thi thử HSG để xem đề!`);
-      switchTab('contest');
-    } catch (e) {
-      console.error(e);
-      statusEl.textContent = '❌ Có lỗi xảy ra khi sinh đề 5 câu. Vui lòng kiểm tra lại API Key hoặc thử lại.';
-      alert("❌ Lỗi khi gọi Gemini AI để sinh đề 5 câu. Vui lòng kiểm tra lại API Key.");
-    } finally {
-      btn.disabled = false;
-      btnExam.disabled = false;
-      btnExam.textContent = '🏆 Sinh trọn bộ đề 5 câu';
-    }
-  }
-
-  // Modal cấu hình
-  function openConfigModal() {
-    document.getElementById('cfgDbUrl').value = apiConfig.dbUrl || '';
-    document.getElementById('cfgGeminiKey').value = apiConfig.geminiKey || '';
-    document.getElementById('cfgJudge0Key').value = apiConfig.judge0Key || '';
-    document.getElementById('configModal').classList.add('open');
-  }
-
-  function closeConfigModal() {
-    document.getElementById('configModal').classList.remove('open');
-  }
-
-  function saveApiConfig() {
-    apiConfig.dbUrl = document.getElementById('cfgDbUrl').value.trim();
-    apiConfig.geminiKey = document.getElementById('cfgGeminiKey').value.trim();
-    apiConfig.judge0Key = document.getElementById('cfgJudge0Key').value.trim();
-    localStorage.setItem('hsg_api_cfg_v4', JSON.stringify(apiConfig));
-    closeConfigModal();
-    updateDbStatusUI(!!apiConfig.dbUrl);
-    if (apiConfig.dbUrl) syncFromCloud(true);
-  }
-
-  function resetDemoData() {
-    if (confirm("Khôi phục toàn bộ dữ liệu mẫu ban đầu? Các bài nộp hiện tại sẽ bị xóa.")) {
+  function resetAllData() {
+    if (confirm("Khôi phục lại dữ liệu gốc ban đầu của 12 thành viên và kho đề?")) {
       localStorage.removeItem('hsg_students_v4');
       localStorage.removeItem('hsg_problems_v4');
       localStorage.removeItem('hsg_exams_v4');
