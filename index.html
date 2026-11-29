@@ -1058,17 +1058,33 @@ return (N === 1 ? 0n : (used === N - 1 ? total : -1n)).toString();`,
       const cloned = JSON.parse(JSON.stringify(examObj));
       if (Array.isArray(cloned.problems)) {
         cloned.problems.forEach(p => {
-          // Nếu bài có bộ sinh test tự động (testGeneratorJs + referenceJs), chỉ giữ lại 3 test mẫu nhỏ trong kho
-          // để giảm dung lượng từ ~2MB xuống ~15KB, tránh tràn localStorage 5MB và Firebase!
-          if (p.testGeneratorJs && p.referenceJs && Array.isArray(p.tests) && p.tests.length > 3) {
+          // Giữ lại tối đa 2 test mẫu nhỏ trong Kho Lưu Trữ (nếu có testGeneratorJs) để giảm 90% dung lượng,
+          // lưu được hàng trăm đề trong localStorage & Firebase mà không bao giờ tràn bộ nhớ!
+          if (p.testGeneratorJs && p.referenceJs && Array.isArray(p.tests) && p.tests.length > 2) {
             p.totalTestCount = p.tests.length;
-            p.tests = p.tests.slice(0, 3);
+            p.tests = p.tests.slice(0, 2);
           } else if (Array.isArray(p.tests)) {
             p.totalTestCount = p.tests.length;
           }
         });
       }
       return cloned;
+    }
+
+    function mergeExamBankLists(localBank, remoteBank) {
+      const result = [];
+      const seenKeys = new Set();
+      const addEntry = (entry) => {
+        if (!entry || !entry.exam || !Array.isArray(entry.exam.problems) || entry.exam.problems.length !== 5) return;
+        const key = entry.bankId || (entry.exam.examId + '_' + entry.savedAt);
+        if (seenKeys.has(key)) return;
+        seenKeys.add(key);
+        entry.exam = compactExamForBank(entry.exam);
+        result.push(entry);
+      };
+      (Array.isArray(remoteBank) ? remoteBank : []).forEach(addEntry);
+      (Array.isArray(localBank) ? localBank : []).forEach(addEntry);
+      return result;
     }
 
     function hydrateExamFromBank(examObj) {
@@ -1282,16 +1298,26 @@ return (N === 1 ? 0n : (used === N - 1 ? total : -1n)).toString();`,
       }
     }
 
+    let isSavingToFirebase = false;
+    let lastLocalSaveTimestamp = 0;
+
     function saveAppState(newState) {
       appState = newState;
+      lastLocalSaveTimestamp = Date.now();
       persistAppStateSafe(appState);
       populateLoginStudentDropdown();
       const roomCode = (localStorage.getItem('thpt_hsg_room_code') || 'hsg_thpt_2026').trim();
       if (fbDb) {
-        fbDb.ref(roomCode).set(appState).catch(err => {
-          console.error('Lỗi ghi Firebase:', err);
-          alert('Cảnh báo: Không thể đẩy dữ liệu lên Firebase (Kiểm tra lại Rules .read/.write = true trên Firebase).');
-        });
+        isSavingToFirebase = true;
+        fbDb.ref(roomCode).set(appState)
+          .then(() => {
+            setTimeout(() => { isSavingToFirebase = false; }, 1200);
+          })
+          .catch(err => {
+            isSavingToFirebase = false;
+            console.error('Lỗi ghi Firebase:', err);
+            alert('Cảnh báo: Đã lưu đề vào máy cục bộ nhưng không thể đẩy lên Firebase (Kiểm tra lại Rules .read/.write = true trên Firebase).');
+          });
       }
       if (currentSession?.role === 'TEACHER') renderTeacherView();
       if (currentSession?.role === 'STUDENT') renderStudentProblem(activeProblemIdx);
@@ -1301,7 +1327,7 @@ return (N === 1 ? 0n : (used === N - 1 ? total : -1n)).toString();`,
       if (!appState.progress) appState.progress = {};
       if (!appState.progress[examId]) appState.progress[examId] = {};
       appState.progress[examId][studentId] = recordObj;
-      localStorage.setItem(STORAGE_KEY_MAIN, JSON.stringify(appState));
+      persistAppStateSafe(appState);
       const roomCode = (localStorage.getItem('thpt_hsg_room_code') || 'hsg_thpt_2026').trim();
       if (fbDb) {
         fbDb.ref(`${roomCode}/progress/${examId}/${studentId}`).set(recordObj).catch(err => {
@@ -1326,13 +1352,15 @@ return (N === 1 ? 0n : (used === N - 1 ? total : -1n)).toString();`,
           if (!firebase.apps.length) firebase.initializeApp({ databaseURL: cleanUrl, projectId: projId });
           fbDb = firebase.database();
           fbDb.ref(roomCode).on('value', (snap) => {
+            // Bỏ qua sự kiện phản hồi ngược ngay trong lúc máy đang ghi dữ liệu mới lên Firebase
+            if (isSavingToFirebase || (Date.now() - lastLocalSaveTimestamp < 1500)) return;
             const val = snap.val();
             if (val && val.exam && Array.isArray(val.exam.problems) && val.exam.problems.length === 5) {
-              if (!Array.isArray(val.examBank) || val.examBank.length === 0) {
-                val.examBank = (Array.isArray(appState.examBank) && appState.examBank.length > 0)
-                  ? appState.examBank
-                  : [createBankEntry(val.exam, 'Đồng bộ từ phòng thi Online')];
-              }
+              // Luôn gộp (merge) kho đề cục bộ và kho đề trên Firebase để không bao giờ bị mất đề vừa tạo!
+              const mergedBank = mergeExamBankLists(appState.examBank, val.examBank);
+              val.examBank = mergedBank.length > 0
+                ? mergedBank
+                : [createBankEntry(val.exam, 'Đồng bộ từ phòng thi Online')];
               if (!Array.isArray(val.students) || val.students.length === 0) val.students = appState.students || DEFAULT_12_STUDENTS;
               if (!val.progress) val.progress = {};
               appState = val;
@@ -1561,7 +1589,7 @@ return (N === 1 ? 0n : (used === N - 1 ? total : -1n)).toString();`,
               <div class="space-y-1.5">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <span class="px-2 py-0.5 rounded text-[10px] font-black uppercase ${isCurrentActive ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-amber-300'}">
-                    ${isCurrentActive ? '● ĐANG PHÁT HÀNH' : 'Đã lưu trữ'}
+                    ${isCurrentActive ? '● ĐANG PHÁT HÀNH (MỚI NHẤT)' : 'Đã lưu trữ'}
                   </span>
                   <span class="text-[11px] text-slate-400 mono">${item.savedAt}</span>
                 </div>
@@ -2461,13 +2489,18 @@ Trả về DUY NHẤT 1 JSON thuần (không bọc markdown):
 
         const next = JSON.parse(JSON.stringify(appState));
         if (!Array.isArray(next.examBank)) next.examBank = [];
+        // Nếu đề hiện tại trước đó chưa từng có trong kho, tự động sao lưu trước khi thay bằng đề mới
+        if (next.exam && next.exam.examId && !next.examBank.some(b => b.exam?.examId === next.exam.examId)) {
+          next.examBank.push(createBankEntry(next.exam, 'Tự động sao lưu trước khi tạo đề mới'));
+        }
         next.examBank.push(createBankEntry(generatedExam, `AI Song Song 5 Câu (${lastUsedModel})`));
         next.exam = generatedExam;
         saveAppState(next);
 
         closeGeminiGeneratorModal();
+        switchTeacherTab('BANK');
         const totalTests = generatedExam.problems.reduce((sum, p) => sum + (p.tests?.length || 0), 0);
-        alert(`🎉 Hoàn thành siêu tốc 5/5 câu qua mô hình [${lastUsedModel}]!\nĐã sinh đề "${generatedExam.title}" (Thang 5 - 4 - 4 - 4 - 3 = 20 điểm • ${totalTests} Test) và tự động lưu vào Kho Lưu Trữ (Hiện có ${appState.examBank.length} đề trong kho)!`);
+        alert(`🎉 Hoàn thành siêu tốc 5/5 câu qua mô hình [${lastUsedModel}]!\nĐã sinh đề "${generatedExam.title}" (Thang 5 - 4 - 4 - 4 - 3 = 20 điểm • ${totalTests} Test) và lưu vào Kho Lưu Trữ (Tổng cộng ${appState.examBank.length} đề)!`);
       } catch (err) {
         alert('Không thể sinh đề từ Gemini AI: ' + err.message);
       } finally {
