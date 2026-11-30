@@ -2112,10 +2112,10 @@ return (N === 1 ? 0n : (used === N - 1 ? total : -1n)).toString();`,
     function closeGeminiGeneratorModal() { document.getElementById('gemini-modal').classList.add('hidden'); }
 
     const DEFAULT_FLASH_MODELS = [
-      'gemini-2.5-flash',
       'gemini-2.5-flash-lite',
-      'gemini-3-flash-preview',
       'gemini-3.5-flash-lite',
+      'gemini-2.5-flash',
+      'gemini-3-flash-preview',
       'gemini-3.5-flash'
     ];
 
@@ -2761,6 +2761,105 @@ function solve(input) {
       saveCurrentDraftCode();
     }
 
+    function normalizeJudgeOutput(str) {
+      return String(str ?? '')
+        .replace(/\r\n/g, '\n')
+        .split('\n')
+        .map(line => line.trimEnd())
+        .join('\n')
+        .trim();
+    }
+
+    async function runSingleTestOnWandbox(lang, code, stdinData) {
+      const compiler = lang === 'CPP' ? 'gcc-head' : 'cpython-3.12.7';
+      const options = lang === 'CPP' ? 'warning,gnu++17,optimize' : '';
+      const controller = new AbortController();
+      const tid = setTimeout(() => controller.abort(), 12000);
+      try {
+        const res = await fetch('https://wandbox.org/api/compile.json', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
+          body: JSON.stringify({
+            compiler,
+            code,
+            stdin: String(stdinData ?? ''),
+            options,
+            'compiler-option-raw': lang === 'CPP' ? '-O2\n-std=c++17' : ''
+          })
+        });
+        clearTimeout(tid);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (data.compiler_error && String(data.compiler_error).trim() !== '') {
+          return { compileError: String(data.compiler_error).trim() };
+        }
+        if (String(data.status) !== '0') {
+          const errDetail = (data.program_error || data.signal || 'Runtime Error / Time Limit Exceeded').trim();
+          return { runtimeError: errDetail, actual: String(data.program_output || '').trim() };
+        }
+        return { actual: String(data.program_output ?? '').trim(), error: null };
+      } catch (e) {
+        clearTimeout(tid);
+        throw e;
+      }
+    }
+
+    async function executeCodeViaRealCompiler(lang, code, testList, consoleBox) {
+      // Kiểm tra quy chế cấm mở file/freopen
+      if (/\bfreopen\s*\(|\bifstream\b|\bofstream\b|\bfopen\s*\(/i.test(code)) {
+        return testList.map(t => ({
+          passed: false,
+          expected: String(t.output).trim(),
+          actual: '',
+          error: 'Vi phạm quy chế: Không được dùng vào ra bằng tệp (freopen/fstream)'
+        }));
+      }
+
+      consoleBox.innerHTML = `<p class="text-emerald-300 animate-pulse">⚡ Đang biên dịch & chạy thực thi thật (${lang === 'CPP' ? 'g++ -O2 -std=c++17' : 'Python 3'}) trên ${testList.length} test (0 tốn token AI)...</p>`;
+
+      // Chạy Test #1 trước để kiểm tra lỗi biên dịch (Compile Error) ngay lập tức
+      const firstRes = await runSingleTestOnWandbox(lang, code, testList[0].input);
+      if (firstRes.compileError) {
+        const shortErr = firstRes.compileError.slice(0, 350);
+        return testList.map(t => ({
+          passed: false,
+          expected: String(t.output).trim(),
+          actual: '',
+          error: `Lỗi biên dịch (CE): ${shortErr}`
+        }));
+      }
+
+      const allRunResults = new Array(testList.length);
+      allRunResults[0] = firstRes;
+
+      // Chạy các test còn lại theo từng lô 3 test song song để tránh nghẽn server
+      const batchSize = 3;
+      for (let start = 1; start < testList.length; start += batchSize) {
+        consoleBox.innerHTML = `<p class="text-emerald-300 animate-pulse">⚡ Đang chạy thực thi thật test ${start + 1} → ${Math.min(start + batchSize, testList.length)} / ${testList.length}...</p>`;
+        const sliceIndices = [];
+        for (let j = start; j < Math.min(start + batchSize, testList.length); j++) {
+          sliceIndices.push(j);
+        }
+        const batchOut = await Promise.all(
+          sliceIndices.map(idx => runSingleTestOnWandbox(lang, code, testList[idx].input))
+        );
+        sliceIndices.forEach((idx, bIdx) => {
+          allRunResults[idx] = batchOut[bIdx];
+        });
+      }
+
+      return testList.map((t, i) => {
+        const r = allRunResults[i];
+        const expected = normalizeJudgeOutput(t.output);
+        if (r.runtimeError) {
+          return { passed: false, expected, actual: r.actual || '', error: r.runtimeError };
+        }
+        const actual = normalizeJudgeOutput(r.actual);
+        return { passed: actual === expected, expected, actual, error: null };
+      });
+    }
+
     async function executeStudentCodeOnTests(testList) {
       const lang = document.getElementById('student-lang-select').value;
       const code = document.getElementById('student-code-textarea').value;
@@ -2771,49 +2870,51 @@ function solve(input) {
         try {
           const userFn = new Function('input', `${code}\nreturn typeof solve === 'function' ? solve(input) : '';`);
           return testList.map((t) => {
-            const actual = String(userFn(t.input) ?? '').trim();
-            const expected = String(t.output).trim();
+            const actual = normalizeJudgeOutput(userFn(t.input));
+            const expected = normalizeJudgeOutput(t.output);
             return { passed: actual === expected, expected, actual, error: null };
           });
         } catch (err) {
           return testList.map((t) => ({ passed: false, expected: t.output, actual: '', error: err.message }));
         }
-      } else {
-        const apiKey = (localStorage.getItem('thpt_gemini_api_key') || '').trim();
-        if (!apiKey) {
-          consoleBox.innerHTML = `<p class="text-amber-300">⚠️ Bạn đang viết bằng <strong>${lang}</strong>. Để hệ thống tự động biên dịch/chấm C++ và Python, hãy nhập <strong>Gemini API Key</strong> trong mục Cấu hình (hoặc chuyển sang <strong>JavaScript</strong> để chấm trực tiếp Offline).</p>`;
-          return null;
-        }
+      }
 
-        consoleBox.innerHTML = `<p class="text-indigo-300 animate-pulse">⏳ Đang chấm mã nguồn ${lang} theo chuẩn Themis trên ${testList.length} test cases...</p>`;
-        const compactTestsForJudge = testList.map((t, i) => {
-          const rawIn = String(t.input);
-          const isHuge = rawIn.length > 600;
-          const firstLine = rawIn.split('\n')[0];
-          return {
-            testIndex: i + 1,
-            inputSummary: isHuge
-              ? `[TEST LỚN - Dòng đầu: "${firstLine}", tổng độ dài ${rawIn.length} ký tự, mẫu đầu: "${rawIn.slice(0, 220)}..."]`
-              : rawIn,
-            expectedOutput: t.output
-          };
-        });
-        const judgePrompt = `Bạn là trình chấm bài tự động Themis cho kỳ thi HSG Tin học THPT.
-Đề bài: ${prob.title}
-Mã nguồn học sinh (${lang}):
+      // 1. ƯU TIÊN SỐ 1: Biên dịch & chạy thực thi thật qua Wandbox Compiler (Miễn phí, 0 tốn token Gemini, không bao giờ lỗi Quota)
+      try {
+        return await executeCodeViaRealCompiler(lang, code, testList, consoleBox);
+      } catch (compilerErr) {
+        console.warn('Trình biên dịch trực tuyến tạm gián đoạn, chuyển sang AI Judge dự phòng:', compilerErr);
+      }
+
+      // 2. DỰ PHÒNG: Chỉ dùng AI Judge khi trình biên dịch thực thi thật không kết nối được
+      const apiKey = (localStorage.getItem('thpt_gemini_api_key') || '').trim();
+      if (!apiKey) {
+        consoleBox.innerHTML = `<p class="text-amber-300">⚠️ Máy chủ biên dịch trực tuyến đang bận và chưa có Gemini API Key dự phòng. Hãy thử bấm Chấm lại sau vài giây.</p>`;
+        return null;
+      }
+
+      consoleBox.innerHTML = `<p class="text-indigo-300 animate-pulse">⏳ Đang chấm mã nguồn ${lang} qua kênh dự phòng trên ${testList.length} test...</p>`;
+      const compactTestsForJudge = testList.map((t, i) => {
+        const rawIn = String(t.input);
+        const isHuge = rawIn.length > 400;
+        const firstLine = rawIn.split('\n')[0];
+        return {
+          testIndex: i + 1,
+          inputSummary: isHuge
+            ? `[TEST LỚN - Dòng đầu: "${firstLine}", độ dài ${rawIn.length} ký tự]`
+            : rawIn,
+          expectedOutput: t.output
+        };
+      });
+      const judgePrompt = `Chấm code ${lang} bài "${prob.title}" (cấm freopen). Kiểm tra độ phức tạp, tràn số int/long long trên ${testList.length} test:
+Code:
 \`\`\`
 ${code}
 \`\`\`
-Lưu ý quy chế thi: Học sinh sử dụng nhập xuất chuẩn (stdin/stdout), không dùng freopen hay mở tệp. Nếu dùng freopen/mở tệp, báo error: "Vi phạm quy chế: Không được dùng vào ra bằng tệp".
-Hãy kiểm tra kỹ thuật toán, độ phức tạp thời gian (TLE nếu O(N^2) với N=10^5), trường hợp biên và tràn số (int 32-bit vs long long 64-bit) trên từng test case sau:
-${JSON.stringify(compactTestsForJudge)}
+Tests: ${JSON.stringify(compactTestsForJudge)}
+Trả về JSON thuần: {"results":[{"passed":true,"expected":"...","actual":"...","error":null}]}`;
 
-Trả về JSON thuần theo mẫu:
-{
-  "results": [
-    { "passed": true, "expected": "...", "actual": "...", "error": null }
-  ]
-}`;
+      for (let retry = 0; retry < 2; retry++) {
         try {
           const { text: judgeRaw } = await callGeminiWithSmartFallback(
             apiKey,
@@ -2824,10 +2925,20 @@ Trả về JSON thuần theo mẫu:
           const parsed = safeParseGeminiJson(judgeRaw || '{}');
           return parsed.results || [];
         } catch (err) {
-          consoleBox.innerHTML = `<p class="text-rose-400">Lỗi khi chấm bằng AI Judge: ${err.message}</p>`;
+          const waitMatch = err.message.match(/retry in ([0-9.]+)s/i);
+          if (waitMatch && retry === 0) {
+            const waitSec = Math.min(Math.ceil(parseFloat(waitMatch[1])) + 1, 35);
+            for (let s = waitSec; s > 0; s--) {
+              consoleBox.innerHTML = `<p class="text-amber-300">⏳ Hàng đợi AI đang đầy, tự động chấm lại sau <strong>${s} giây</strong> (hoặc bấm lại sau)...</p>`;
+              await new Promise(r => setTimeout(r, 1000));
+            }
+            continue;
+          }
+          consoleBox.innerHTML = `<p class="text-rose-400">Lỗi khi chấm bài: ${err.message}</p>`;
           return null;
         }
       }
+      return null;
     }
 
     async function runSampleTests() {
